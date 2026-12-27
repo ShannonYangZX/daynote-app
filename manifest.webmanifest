@@ -1,0 +1,16 @@
+{
+  "name": "日间手记",
+  "short_name": "日间手记",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#e4ebe5",
+  "background_color": "#e4ebe5",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
