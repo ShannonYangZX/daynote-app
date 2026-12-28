@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="daynote-version" content="1.1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-JbgcoOuvSJL+LyunqLL4jSyMdT+AxNtsL6994K/cRH4=' 'sha256-E6Z9eTS7EBNCrbNsurkrNlO+CXVmf372R+Wdh8UtZFY=' 'sha256-ePs6qNsgNZfhW/dQm9bEL02M/2TXAqbKa1MXJ4ILePw=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-b3RQnaPZw6BZpne7jGchZsjk76o45QQm5eWpH1J1UqY=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-QNDtqEzaMnl5eRPMe1ptxk7NbMYwcrtW/UGjAYRnISo=' 'sha256-oED7ZUegnIu4c2C5hIwPzLQYDXhQwecyjIylWshPhlE='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
+<meta name="daynote-version" content="1.2.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-AzL8TS+kgSne0zM053+Li/1x6YHZT77lUxMj+z5NUNY=' 'sha256-8p2Pn+OGxar79VL4pwRlsn1KET9LdxvR9o49s9WCJro=' 'sha256-5BghgVa551wWd8k72JXxJB3GFBIZbz1HQyydqMpmc70=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-z2gVKtP5Z5oX+42F0hJ4vDi07Q+jo4niDmpBD+Oqhng=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-a7HW20LvM74JgPJM8SjJByXqsJVV5NXvNrkhZAo2Pzk=' 'sha256-9cC4du9/YpmT1VF6NpnfIIONtvpdiPYK22HQErbpiBU='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ebe5">
 <meta name="referrer" content="no-referrer">
@@ -1635,25 +1635,53 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 @media(max-width:540px){#dialogBody .syncPanel .passInput{font-size:16px}}
 @media(min-width:1211px) and (max-width:1350px){#menu .syncTop.joined span{display:none} .top-inner{grid-template-columns:auto 1fr auto}#menu nav{justify-self:center}}
 
-/* Weather belongs to one check-in. Let two independent selections fit on one line. */
-#journal .gweather .badge{background:var(--chip);color:var(--strong)}
-#journal .weatherOptions{display:grid;align-items:center;grid-template-columns:minmax(0,3fr) 1px minmax(0,2fr);max-width:336px;width:100%;column-gap:clamp(8px,2.3vw,15px)}
-.weatherOptions>i{display:block;height:56%;background:var(--border)}
-.weatherSet{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(4px,1.5vw,9px)}
-.weatherTile{--tint:var(--accent);border:1px solid var(--border);background:var(--fill);color:var(--sub);width:100%;min-width:0;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;position:relative;font-size:.78rem;line-height:1.1}
-.weatherTile .icon{width:43%;height:auto;max-width:23px;stroke-width:1.8;color:var(--tint)}
-.weatherTile[data-sky=sunny]{--tint:#946421}.weatherTile[data-sky=cloudy]{--tint:#566c77}.weatherTile[data-sky=rainy]{--tint:#356b84}.weatherTile[data-sky=cold]{--tint:#416895}.weatherTile[data-sky=hot]{--tint:#a24f37}
-[data-theme=dark] .weatherTile[data-sky=sunny]{--tint:#ddbb79}
-[data-theme=dark] .weatherTile[data-sky=cloudy]{--tint:#b0bfc4}
-[data-theme=dark] .weatherTile[data-sky=rainy]{--tint:#96c0ca}
-[data-theme=dark] .weatherTile[data-sky=cold]{--tint:#a1bde0}
-[data-theme=dark] .weatherTile[data-sky=hot]{--tint:#e9a488}
-@media(hover:hover){.weatherTile:hover{background:var(--hover);border-color:var(--tint)}}
-.weatherTile[aria-pressed=true]{border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint);background:var(--chip);background:color-mix(in srgb,var(--tint) 14%,var(--panel));color:var(--ink);font-weight:650}
-.weatherTile[aria-pressed=true]:after{content:'';position:absolute;inset:5px 6px auto auto;width:5px;height:5px;border-radius:50%;background:var(--tint)}
-.weatherTile:lang(en){font-size:.69rem}
-#journal .gweather .controls{grid-template-columns:minmax(0,1fr)}
-@media(max-width:390px){.weatherTile{gap:2px;border-radius:10px;font-size:.74rem}.weatherTile:lang(en){font-size:.63rem}.weatherTile[aria-pressed=true]:after{width:4px;height:4px;top:4px;right:4px}}
+/* The visible icon frames stay small. The surrounding button is a larger touch target. */
+#journal .timeHead{padding-bottom:3px}
+#journal .miniChoices{--tap:35px;--face:28px;display:flex;align-items:center;gap:10px;max-width:100%;min-width:0}
+#journal .weatherOptions{justify-content:flex-end;padding:0 0 4px;margin:0 -3px 0 auto;width:max-content}
+#journal .contextOptions{justify-self:start;margin:0 0 -3px -3px}
+#journal .iconPair{display:flex;align-items:center;min-width:0;flex-shrink:1}
+#journal .miniChoice{--tint:var(--accent);display:grid;place-items:center;width:var(--tap);height:var(--tap);min-width:0;flex:0 1 var(--tap);padding:0;line-height:1}
+#journal .miniChoice span{display:grid;place-items:center;width:var(--face);height:var(--face);border:1px solid var(--border);border-radius:8px;background:var(--fill);color:var(--tint);position:relative}
+#journal .miniChoice .icon{width:17px;height:17px;stroke-width:1.85}
+#journal .weatherOptions .iconPair+.iconPair{position:relative}
+#journal .weatherOptions .iconPair+.iconPair:before{content:'';position:absolute;left:-5px;height:16px;width:1px;background:var(--border)}
+#journal .miniChoice[data-sky=sunny]{--tint:#946421}
+#journal .miniChoice[data-sky=cloudy]{--tint:#566c77}
+#journal .miniChoice[data-sky=rainy]{--tint:#356b84}
+#journal .miniChoice[data-sky=cold]{--tint:#416895}
+#journal .miniChoice[data-sky=hot]{--tint:#a24f37}
+[data-theme=dark] #journal .miniChoice[data-sky=sunny]{--tint:#ddbb79}
+[data-theme=dark] #journal .miniChoice[data-sky=cloudy]{--tint:#b0bfc4}
+[data-theme=dark] #journal .miniChoice[data-sky=rainy]{--tint:#96c0ca}
+[data-theme=dark] #journal .miniChoice[data-sky=cold]{--tint:#a1bde0}
+[data-theme=dark] #journal .miniChoice[data-sky=hot]{--tint:#e9a488}
+#journal .contextOptions .iconPair{gap:0}
+#journal .contextOptions .miniChoice span{width:100%;border-radius:0;color:var(--sub)}
+#journal .contextOptions .miniChoice:first-child span{border-radius:8px 0 0 8px}
+#journal .contextOptions .miniChoice:last-child span{border-radius:0 8px 8px 0;border-left:0}
+#journal .miniChoice:focus-visible{outline:none}
+#journal .miniChoice:focus-visible span{outline:2px solid var(--accent);outline-offset:2px;z-index:1}
+@media(hover:hover){#journal .miniChoice:hover span{background:var(--hover);box-shadow:inset 0 0 0 1px var(--tint)}}
+#journal .miniChoice[aria-pressed=true] span{background:var(--chip);color:var(--tint);background:color-mix(in srgb,var(--tint) 17%,var(--panel));border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint)}
+#journal .miniChoice[aria-pressed=true] .icon{stroke-width:2.2}
+#journal .contextOptions .miniChoice[aria-pressed=true] span{background:var(--primary);border-color:var(--primary);box-shadow:none;color:var(--over)}
+#journal .miniChoice[aria-pressed=true]:focus-visible span{outline-offset:2px}
+@media(pointer:coarse){#journal .miniChoices{--tap:41px;--face:30px}#journal .miniChoice .icon{width:18px;height:18px}}
+@media(max-width:375px){#journal .contextOptions{--tap:37px;gap:8px}}
+.contextSummary{border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.contextTitle,.contextCount{display:flex;align-items:center}
+.contextTitle{justify-content:space-between;gap:9px;margin-bottom:9px}
+.contextTitle h3{font-size:.96rem;font-weight:600;color:var(--ink)}
+.contextTitle small{font-size:.8rem;color:var(--muted)}
+.countPairs{display:grid;gap:6px}
+.countPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;border-radius:8px;overflow:hidden;background:var(--line)}
+.contextCount{gap:7px;line-height:1.45;background:var(--fill);padding:6px 10px;color:var(--sub);font-size:.88rem;min-width:0}
+.contextCount b{margin-left:auto;color:var(--strong);font-weight:620}
+.contextCount .icon{width:16px;height:16px;color:var(--accent)}
+.weekDetail .contextSummary{padding-top:0;border-top:none;margin-bottom:16px}
+@media(min-width:840px){.weekDetail .countPairs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+@media(max-width:375px){.contextCount{gap:5px;font-size:.82rem;padding:6px 8px}}
 .bottom-help{flex-wrap:wrap;align-items:center;row-gap:3px}
 .bottom-help .textBtn{min-height:34px}
 .versionRow{display:flex;gap:9px 14px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
@@ -1927,10 +1955,30 @@ const weatherLabel=(value,en=false)=>weatherLabels[value]?.[en?1:0]??'';
 function weatherText(e,en=false){
  return Object.keys(weatherKeys).map(k=>weatherLabel(e[k],en)).filter(Boolean).join(' · ');
 }
-function hasEvent(e){return !!e.weather||!!e.temperature||e.meds!==undefined||[...ratingKeys,...oldKeys].some(k=>e[k]!=null)||!!e.concern||!!e.note?.trim()||e.phase!=='check'}
+// One mutually exclusive, optional choice per pair, local to a single check-in.
+const contextKeys={place:['out','home'],company:['social','alone'],activity:['exercise','rest']};
+const contextLabels={out:['外出','Out'],home:['在家','Home'],social:['社交','Social'],alone:['独处','Alone'],exercise:['运动','Exercise'],rest:['休息','Rest']};
+const contextLabel=(value,en=false)=>contextLabels[value]?.[en?1:0]??'';
+const contextText=(e,en=false)=>Object.keys(contextKeys).map(k=>contextLabel(e[k],en)).filter(Boolean).join(' · ');
+function contextCounts(events){
+ const counts={};
+ for(const [key,pair] of Object.entries(contextKeys)){
+  const [a,b]=pair;
+  let na=0,nb=0;
+  for(const e of events){
+   if(e[key]===a)na++;
+   if(e[key]===b)nb++;
+  }
+  // Missing in both columns means the pair was never answered that day.
+  counts[a]=na+nb?na:null;counts[b]=na+nb?nb:null;
+ }
+ return counts;
+}
+const choices={...weatherKeys,...contextKeys};
+function hasEvent(e){return Object.keys(choices).some(k=>e[k]!=null)||e.meds!==undefined||[...ratingKeys,...oldKeys].some(k=>e[k]!=null)||!!e.concern||!!e.note?.trim()||e.phase!=='check'}
 function isEvent(e,strict=true){
- return validMeds(e?.meds)&&validTabletMap(e)&&only(e,['id','time','note','meds','tablets','headState','phase','concern','sense','worry',...Object.keys(weatherKeys),...ratingKeys,...oldKeys])&&typeof e.id==='string'&&/^[a-zA-Z0-9_-]{1,72}$/.test(e.id)&&
-  Object.entries(weatherKeys).every(([key,choices])=>e[key]===undefined||choices.includes(e[key]))&&
+ return validMeds(e?.meds)&&validTabletMap(e)&&only(e,['id','time','note','meds','tablets','headState','phase','concern','sense','worry',...Object.keys(choices),...ratingKeys,...oldKeys])&&typeof e.id==='string'&&/^[a-zA-Z0-9_-]{1,72}$/.test(e.id)&&
+  Object.entries(choices).every(([key,values])=>e[key]===undefined||values.includes(e[key]))&&
   (validTime(e.time)||(!strict&&e.time===''))&&['check','migraine','start','end','old_start','old_end'].includes(e.phase)&&typeof e.concern==='boolean'&&validHead(e)&&
   ['sense','worry'].every(k=>e[k]===undefined||typeof e[k]==='boolean')&&typeof e.note==='string'&&e.note.length<=2000&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/.test(e.note)&&
   [...ratingKeys,...oldKeys].every(k=>e[k]===undefined||(reserve(k)?validInt(e[k],0,100):validN(e[k],10)))&&(!strict||hasEvent(e));
@@ -2140,7 +2188,7 @@ function drinkChange(original,key,op,value,sizes={}){
  else if(!d.sizes&&!original?.water&&!original?.caffeine)d.sizes=clone(sizes);
  return d;
 }
-return {weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
+return {contextKeys,contextLabel,contextText,contextCounts,weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
 })();
 if(typeof module!=='undefined')module.exports=Diary;
 
@@ -2152,15 +2200,18 @@ function rawSheets(list,en=false){
  const D=Diary, tr=(a,b)=>en?b:a, s=D.stats(list);
  const medFields=['any_med','ibuprofen','triptan','naproxen','other_meds'];
  const medCells=m=>[m==null?null:+!!m.length,...D.drugs.map(d=>m==null?null:Number(m.includes(d))),m?.filter(v=>!D.drugs.includes(v)).join('、')||null];
- const dHeaders=['date','check_ins','peak_pain','sleep_hours','period',...medFields,'cups_water','jugs_water','total_water_cups','tea_cups','coffee_cups','caffeine_units','water_cup_ml','tea_cup_ml','coffee_cup_ml','water_ml','tea_ml','coffee_ml','total_ml','legacy_record','redbull_cans','monster_cans','cola_cans','other_drinks','caffeine_mg_est','redbull_ml','monster_ml','cola_ml','custom_drinks_json','label_settings_json','other_beverages_ml','half_cups_water','med_check_ins','untimed_meds_json','headache_day','migraine_day','premonition_day','headache_check_ins','migraine_check_ins','other_headache_check_ins'];
- const daily=[dHeaders,...list.map(r=>[r.date,r.events.length,r.headache,r.sleep,r.period,...medCells(r.meds),r.waterGlasses,r.jugs,r.waterCups,r.teas,r.coffees,r.cafUnits,r.sizes?.water,r.sizes?.tea,r.sizes?.coffee,r.waterMl,r.teaMl,r.coffeeMl,r.totalMl,+!!r.legacy,r.redbull,r.monster,r.cola,r.extras.map(x=>x.name).join('、')||null,r.cafMg,r.sizes?.redbull,r.sizes?.monster,r.sizes?.cola,r.extras.length?JSON.stringify(r.extras):null,
-  (opts=>Object.keys(opts).length?JSON.stringify(opts):null)(Object.fromEntries(Object.entries(r.sizes||{}).filter(([k])=>k.endsWith('Mg')||k.endsWith('Units')))),r.cafMl,r.halfGlasses,r.medChecks,r.untimedMeds==null?null:JSON.stringify(r.untimedMeds),r.kind==='unknown'?null:+(r.kind==='pain'),r.attack,+r.concern,...(r.events.some(e=>e.headache!=null||e.phase==='migraine'||e.phase==='start')?[r.painChecks,r.migraineChecks,r.otherPainChecks]:[null,null,null])])];
+ const contextFields=Object.keys(D.contextKeys),contextCodes=Object.values(D.contextKeys).flat();
+ const dHeaders=['date','check_ins','peak_pain','sleep_hours','period',...medFields,'cups_water','jugs_water','total_water_cups','tea_cups','coffee_cups','caffeine_units','water_cup_ml','tea_cup_ml','coffee_cup_ml','water_ml','tea_ml','coffee_ml','total_ml','legacy_record','redbull_cans','monster_cans','cola_cans','other_drinks','caffeine_mg_est','redbull_ml','monster_ml','cola_ml','custom_drinks_json','label_settings_json','other_beverages_ml','half_cups_water','med_check_ins','untimed_meds_json','headache_day','migraine_day','premonition_day','headache_check_ins','migraine_check_ins','other_headache_check_ins',...contextCodes.map(k=>k+'_check_ins')];
+ const daily=[dHeaders,...list.map(r=>{
+  const counts=D.contextCounts(r.events);
+  return [r.date,r.events.length,r.headache,r.sleep,r.period,...medCells(r.meds),r.waterGlasses,r.jugs,r.waterCups,r.teas,r.coffees,r.cafUnits,r.sizes?.water,r.sizes?.tea,r.sizes?.coffee,r.waterMl,r.teaMl,r.coffeeMl,r.totalMl,+!!r.legacy,r.redbull,r.monster,r.cola,r.extras.map(x=>x.name).join('、')||null,r.cafMg,r.sizes?.redbull,r.sizes?.monster,r.sizes?.cola,r.extras.length?JSON.stringify(r.extras):null,
+  (opts=>Object.keys(opts).length?JSON.stringify(opts):null)(Object.fromEntries(Object.entries(r.sizes||{}).filter(([k])=>k.endsWith('Mg')||k.endsWith('Units')))),r.cafMl,r.halfGlasses,r.medChecks,r.untimedMeds==null?null:JSON.stringify(r.untimedMeds),r.kind==='unknown'?null:+(r.kind==='pain'),r.attack,+r.concern,...(r.events.some(e=>e.headache!=null||e.phase==='migraine'||e.phase==='start')?[r.painChecks,r.migraineChecks,r.otherPainChecks]:[null,null,null]),...contextCodes.map(k=>counts[k])];})];
  const prior=list.some(d=>d.events.some(e=>['effort','drift','sense','worry'].some(k=>e[k]!=null)));
  const tabletCells=e=>{
    const other=Object.entries(e.tablets||{}).filter(([k])=>!D.drugs.includes(k));
    return [...D.drugs.map(n=>D.tabletCount(e,n)),other.length?JSON.stringify(Object.fromEntries(other)):null];
  };
- const events=[['date','local_time','event','concern',...D.ratingKeys.map(D.fieldKey),'notes','entry_id',...medFields,'head_state','migraine_active',...(prior?['old_effort','old_drift','old_sense','old_worry']:[]),'ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','weather','feels_like'],...list.flatMap(r=>r.events.map(e=>[r.date,e.time,e.phase,+e.concern,...D.ratingKeys.map(k=>e[k]),e.note||null,e.id,...medCells(e.meds),e.headState,D.attackValue(e),...(prior?[e.effort,e.drift,e.sense==null?null:+e.sense,e.worry==null?null:+e.worry]:[]),...tabletCells(e),e.weather??null,e.temperature??null]))];
+ const events=[['date','local_time','event','concern',...D.ratingKeys.map(D.fieldKey),'notes','entry_id',...medFields,'head_state','migraine_active',...(prior?['old_effort','old_drift','old_sense','old_worry']:[]),'ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','weather','feels_like',...contextFields],...list.flatMap(r=>r.events.map(e=>[r.date,e.time,e.phase,+e.concern,...D.ratingKeys.map(k=>e[k]),e.note||null,e.id,...medCells(e.meds),e.headState,D.attackValue(e),...(prior?[e.effort,e.drift,e.sense==null?null:+e.sense,e.worry==null?null:+e.worry]:[]),...tabletCells(e),e.weather??null,e.temperature??null,...contextFields.map(k=>e[k]??null)]))];
  const prev=[D.legacyColumns.map(c=>c[0]),...list.filter(d=>d.legacy).map(d=>D.legacyValues({date:d.date,...d.legacy}))];
  const summary=[[tr('指标','Measure'),tr('数值或均值','Value or mean'),tr('有效天数','Days with data'),tr('头痛日均值','Headache mean'),tr('有效头痛日','Headache n'),tr('无痛日均值','Pain-free mean'),tr('有效无痛日','Pain-free n')],
  [tr('有记录的天数','Days logged'),s.n],[tr('头痛日','Headache days'),s.pain],[tr('无头痛日','Pain-free days'),s.clear],[tr('头痛状态未分类','Unclassified days'),s.unknown],
@@ -2185,6 +2236,10 @@ function rawSheets(list,en=false){
  ['headache_check_ins / migraine_check_ins / other_headache_check_ins',tr('头痛记录总次数等于偏头痛记录与其他头痛记录之和。按次计数，同一次发作可能有多条记录。无按次头痛信息时留空。','Total headache check-ins are the sum of migraine and other headache entries. Multiple entries may refer to the same attack. Blank if no headache status was logged by time.')],
  ['ibuprofen_tablets / triptan_tablets / naproxen_tablets',tr('本条用药记录保存的片数，未设片数时留空。','Tablets reported in this check-in. Blank if no tablet count was specified.')],
  ['other_tablets_json',tr('自定义药名和片数，按原名保留。','Custom drug names with their tablet counts, keyed by the original name.')],
+ ['place',tr('按次记录，out 外出，home 在家。','Check-in location. out or home.')],
+ ['company',tr('按次记录，social 社交，alone 独处。独立于想独处的评分。','Social context. social or alone, independent of the withdrawal rating.')],
+ ['activity',tr('按次记录，exercise 运动，rest 休息。','Check-in activity. exercise or rest.')],
+ ['out_check_ins / home_check_ins / social_check_ins / alone_check_ins / exercise_check_ins / rest_check_ins',tr('按日统计每一项被选中的记录数。未回答的一组两列留空。','Daily check-ins with each response. Both values are blank for an unanswered pair.')],
  ['weather',tr('本次天气。sunny 晴，cloudy 阴，rainy 雨。空白为未记。','Sky at check-in. sunny, cloudy (overcast), or rainy. Blank if unrecorded.')],
  ['feels_like',tr('本次体感。cold 冷，hot 热。空白为未记。','Perceived temperature at check-in. cold or hot. Blank if unrecorded.')],
  ['head_state',tr('no_pain 无头痛，migraine 偏头痛，premonition 预感。预感可同时记头痛分数。旧版按钮值 headache 按 migraine 读取。','no_pain = no headache, migraine = self-reported migraine, premonition = premonition with optional pain score. Prior button value headache is read as migraine.')],
@@ -2464,11 +2519,12 @@ function entry(r,prior,fromCSV){
    if(entries.length)e.tablets=Object.fromEntries(entries);
  }
  if(present(r.entry_id))e.id=String(r.entry_id);
- for(const [field,codes] of Object.entries(D.weatherKeys)){
+ for(const [field,codes] of Object.entries({...D.weatherKeys,...D.contextKeys})){
    const cell=r[field==='temperature'?'feels_like':field];
    if(!present(cell))continue;
    const value=String(cell).trim().toLowerCase();
-   e[field]=codes.find(k=>[k,D.weatherLabel(k),D.weatherLabel(k,true).toLowerCase()].includes(value));
+   const label=D.contextKeys[field]?D.contextLabel:D.weatherLabel;
+   e[field]=codes.find(k=>[k,label(k),label(k,true).toLowerCase()].includes(value));
    if(!e[field])fail();
  }
  if(present(r.event))e.phase=String(r.event).trim();
@@ -2565,7 +2621,7 @@ async function read(files,limit=D.localDay()){
 }
 function template(){
  const daily=[['date','sleep_hours','period','cups_water','half_cups_water','jugs_water','tea_cups','coffee_cups','water_cup_ml','tea_cup_ml','coffee_cup_ml','redbull_cans','monster_cans','cola_cans','redbull_ml','monster_ml','cola_ml','other_drinks']];
- const events=[['date','local_time','head_state','event','concern',...D.ratingKeys.map(D.fieldKey),'any_med','ibuprofen','triptan','naproxen','other_meds','ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','notes','weather','feels_like']];
+ const events=[['date','local_time','head_state','event','concern',...D.ratingKeys.map(D.fieldKey),'any_med','ibuprofen','triptan','naproxen','other_meds','ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','notes','weather','feels_like',...Object.keys(D.contextKeys)]];
  return {daily,events};
 }
 return {read,template,assemble,csv};
@@ -2778,6 +2834,8 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
    const period=r.period===1?t('经期','Yes'):r.period===0?t('非经期','No'):'—';
    const values=[t('睡眠 ','Sleep ')+ntext(r.sleep)+' h',t('月经 ','Period ')+period,t('白水 ','Water ')+ntext(r.waterCups)+t(' 杯',r.waterCups===1?' cup':' cups'),t('咖啡因 ','Caffeine ')+ntext(r.cafUnits)+t(' 份',r.cafUnits===1?' unit':' units')+' / '+ntext(r.cafMg)+' mg'];
    paragraph(values.join('   ·   '),r.date);
+   const totals=Object.entries(D.contextCounts(r.events)).filter(([,n])=>n!=null).map(([code,n])=>D.contextLabel(code,en)+' '+n);
+   if(totals.length)paragraph(t('状态记录次数    ','Check-in counts    ')+totals.join('  ·  '),r.date,sub,0,14.5);
    const parts=D.brewStats([r],en).map(a=>a.name+' × '+a.count+(a.ml==null?'':' ('+a.ml+' mL)'));
    if(r.waterMl!=null)parts.unshift(t('白水 ','Water ')+r.waterMl+' mL');
    if(r.totalMl!=null)parts.push(t('总计 ','Total ')+r.totalMl+' mL');
@@ -2791,7 +2849,8 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
     paragraph(markers.join('    ·    '),r.date,ink);
     if(e.meds!=null)paragraph(t('本次用药    ','Medication    ')+(e.meds.length?e.meds.map(m=>D.drugWithCount(e,m,en)).join(' / '):t('未用药','None')),r.date,green,32,14.5);
     const details=D.fields.slice(1).filter(f=>e[f.key]!=null).map(f=>(en?f.en:f.zh)+' '+e[f.key]);
-     if(D.weatherText(e,en))details.push(t('天气 ','Weather ')+D.weatherText(e,en));
+    if(D.weatherText(e,en))details.push(t('天气 ','Weather ')+D.weatherText(e,en));
+    if(D.contextText(e,en))details.push(D.contextText(e,en));
     if(e.effort!=null)details.push(t('旧版费力 ','Earlier effort ')+e.effort);
     if(e.drift!=null)details.push(t('旧版走神 ','Earlier distraction ')+e.drift);
     if(details.length)paragraph(details.join('   /   '),r.date,sub,32,14.5);
@@ -3078,6 +3137,11 @@ if(typeof module!=='undefined')module.exports=DiarySync;
 // Version numbers identify the application. The journal storage format has its own version.
 const DaynoteRelease=(()=>{
  const history=[
+  {version:'1.2.0',changes:[
+   ['天气移到记录时间下方，用小图标选择晴、阴、雨和冷、热。','Choose the sky and temperature with compact icons under the check-in time.'],
+   ['状态槽新增外出或在家、社交或独处、运动或休息。每组独立选择，再点一次可取消。','Under Reserves, choose out or home, social or alone, exercise or rest. Tap again to clear a choice.'],
+   ['今天和月回顾按已保存的记录统计状态次数。未选择的项目不计入。','Daily details and the monthly review count the choices in saved check-ins. Unanswered pairs are skipped.']
+  ]},
   {version:'1.1.0',changes:[
    ['每次记录可选晴、阴或雨，再选冷或热。再次点选即可取消。','Add the sky and how warm or cold it felt at each check-in. Tap a choice again to clear it.'],
    ['月回顾、表格和就诊报告保留每次的天气。','Weather is included in monthly details, spreadsheets and visit reports.'],
@@ -3149,6 +3213,12 @@ if(typeof module!=='undefined')module.exports=DaynoteRelease;
 const D=Diary, $=id=>document.getElementById(id);
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const icons={
+ out:'<path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M9 12h12m-5-5 5 5-5 5"/>',
+ home:'<path d="M2 10.5 12 2l10 8.5M4.4 9.3V20a1 1 0 0 0 1 1H10v-7h4v7h4.6a1 1 0 0 0 1-1V9.3"/>',
+ social:'<circle cx="9" cy="7.5" r="3.6"/><path d="M2.5 20v-1.6A4.4 4.4 0 0 1 7 14h4a4.4 4.4 0 0 1 4.5 4.4V20M15.5 4.1a3.5 3.5 0 0 1 0 6.8m2 3.3c2.5.4 4 2 4 4.4V20"/>',
+ alone:'<circle cx="12" cy="7" r="4"/><path d="M4.8 20.5V19A5 5 0 0 1 10 14h4a5 5 0 0 1 5.2 5v1.5"/>',
+ exercise:'<g transform="rotate(-40 12 12)"><rect x="4" y="5" width="3.6" height="14" rx="1.2"/><rect x="16.4" y="5" width="3.6" height="14" rx="1.2"/><path d="M7.6 12h8.8M1 9v6m22-6v6M1 12h3m16 0h3"/></g>',
+ rest:'<path d="M2 5v15m20 0v-8a3 3 0 0 0-3-3h-7v7M2 16h20"/><circle cx="7" cy="11" r="2.4"/>',
  booklet:'<path d="M6 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 18a2 2 0 0 1 2-2h14M9 7h7m-7 4h5"/>',
  sky:'<circle cx="8.4" cy="8.5" r="3.6"/><path d="M8.4 1v1.5M1 8.5h1.4M3 3l1.2 1.2M13.8 3l-1.2 1.2M3 14l1.2-1.2"/><path d="M9.2 20a4 4 0 0 1-.2-8 5.4 5.4 0 0 1 10 1.4A3.3 3.3 0 0 1 19 20Z" fill="var(--chip)"/>',
  rainy:'<path d="M5 14a4 4 0 0 1 1-7.8 6.2 6.2 0 0 1 11.8 1.4A3.4 3.4 0 0 1 19 14M8.5 13l-2 5m6.7-3.5L10.5 21m7-8-2 5"/>',
@@ -3223,7 +3293,7 @@ const medName=d=>D.drugLabel(d,en),medList=d=>d.meds==null?'—':d.meds.length?d
 const blood=d=>d.period==null?'—':d.period?t('经期','On period'):t('非经期','Not on period');
 const flags=e=>[e.phase==='check'||(e.headState==='migraine'&&e.phase==='migraine')?'':flagLabel(e.phase),e.concern&&e.headState!=='premonition'?flagLabel('concern'):''].filter(Boolean).join(' · ');
 const headCaption=e=>D.headCaption(e,en);
-const tags=e=>[e.time,headCaption(e),flags(e),e.meds!=null?medList(e):'',D.weatherText(e,en)].filter(Boolean).join(' · ');
+const tags=e=>[e.time,headCaption(e),flags(e),e.meds!=null?medList(e):'',D.weatherText(e,en),D.contextText(e,en)].filter(Boolean).join(' · ');
 const briefStatus=e=>[e.stamina!=null?t('体力 ','Stamina ')+e.stamina:'',e.san!=null?t('SAN ','Mental reserves ')+e.san:''].filter(Boolean).join(' · ');
 const svgButton=(id,symbol,name)=>`<button id="${id}" class="square small" aria-label="${name}" title="${name}" type="button">${icon(symbol)}</button>`;
 const buttonFile=(id,ico,title,detail,disabled=false)=>`<button class="file-option" id="${id}" ${disabled?'disabled':''}><span class="badge">${icon(ico)}</span><span><strong>${title}</strong><small>${detail}</small></span>${icon('chevron')}</button>`;
@@ -3459,22 +3529,34 @@ function renderStatus(){
 
 
 const badge=(i,s)=>`<h3 class="entry-heading"><span class="badge">${icon(i)}</span>${s}</h3>`;
-function weatherPicker(e){
- const symbols={sunny:'sun',cloudy:'cloud',rainy:'rainy',hot:'hot',cold:'cold'};
- const group=(field,title)=>`<div class="weatherSet" role="group" aria-label="${title}">${D.weatherKeys[field].map(code=>{
-  const label=D.weatherLabel(code,en);
-  return `<button type="button" class="weatherTile" data-sky="${code}" data-field="${field}" aria-pressed="${e[field]===code}" aria-label="${label}" title="${label}">${icon(symbols[code])}<span>${label}</span></button>`;
- }).join('')}</div>`;
- return `<div class="weatherOptions">${group('weather',t('天气','Sky'))}<i aria-hidden="true"></i>${group('temperature',t('体感','Feels like'))}</div>`;
+function iconChoices(e,weather=false){
+ const symbols={sunny:'sun',cloudy:'cloud'};
+ const keys=weather?D.weatherKeys:D.contextKeys;
+ const label=weather?D.weatherLabel:D.contextLabel;
+ const names={weather:t('天气','Weather'),temperature:t('体感','Feels like'),place:t('地点','Location'),company:t('社交状态','Company'),activity:t('活动','Activity')};
+ const groups=Object.entries(keys).map(([field,codes])=>`<div class="iconPair" role="group" aria-label="${names[field]}">${codes.map(code=>{
+   const name=label(code,en);
+   return `<button type="button" class="miniChoice" data-${weather?'sky':'context'}="${code}" data-field="${field}" aria-pressed="${e[field]===code}" aria-label="${name}" title="${name}"><span>${icon(symbols[code]||code)}</span></button>`;
+ }).join('')}</div>`);
+ return `<div class="miniChoices ${weather?'weatherOptions':'contextOptions'}" role="group" aria-label="${weather?t('本次天气与体感','Weather and temperature'):t('本次状态','Check-in context')}">${groups.join('')}</div>`;
 }
-function bindWeather(){
- const buttons=all('[data-sky]');
+function bindChoices(){
+ const buttons=[...all('[data-sky]'),...all('[data-context]')];
  for(const b of buttons)b.onclick=()=>{
-   const {field,sky}=b.dataset,e=form.event;
-   if(e[field]===sky)delete e[field];else e[field]=sky;
-   for(const option of buttons)if(option.dataset.field===field)option.setAttribute('aria-pressed',String(e[field]===option.dataset.sky));
+   const {field,sky,context}=b.dataset,e=form.event,code=sky||context;
+   if(e[field]===code)delete e[field];else e[field]=code;
+   for(const option of buttons)if(option.dataset.field===field)option.setAttribute('aria-pressed',String(e[field]===(option.dataset.sky||option.dataset.context)));
    mark();
  };
+}
+function contextSummary(events){
+ const counts=D.contextCounts(events);
+ if(!Object.values(counts).some(n=>n!=null))return '';
+ const pairs=Object.values(D.contextKeys).map(pair=>`<div class="countPair">${pair.map(code=>{
+  const n=counts[code];
+  return `<div class="contextCount" data-count="${code}">${icon(code)}<span>${D.contextLabel(code,en)}</span><b>${n??'—'}</b></div>`;
+ }).join('')}</div>`).join('');
+ return `<section class="contextSummary" aria-label="${t('当日状态统计','Daily context counts')}"><div class="contextTitle"><h3>${t('当日状态','Daily context')}</h3><small>${t('按记录计次','By check-in')}</small></div><div class="countPairs">${pairs}</div></section>`;
 }
 function renderJournal(){
  updateClock();
@@ -3501,13 +3583,14 @@ function renderJournal(){
   </div>
   <div class="dailyGroup sideSleep">${badge('moon',t('睡眠与经期','Sleep & cycle'))}${sleep}</div>
   ${day.meds!=null?`<div class="dailyGroup prevMeds"><span>${t('旧版用药 · 未记时间','Prior medication · untimed')}</span><strong>${safe(medList(day))}</strong></div>`:''}
+  ${contextSummary(current().events)}
  </section>
  ${compact?'':'<section id="pastEntries" class="card logCard"></section>'}
  </aside>`;
  const headChoices=`<div class="headChoices" role="group" aria-label="${t('本次头痛状态','Headache status')}">${D.headStates.map((key,i)=>`<button type="button" class="headChoice" id="${['noPain','hasPain','sensePain'][i]}" data-head="${key}" aria-pressed="false">${D.headText(key,en)}</button>`).join('')}</div>`;
  const currentMeds=section('med','pill',t('本次用药','Medication'),`<div class="med-list" id="medList"></div><div class="medTools"><span class="sharedText">${t('随本次时间保存，可单独记药。','Saved at this check-in time. A medication-only entry is fine.')}</span><button class="textBtn" id="editMeds">${icon('pen')}${t('编辑','Edit')}</button></div><div class="medHistory" id="medHistory" hidden></div>`);
  const currentReserves=section(4,'bolt',t('状态槽','Reserves'),`<div class="reserveLegend"><span class="dayPill">${t('本次','Check-in')} <span id="reserveTime"></span></span><span class="fuelEnds"><span>${t('0 耗尽','0 empty')}</span><i></i><span>${t('100 充足','100 full')}</span></span></div>
- ${field(D.fields[7],7)}${field(D.fields[8],8)}`);
+ ${field(D.fields[7],7)}${field(D.fields[8],8)}${iconChoices(form.event)}`);
  $('screen').innerHTML=`<article id="journal" data-compact="${compact}">
  <div class="hero"><div class="scenery"></div><div class="hero-copy"><h1>${date===today?t('今天感觉怎么样？','How are you today?'):t('这一天感觉怎么样？','How was your day?')}</h1>${dateBar}</div></div>
  ${compact?'':rail}
@@ -3516,6 +3599,7 @@ function renderJournal(){
  ${compact?'<section id="pastEntries" class="compactHistory"></section>':''}
  ${returnToMonth?`<a class="toWeek" href="#month">${icon('left')}${t('返回月回顾','Back to month')}</a>`:''}
  <div class="timeHead"><label for="time">${icon('clock')}${form.editing?t('修改时间','Edit time'):t('记录时间','Entry time')}</label><div class="inline"><input id="time" type="time" step="60" value="${form.event.time}" required>${refreshButton('now')}</div></div>
+ ${iconChoices(form.event,true)}
  <div id="markerPreview" class="tiny" hidden></div>
  ${section(0,'head',t('头痛程度','Headache'),headChoices+field(D.fields[0],0)+`<small class="sharedText" id="headHelp"></small>`)}
  ${currentReserves}${currentMeds}
@@ -3523,7 +3607,6 @@ function renderJournal(){
  ${pair(1,'swirl',t('身体不适','Symptoms'),1,2)}
  ${pair(2,'sun',t('感官','Sensitivity'),3,4)}
  ${pair(3,'smile',t('情绪与社交','Mood & social'),5,6)}
- ${section('weather','sky',t('天气','Weather'),weatherPicker(form.event))}
  ${compact?rail:''}
  <div class="noteBlock"><label class="noteTitle" for="note">${icon('pen')}${t('其他想记的','Notes')}<small>${t('选填','Optional')}</small></label>
  <textarea id="note" rows="2" maxlength="2000" placeholder="${t('随手记一点…','Anything else to remember?')}"></textarea></div>
@@ -3534,7 +3617,7 @@ function renderJournal(){
  if($('today'))$('today').onclick=()=>openDate(D.localDay());
  $('time').oninput=()=>{form.event.time=$('time').value;form.manual=true;mark();renderMedHistory()};
  $('now').onclick=useCurrentTime;
- bindWeather();
+ bindChoices();
  $('note').value=form.event.note;$('note').oninput=()=>{form.event.note=$('note').value;mark()};
  D.fields.forEach((f,i)=>{
   const slider=$('score'+i);
@@ -3720,6 +3803,7 @@ function confirmEntry(){
  dialog(form.editing?t('确认修改','Confirm changes'):t('确认记录','Confirm check-in'),`<div class="entryReview"><strong>${dname(date)}</strong><div class="reviewClock"><label>${t('时间','Time')}<input id="finalTime" type="time" step="60" value="${e.time}" required></label>${refreshButton('finalNow')}</div></div>
  ${recap?`<p class="recapHead">${icon('head')}<b>${safe(recap)}</b></p>`:''}
  ${D.weatherText(e,en)?`<div class="reviewRecap"><span>${icon('sky')}${D.weatherText(e,en)}</span></div>`:''}
+ ${D.contextText(e,en)?`<div class="reviewRecap"><span>${icon('bolt')}${D.contextText(e,en)}</span></div>`:''}
  ${e.meds!=null||briefStatus(e)?`<div class="reviewRecap">${e.meds!=null?`<span>${icon('pill')}${safe(medList(e))}</span>`:''}${briefStatus(e)?`<span>${icon('bolt')}${briefStatus(e)}</span>`:''}</div>`:''}
  ${start||end?`<div id="migraineOptions" class="med-list review">${option('phase',timing,flagLabel(timing),e.phase===timing)}<span class="tiny">${t('选填，使用本次记录时间','Optional. Uses this check-in time.')}</span></div>`:''}
  <div id="reviewError" class="tiny danger" role="alert"></div><div class="modal-actions"><button class="btn" id="goBack">${t('返回','Back')}</button><button class="btn primary" id="confirmSave">${t('确认保存','Confirm and save')}</button></div>`);
@@ -4241,6 +4325,7 @@ function weekEntry(e,i){
  ${reserves?`<div class="entryStat">${icon('bolt')}${reserves}</div>`:''}
  ${e.meds!=null?`<div class="entryStat">${icon('pill')}${safe(medList(e))}</div>`:''}
   ${D.weatherText(e,en)?`<div class="entryStat">${icon('sky')}${D.weatherText(e,en)}</div>`:''}
+  ${D.contextText(e,en)?`<div class="entryStat">${icon('bolt')}${D.contextText(e,en)}</div>`:''}
  ${rest.length?`<div class="entryStat">${rest.join(' · ')}</div>`:''}
  ${e.note?`<p class="weekNote">${safe(e.note)}</p>`:''}
  </div><div class="entryActions"><button class="textBtn" data-weekedit="${i}" aria-label="${t('修改 ','Edit ')+e.time}">${icon('pen')}<span>${t('修改','Edit')}</span></button>
@@ -4294,6 +4379,7 @@ function renderMonth(){
    ${undoBox(k)}
    ${facts?`<div class="dayFacts">${facts}</div>`:''}
    ${brew?`<p class="weekBrew">${brew}</p>`:''}
+   ${contextSummary(entries)}
    ${entries.length?`<div class="weekTimeline">${entries.map(weekEntry).join('')}</div>`:`<div class="weekEmpty">${icon('leaf')}<p>${drafts[k]?t('这一天还有未保存的草稿。','There is an unsaved draft for this date.'):r?t('仅有每日记录。','Daily details only.'):t('这一天还没有记录。','No entries on this date.')}</p></div>`}
    <div class="weekControls">${r?.legacy?`<button id="viewOld" class="textBtn">${t('查看旧版记录','View earlier record')}</button>`:''}${r?`<button id="deleteDay" class="textBtn danger">${icon('trash')}${t('删除这一天','Delete day')}</button>`:''}</div>
   </section>
