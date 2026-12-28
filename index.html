@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="daynote-version" content="1.7.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-z+Nlyo76879qHSacXDMYZrfqZ3F9BwaJKzAyDdcCvag=' 'sha256-vM+i4s2yC5GnMNIayW5RbdShzuve3ArpbEUAhBN6e2M=' 'sha256-yvkyiFfp8xSvPsAoUdEM9irVi/aVnmKutBT9A19G7wc=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-BqD0Rf5PcDqpSZp5faoJH+ehmNv/Xs4rVjOCyKEevkw=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-RtGSVkMoLYv30R4B/VfeSn1HYTlmRazZWc1prTI3Zw8=' 'sha256-E/A94KXHs3uiW0dPafDrqTS6IwpN+Fsp1r1h1ooQPxU='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
+<meta name="daynote-version" content="1.8.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-nzo0sZ/8z/8ZpaX68WscqmC8KC+BzyZ2gASP3tzW45E=' 'sha256-h8vRnmonxz8YsbrqZgmTFb0NAokMT8sXzTtjay2GFao=' 'sha256-1rsC9/0WuOEYFO7l/i5KTNF2+DAKos1Gt13c4PIGq/c=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-/WjgCmtoJNTFf7vOtBmQwkPGEAyaCaWF2wURdmDue3s=' 'sha256-4DyI1BKx+gjdBlvEIP/WNTzz8lYVoqJYUUe28asftXU=' 'sha256-DGxiu1kQmrc09ARJfKs21dpUC2f1kC177ED+TFvcTJg=' 'sha256-EFwbcb/eILCwqCuBf0LExGAU2t/4bdzBUmQmTK8rPT4='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ebe5">
 <meta name="referrer" content="no-referrer">
@@ -1777,6 +1777,38 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .moment[open] .momentMore{transform:rotate(180deg)}
 .momentText{position:relative;margin:0 0 5px calc(var(--clock) + var(--lane));padding:8px 11px;border-radius:9px;background:var(--fill);font-size:.84rem;color:var(--sub);line-height:1.7;overflow-wrap:anywhere}
 .momentText p{margin-top:3px;white-space:pre-wrap;color:var(--ink)}
+.pourClock,.pourClock label,.pourStrip,.weekPour{display:flex;align-items:center;gap:8px}
+.pourClock{margin:13px 0 10px;flex-wrap:wrap;gap:6px 12px;color:var(--sub);font-variant-numeric:tabular-nums}
+.pourClock label{font-size:.92rem;font-weight:580;gap:5px}
+.pourClock label .icon,.retime .icon{width:17px;height:17px;color:var(--accent)}
+.pourClock input{margin-left:auto;min-width:0;max-width:150px;padding:5px 8px;font-size:1rem}
+.pourClock .resetTime{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--chip);color:var(--strong);border-radius:10px;padding:6px 9px;font-size:.88rem}
+.pourClock small{color:var(--muted)}
+.drinkHistory .between .drinkStamp{font-variant-numeric:tabular-nums;gap:4px;min-height:38px;border-radius:8px;font-size:.9rem;padding:5px 6px;background:var(--fill);color:var(--strong)}
+.drinkHistory .between .drinkStamp .icon{width:13px;height:13px}
+.drinkHistory .between button{flex:none}
+.pourStrip{min-width:0;flex:1;height:calc(2 * var(--mid));font-size:.87rem;color:var(--sub);gap:7px}
+.pourStrip bdi{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pourStrip small{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.pourMoment .momentPin:before{width:8px;height:8px;background:var(--wire);border:2px solid var(--paper)}
+.pourMoment .retime{display:flex;gap:5px;min-height:36px;margin-top:2px;font-size:.86rem}
+.momentIcon[data-symbol=water]{color:#396d80;flex:none}
+.momentIcon[data-symbol=caffeine]{color:#885e2d;flex:none}
+[data-theme=dark] .momentIcon[data-symbol=water]{color:#a3cad7}
+[data-theme=dark] .momentIcon[data-symbol=caffeine]{color:#e6bf8c}
+.weekPour{border-top:1px solid var(--line);padding:12px 2px;gap:10px;color:var(--sub);font-size:.9rem;--size:26px;--paper:var(--panel)}
+.weekPour time{flex:none;width:102px;font-variant-numeric:tabular-nums;font-weight:550}
+.weekPour bdi{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.weekPour time{width:4rem}.weekPour{gap:7px}}
+@media(max-width:460px){
+ .pourClock{gap:6px}
+ .pourClock input{padding-inline:5px;max-width:133px}
+ .pourClock .resetTime{padding-inline:7px}
+ .pourClock label .icon{display:none}
+ .drinkHistory .between{align-items:center}
+ .drinkHistory .between .drinkStamp{font-size:.82rem;padding:5px}
+}
+@container dayTrack (max-width:300px){.pourStrip{gap:4px;font-size:.8rem}.pourStrip small{font-size:.75rem}}
 @media(hover:hover){.moment summary:hover .momentStrip{filter:contrast(1.18)}.moment summary:hover .momentMore{color:var(--strong)}}
 @media(max-width:840px){#rail .dayTimeline{--paper:var(--fill);border-color:var(--border)}#rail .momentText{background:var(--panel)}}
 @container dayTrack (min-width:450px){
@@ -2157,7 +2189,9 @@ const validExtra=o=>only(o,['name','ml','mg','units'])&&validDrug(o.name)&&valid
 function validSizes(s){
  return only(s,['water',...beverages.flatMap(k=>[k,k+'Mg',k+'Units'])])&&Object.entries(s).every(([k,n])=>k.endsWith('Mg')?validInt(n,0,10000):k.endsWith('Units')?validInt(n,0,999):validInt(n,1,5000));
 }
+const drinkValue=v=>isObj(v)&&Object.hasOwn(v,'item')?v.item:v;
 function drinkInfo(v,s={},en=false){
+ v=drinkValue(v);
  if(typeof v!=='string')return {...v,key:'custom'};
  const ref=preset[v],vol=s[v]??(['tea','coffee'].includes(v)?null:ref.ml);
  const mg=s[v+'Mg']??(vol==null?null:Math.round(ref.mg*vol/ref.ml));
@@ -2177,13 +2211,46 @@ const getDaily=d=>Object.fromEntries(dailyKeys.filter(k=>d[k]!==undefined).map(k
 const isDay=d=>!!(d&&(d.events?.length||d.legacy||['water','caffeine',...dailyKeys].some(k=>d[k]!=null)));
 const waterPortions=Object.freeze({glass:1,half:0.5,jug:4});
 const drinkTypes={water:Object.keys(waterPortions),caffeine:beverages};
+const isDrink=(key,x)=>drinkTypes[key].includes(x)||key==='caffeine'&&validExtra(x);
+function validPour(key,v,seen){
+ if(isDrink(key,v))return true;
+ if(!only(v,['item','time','id'])||!isDrink(key,v.item)||!validTime(v.time)||typeof v.id!=='string'||!/^[a-zA-Z0-9_-]{1,72}$/.test(v.id)||seen.has(v.id))return false;
+ seen.add(v.id);return true;
+}
+// Keep legacy, untimed drinks as they were. Only measured times go on the timeline.
+function pourName(item,en=false){
+ const v=drinkValue(item);
+ if(v==='glass')return en?'Full glass':'一杯水';
+ if(v==='half')return en?'Half glass':'半杯水';
+ if(v==='jug')return en?'Water bottle':'一壶水';
+ return drinkInfo(v,{},en).name;
+}
+function pours(day,en=false){
+ const list=[];
+ for(const kind of Object.keys(drinkTypes)){
+  (day[kind]||[]).forEach((v,index)=>{
+   const item=drinkValue(v),water=kind==='water',cups=water?waterPortions[item]:null;
+   const info=water?{ml:day.sizes?.water?day.sizes.water*cups:null,units:null,mg:null}:drinkInfo(item,day.sizes,en);
+   list.push({kind,index,item,code:typeof item==='string'?item:'custom',id:v.id||'',time:v.time||'',
+    name:pourName(item,en),cups,ml:info.ml,units:info.units,mg:info.mg});
+  });
+ }
+ return list;
+}
+function timedPours(day,en=false){return sortEvents(pours(day,en).filter(v=>validTime(v.time)))}
+function stampDrink(value,time){
+ if(!time)return drinkValue(value);
+ if(!validTime(time))throw Error('invalid drink time');
+ return {item:drinkValue(value),time,id:value.id||blankEvent(time).id};
+}
 function clean(data,limit='9999-12-31'){
  if(!isObj(data))throw Error('invalid');
  const safe={};
  for(const [k,original] of Object.entries(data)){
   const d=Array.isArray(original?.events)?{...original,events:original.events.map(normalizeHead)}:original;
   if(!validDay(k)||k>limit||!only(d,['events','water','caffeine','sizes','legacy',...dailyKeys])||!isDay(d)||!validDaily(d)||!Array.isArray(d.events)||!d.events.every(e=>isEvent(e))||new Set(d.events.map(e=>e.id)).size!==d.events.length)throw Error('invalid');
-  for(const [name,types] of Object.entries(drinkTypes))if(d[name]!==undefined&&(!Array.isArray(d[name])||d[name].length>4096||!d[name].every(s=>types.includes(s)||(name==='caffeine'&&validExtra(s)))))throw Error('invalid');
+  const seen=new Set();
+  for(const name of Object.keys(drinkTypes))if(d[name]!==undefined&&(!Array.isArray(d[name])||d[name].length>4096||!d[name].every(v=>validPour(name,v,seen))))throw Error('invalid');
   if(d.sizes!==undefined&&(!validSizes(d.sizes)||(d.water==null&&d.caffeine==null)))throw Error('sizes');
   if(d.legacy)Legacy.clean({[k]:d.legacy},limit);
   safe[k]=clone(d);
@@ -2230,14 +2297,14 @@ function restore(text,limit=localDay()){
  return result;
 }
 function drinks(d){
- const n=(k,t)=>d[k]?.filter(x=>x===t).length??null;
+ const n=(k,t)=>d[k]?.filter(x=>drinkValue(x)===t).length??null;
  const waterGlasses=n('water','glass'),halfGlasses=n('water','half'),jugs=n('water','jug'),coffees=n('caffeine','coffee'),teas=n('caffeine','tea');
  const waterCups=waterGlasses==null?null:waterGlasses+halfGlasses*waterPortions.half+waterPortions.jug*jugs;
  const volume=(n,k)=>n===0?0:n!=null&&d.sizes?.[k]?n*d.sizes[k]:null;
  const waterMl=volume(waterCups,'water'),teaMl=volume(teas,'tea'),coffeeMl=volume(coffees,'coffee');
  const mix=brewStats([d]),total=k=>d.caffeine==null?null:mix.reduce((n,item)=>addKnown(n,item[k]),0);
  const cafMl=total('ml'),cafMg=total('mg'),cafUnits=total('units'),totalMl=addKnown(waterMl,cafMl);
- const extras=d.caffeine?.filter(v=>typeof v==='object')||[];
+ const extras=d.caffeine?.map(drinkValue).filter(v=>typeof v==='object')||[];
  return {waterGlasses,halfGlasses,jugs,coffees,teas,redbull:n('caffeine','redbull'),monster:n('caffeine','monster'),cola:n('caffeine','cola'),extras,waterCups,cafCups:d.caffeine?.length??null,cafUnits,cafMg,waterMl,teaMl,coffeeMl,cafMl,totalMl};
 }
 const mean=ns=>{
@@ -2338,13 +2405,14 @@ function mergeEntry(d,subject,dailyValues,editing){
  if(!validDaily(day)||!isDay(day))throw Error('empty');
  return day;
 }
-function drinkChange(original,key,op,value,sizes={}){
+function drinkChange(original,key,op,value,sizes={},time=''){
  if(!validSizes(sizes))throw Error('invalid cup sizes');
  const d=clone(original||{events:[]});
  if(!Object.hasOwn(drinkTypes,key))throw Error('unknown drink');
  if(op==='zero'&&d[key]===undefined)d[key]=[];
  else if(op==='clear'&&d[key]?.length===0)delete d[key];
- else if(op==='add'&&(drinkTypes[key].includes(value)||key==='caffeine'&&validExtra(value)))d[key]=[...(d[key]||[]),value];
+ else if(op==='add'&&isDrink(key,value))d[key]=[...(d[key]||[]),stampDrink(value,time)];
+ else if(op==='time'&&Number.isInteger(value)&&value>=0&&value<d[key]?.length)d[key][value]=stampDrink(d[key][value],time);
  else if(op==='remove'&&Number.isInteger(value)&&value>=0&&value<d[key]?.length){d[key].splice(value,1);if(!d[key].length)delete d[key]}
  else throw Error('invalid change');
  if((d[key]?.length||0)>4096)throw Error('too many drinks');
@@ -2352,7 +2420,7 @@ function drinkChange(original,key,op,value,sizes={}){
  else if(!d.sizes&&!original?.water&&!original?.caffeine)d.sizes=clone(sizes);
  return d;
 }
-return {tagCodes,eventTags,tagStats,markedMigraine,countedContexts,contextKeys,contextLabel,contextText,contextCounts,weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
+return {tagCodes,eventTags,tagStats,markedMigraine,countedContexts,contextKeys,contextLabel,contextText,contextCounts,weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,drinkValue,pours,timedPours,pourName,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
 })();
 if(typeof module!=='undefined')module.exports=Diary;
 
@@ -2377,6 +2445,16 @@ function rawSheets(list,en=false){
  };
  const markers=list.some(r=>r.events.some(e=>D.eventTags(e).length))?D.tagCodes:[];
  const events=[['date','local_time','event','concern',...D.ratingKeys.map(D.fieldKey),'notes','entry_id',...medFields,'head_state','migraine_active',...(prior?['old_effort','old_drift','old_sense','old_worry']:[]),'ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','weather','feels_like',...contextFields,...markers],...list.flatMap(r=>r.events.map(e=>[r.date,e.time,e.phase,+e.concern,...D.ratingKeys.map(k=>e[k]),e.note||null,e.id,...medCells(e.meds),e.headState,D.attackValue(e),...(prior?[e.effort,e.drift,e.sense==null?null:+e.sense,e.worry==null?null:+e.worry]:[]),...tabletCells(e),e.weather??null,e.temperature??null,...contextFields.map(k=>e[k]??null),...markers.map(k=>e[k]??null)]))];
+ // Amounts remain in the one-row-per-day table. The optional detail sheet preserves each clock and its identity.
+ const drinks=[['date','local_time','drink_group','drink_code','drink_name','volume_ml','water_cups','caffeine_units','caffeine_mg','drink_index','drink_id']];
+ if(list.some(d=>Object.keys(D.drinkTypes).some(k=>d[k]?.some(v=>v.time)))){
+  daily[0].push('timed_drinks');
+  list.forEach((day,i)=>{
+   const pours=D.pours(day,en).sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+   daily[i+1].push(pours.filter(p=>p.time).length);
+   for(const p of pours)drinks.push([day.date,p.time||null,p.kind,p.code,p.name,p.ml,p.cups,p.units,p.mg,p.index+1,p.id||null]);
+  });
+ }
  const prev=[D.legacyColumns.map(c=>c[0]),...list.filter(d=>d.legacy).map(d=>D.legacyValues({date:d.date,...d.legacy}))];
  const summary=[[tr('指标','Measure'),tr('数值或均值','Value or mean'),tr('有效天数','Days with data'),tr('头痛日均值','Headache mean'),tr('有效头痛日','Headache n'),tr('无痛日均值','Pain-free mean'),tr('有效无痛日','Pain-free n')],
  [tr('有记录的天数','Days logged'),s.n],[tr('头痛日','Headache days'),s.pain],[tr('无头痛日','Pain-free days'),s.clear],[tr('头痛状态未分类','Unclassified days'),s.unknown],
@@ -2437,7 +2515,12 @@ function rawSheets(list,en=false){
  ...(prior?[['old_effort / old_drift / old_sense / old_worry',tr('旧版费力、走神、预感和担心原值。前两项不换算为体力和 SAN 值。','Earlier effort, distraction, anticipation and worry fields. No conversion to stamina or mental reserves.')]]:[]),
  ['legacy_record',tr('原版记录原样保留。旧版 0–3 评分与新版 0–10 评分分别存放。','Previous versions use different symptom scales. Their raw values are kept separately.')],
  [tr('汇总方法','Summary method'),tr('先计算一天内的平均症状分，再按天等权平均，每项分别排除空值。','Symptom scores are averaged within day, then across days. Each measure excludes its missing values.')]];
- return {daily,events,summary,dict,...(prev.length>1?{legacy:prev}:{})};
+ if(drinks.length>1)dict.push(
+  ['timed_drinks',tr('当天有饮用时间的杯或壶数。饮品明细与日表是同一批饮品，仅计一次。','Drinks with a known time. Individual drinks are included in the daily totals. Count each only once.')],
+  ['drinks / local_time',tr('饮用的当地时间，空白表示时间未知。饮品不计入症状记录。','Local drink time, blank if unknown. Drinks do not count as symptom check-ins.')],
+  ['drink_group / drink_code / drink_index / drink_id',tr('类别、品种、组内原顺序和标识。恢复时间时请保留这些列。','Category, type, original order within category and identifier. Keep these columns to restore drink times.')]
+ );
+ return {daily,events,summary,dict,...(prev.length>1?{legacy:prev}:{}),...(drinks.length>1?{drinks}:{})};
 }
 function asCSV(grid){
  const encode=v=>{let s=String(v??'');if(typeof v==='string'&&/^[\s\u0000-\u0020]*[=+@\-＝＋＠－]/u.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s};
@@ -2446,7 +2529,8 @@ function asCSV(grid){
 function DiaryBook(list,en){
  const all=rawSheets(list,en),content=Object.values(all);
  const shareNames=shareRows(en);
- const tabs=Object.keys(all).map((k,i)=>(en?['Daily','Check-ins','Summary','Dictionary','Legacy']:['每日记录','各次记录','累计总结','字段说明','旧版原始记录'])[i]);
+ const labels={daily:['每日记录','Daily'],events:['各次记录','Check-ins'],summary:['累计总结','Summary'],dict:['字段说明','Dictionary'],legacy:['旧版原始记录','Legacy'],drinks:['饮品明细','Drinks']};
+ const tabs=Object.keys(all).map(k=>labels[k][en?1:0]);
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -2463,7 +2547,7 @@ function DiaryBook(list,en){
     out+='<c r="'+col(i)+(j+1)+'" s="'+style+'" t="'+(isText?'inlineStr':'n')+'">'+(v==null?'':isText?'<is><t xml:space="preserve">'+esc(v)+'</t></is>':'<v>'+v+'</v>')+'</c>';
    });out+='</row>';
   });
-  return out+'</sheetData>'+(idx<2||idx===4?'<autoFilter ref="A1:'+col(widths.length-1)+data.length+'"/>':'')+'</worksheet>';
+  return out+'</sheetData>'+(idx<2||idx>=4?'<autoFilter ref="A1:'+col(widths.length-1)+data.length+'"/>':'')+'</worksheet>';
  }
   const styles=xml+'<styleSheet xmlns="'+ns+'"><numFmts count="3"><numFmt numFmtId="164" formatCode="yyyy-mm-dd"/><numFmt numFmtId="165" formatCode="0.0"/><numFmt numFmtId="166" formatCode="0.0%"/></numFmts>'+
     '<fonts count="2"><font><sz val="10"/><color rgb="FF263F5A"/><name val="Microsoft YaHei"/></font><font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Microsoft YaHei"/></font></fonts>'+
@@ -2542,7 +2626,7 @@ async function unzip(file,excel){
    const len=u16(p+28),name=decoder.decode(arr.subarray(p+46,p+46+len)),off=u32(p+42);
    const method=u16(p+10),size=u32(p+24),packed=u32(p+20),crc=u32(p+16),locked=u16(p+8)&1;
    p+=46+len+u16(p+30)+u16(p+32);
-   if(!(excel?/^xl\/(?:sharedStrings|worksheets\/sheet[0-9]{1,2})\.xml$/:/^(?:daily|events|legacy)\.csv$/i).test(name))continue;
+   if(!(excel?/^xl\/(?:sharedStrings|worksheets\/sheet[0-9]{1,2})\.xml$/:/^(?:daily|events|legacy|drinks)\.csv$/i).test(name))continue;
    if(files.has(name)||locked||u32(off)!==0x04034b50||![0,8].includes(method)||size>16000000||(total+=size)>32000000)fail();
    const start=off+30+u16(off+26)+u16(off+28);
    if(start+packed>arr.length)fail();
@@ -2734,7 +2818,33 @@ function entry(r,prior,fromCSV){
  for(const k of ['effort','drift'])if(present(r['old_'+k]))e[k]=number(r['old_'+k]);
  return e;
 }
+// Reorder, then stamp the daily drinks. Never append them a second time.
+function restorePours(day,detail,expected){
+ let timed=0;
+ for(const kind of Object.keys(D.drinkTypes)){
+  const original=day[kind]||[],items=detail.filter(r=>r.drink_group===kind).sort((a,b)=>a.index-b.index);
+  if(items.length!==original.length)throw Error('needDrinks');
+  if(!items.length)continue;
+  const available=new Map();
+  for(const v of original){
+   const code=typeof v==='string'?v:'custom';
+   if(!available.has(code))available.set(code,[]);
+   available.get(code).push(v);
+  }
+  day[kind]=items.map((r,i)=>{
+   if(r.index!==i+1)fail();
+   const item=available.get(r.drink_code)?.shift();
+   if(!item)throw Error('needDrinks');
+   if(r.drink_code==='custom'&&r.drink_name!==item.name&&!(r.csv&&r.drink_name==="'"+item.name))throw Error('needDrinks');
+   if(!present(r.local_time))return item;
+   timed++;
+   return {item,time:clock(r.local_time),id:present(r.drink_id)?String(r.drink_id):D.blankEvent().id};
+  });
+ }
+ if(expected!==undefined&&timed!==expected)throw Error('needDrinks');
+}
 function assemble(inputs,limit=D.localDay()){
+ const drinkRows=new Map(),drinkExpected=new Map();
  const byDate={},old={},seen=new Set(),expected={},medExpected={},legacyNeeded=new Set();
  let recognized=0;
  for(const {grid,fromCSV} of inputs){
@@ -2744,15 +2854,24 @@ function assemble(inputs,limit=D.localDay()){
   if(!has('date')||has('container'))continue;
   if(fields.filter(Boolean).length!==new Set(fields.filter(Boolean)).size)fail();
   const historical=has('energy')||has('motion_illusion')||has('light_tolerance');
-  const timed=has('local_time'),prior=timed&&has('sense')&&!has('concern');
+  const pour=has('drink_group')&&has('drink_code');
+  const timed=has('local_time')&&!pour,prior=timed&&has('sense')&&!has('concern');
   const daily=!historical&&!timed&&['sleep_hours','period','cups_water','half_cups_water','jugs_water','tea_cups','coffee_cups','redbull_cans','monster_cans','cola_cans','other_drinks','total_water_cups','any_med','check_ins'].some(has);
-  if(!historical&&!daily&&!timed)continue;
+  if(!historical&&!daily&&!timed&&!pour)continue;
   recognized++;
   for(const row of grid.slice(1)){
    if(!row.some(present))continue;
    if(row.slice(fields.length).some(present))fail();
    const r=Object.fromEntries(fields.map((k,i)=>[k,row[i]])),day=dayKey(r.date);
    if(day>limit)throw Error('date');
+   if(pour){
+    if(!Object.hasOwn(D.drinkTypes,r.drink_group)||!present(r.drink_code)||!has('local_time'))fail();
+    if(!drinkRows.has(day))drinkRows.set(day,[]);
+    const detail=drinkRows.get(day);
+    if(detail.length>=8192)fail();
+    detail.push({...r,index:count(r.drink_index),csv:fromCSV});
+    continue;
+   }
    if(historical){if(old[day])throw Error('repeat');old[day]=oldRecord(r);continue}
    const d=byDate[day]??={events:[]};
    if(timed){
@@ -2761,6 +2880,7 @@ function assemble(inputs,limit=D.localDay()){
    }else{
     if(seen.has(day))throw Error('repeat');seen.add(day);
     dayFields(d,r);
+    if(present(r.timed_drinks))drinkExpected.set(day,number(r.timed_drinks));
     if(bit(r.legacy_record))legacyNeeded.add(day);
     if(present(r.check_ins))expected[day]=number(r.check_ins);
     if(present(r.med_check_ins))medExpected[day]=number(r.med_check_ins);
@@ -2769,6 +2889,7 @@ function assemble(inputs,limit=D.localDay()){
   }
  }
  if(!recognized)fail();
+ for(const day of drinkRows.keys())if(!seen.has(day))throw Error('needDrinks');
  for(const day of legacyNeeded)if(!old[day])throw Error('needLegacy');
  for(const [day,d] of Object.entries(D.migrate(old,limit))){
    if(!byDate[day])byDate[day]=d;
@@ -2777,6 +2898,7 @@ function assemble(inputs,limit=D.localDay()){
  }
  for(const [day,d] of Object.entries(byDate)){
   if(expected[day]>d.events.length||medExpected[day]>d.events.filter(e=>e.meds?.length).length)throw Error('needEvents');
+  if(drinkRows.has(day)||drinkExpected.get(day))restorePours(d,drinkRows.get(day)||[],drinkExpected.get(day));
   d.events=D.sortEvents(d.events);
   if(!D.isDay(d))fail();
  }
@@ -3018,6 +3140,8 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
    if(r.waterMl!=null)parts.unshift(t('白水 ','Water ')+r.waterMl+' mL');
    if(r.totalMl!=null)parts.push(t('总计 ','Total ')+r.totalMl+' mL');
    if(parts.length)paragraph(parts.join('   ·   '),r.date);
+   const timedDrinks=D.timedPours(r,en);
+   if(timedDrinks.length)paragraph(t('饮用时间    ','Drink times    ')+timedDrinks.map(p=>p.time+' '+p.name).join('   ·   '),r.date,sub,0,14.5);
    if(r.untimedMeds!=null)paragraph(t('旧版用药（未记时间）    ','Prior medication (untimed)    ')+(r.untimedMeds.length?r.untimedMeds.map(m=>D.drugLabel(m,en)).join(' / '):t('未用药','None')),r.date);
    if(r.legacy)paragraph(t('旧版日记录    头痛 ','Legacy daily entry    Pain ')+ntext(r.legacy.headache),r.date);
    for(const e of r.events){
@@ -3086,7 +3210,10 @@ const DiarySync=(()=>{
     if(!day[kind]?.length)continue;
     const values=prev[date]?.[kind]||[],old=prior[date]?.[kind]||[],used=new Set();
     (ids[date]??={})[kind]=day[kind].map((v,i)=>{
-     const j=!used.has(i)&&eq(v,values[i])?i:values.findIndex((item,k)=>!used.has(k)&&eq(item,v));
+     // Retiming must keep the existing sync identity, even for otherwise identical cups.
+     const matches=other=>eq(v,other)||(v.id&&v.id===other?.id);
+     let j=!used.has(i)&&matches(values[i])?i:values.findIndex((item,k)=>!used.has(k)&&matches(item));
+     if(j<0&&values[i]!=null&&!used.has(i)&&(!v.id||!values[i].id)&&eq(Diary.drinkValue(v),Diary.drinkValue(values[i])))j=i;
      if(j<0||!old[j])return unique();
      used.add(j);return old[j];
     });
@@ -3161,11 +3288,12 @@ const DiarySync=(()=>{
      const v=pick(d+'/'+k,bv,lv,rv);if(eq(v,rv))assign(rv,ri);else assign(lv,li);
      continue;
     }
-    const prev=new Set(bi),left=new Set(li),right=new Set(ri),values=new Map();
-    for(const [links,items] of [[ri,rv],[li,lv]])links.forEach((id,i)=>{
-     if(prev.has(id)&&(!left.has(id)||!right.has(id)))return;
-     if(values.has(id))check(eq(values.get(id),items[i]));values.set(id,items[i]);
-    });
+    const entries=(links,items)=>new Map(links.map((id,i)=>[id,items[i]]));
+    const prev=entries(bi,bv),left=entries(li,lv),right=entries(ri,rv),values=new Map();
+    for(const id of new Set([...ri,...li])){
+     const v=pick(d+'/'+k+'/'+id,prev.get(id),left.get(id),right.get(id));
+     if(v!==undefined)values.set(id,v);
+    }
     if(values.size)assign([...values.values()],[...values.keys()]);
    }
    if(drinkTypes.some(k=>day[k]!==undefined)){
@@ -3315,6 +3443,10 @@ if(typeof module!=='undefined')module.exports=DiarySync;
 // Version numbers identify the application. The journal storage format has its own version.
 const DaynoteRelease=(()=>{
  const history=[
+  {version:'1.8.0',changes:[
+   ['今天添加饮水、咖啡、茶或其他饮品时自动记下时间。可直接改时间，也可稍后在时间轴或饮品列表修改。','Water, coffee, tea and other drinks get a time when added today. Change it now or later in the timeline or drink list.'],
+   ['饮品跟随当天的记录按时间排列，每日总量只算一次。以往未记时间的饮品可补时间。请先更新所有设备。','Drinks appear alongside check-ins and count once toward daily totals. You can add a time to older drinks. Update all devices before use.']
+  ]},
   {version:'1.7.0',changes:[
    ['状态槽的运动、休息旁新增笔记本电脑图标，代表工作/学习。三选一，再点可取消。','Choose the laptop for work or study alongside exercise and rest. Tap the selected activity again to clear it.'],
    ['每条记录单独保存活动，时间轴、月回顾、导出和双语报告都会显示。请先在各台设备上更新，再使用新选项。','Each check-in keeps its own activity in the timeline, monthly review, exports and reports. Update all devices before using the new option.']
@@ -3777,19 +3909,38 @@ function bindChoices(){
    mark();
  };
 }
-function dayTimeline(events){
- const list=D.sortEvents(events.filter(e=>D.validTime(e.time)));
+function timelineRows(day){
+ // A drink is a point on the clock, never a symptom observation.
+ const checks=day.events.map((event,index)=>({event,index,time:event.time})).filter(r=>D.validTime(r.time));
+ return D.sortEvents([...checks,...D.timedPours(day,en)]);
+}
+const pourVolume=p=>p.ml==null?'':ml(p.ml);
+const pourDetails=p=>[p.name,pourVolume(p),p.kind==='caffeine'?unitText(p.units):'',p.mg==null?'':mg(p.mg)].filter(Boolean).join(' · ');
+function pourMoment(p,segment,space){
+ const desc=safe(pourDetails(p)),edit=t('修改时间','Edit time');
+ return `<details class="moment pourMoment" data-time="${p.time}" data-segment="${segment}" style="--gap:${space}px">
+  <summary aria-label="${p.time} · ${desc}"><time datetime="${p.time}">${p.time}</time><span class="momentPin" aria-hidden="true"></span>
+   <span class="pourStrip"><span class="momentIcon" data-symbol="${p.kind}">${dIcon(p.item)}</span><bdi>${safe(p.name)}</bdi><small>${pourVolume(p)}</small></span>${icon('down','momentMore')}</summary>
+  <div class="momentText">${desc}<button type="button" class="textBtn retime" data-pour="${p.kind}-${p.index}">${icon('clock')}${edit}</button></div>
+ </details>`;
+}
+function dayTimeline(day){
+ const list=timelineRows(day);
  if(!list.length)return '';
  const title=t('当日时间轴','Daily timeline');
- const legend=list.some(D.markedMigraine)?`<small class="trackKey">${t('偏头痛','Migraine')}</small>`:'';
+ const legend=day.events.some(D.markedMigraine)?`<small class="trackKey">${t('偏头痛','Migraine')}</small>`:'';
  const glyph=(field,code,label)=>`<span class="momentIcon" data-symbol="${field}" title="${safe(label)}">${icon(skySymbols[code]||code)}</span>`;
  const minutes=time=>60*Number(time.slice(0,2))+Number(time.slice(3));
- const points=list.map((e,i)=>{
-   const marked=D.markedMigraine(e),next=list[i+1];
+ let active=false;
+ const points=list.map((point,i)=>{
+   const {event:e,time}=point,next=list[i+1];
+   if(e)active=D.markedMigraine(e);
    // Keep close check-ins readable. The connecting line belongs to its starting point.
-   const gap=next?minutes(next.time)-minutes(e.time):null;
+   const gap=next?minutes(next.time)-minutes(time):null;
    const space=gap==null?0:Math.min(22,Math.round(gap/12));
-   const segment=gap===0?'same':marked?'migraine':'base';
+   const segment=gap===0?'same':active?'migraine':'base';
+   if(!e)return pourMoment(point,segment,space);
+   const marked=active;
    const symbols=[];
    for(const k of Object.keys(D.contextKeys))if(e[k])symbols.push(glyph(k,e[k],D.contextLabel(e[k],en)));
    if(e.meds?.length)symbols.push(glyph('medicine','pill',medList(e)));
@@ -3839,7 +3990,7 @@ function renderJournal(){
   </div>
   <div class="dailyGroup sideSleep">${badge('moon',t('睡眠与经期','Sleep & cycle'))}${sleep}</div>
   ${day.meds!=null?`<div class="dailyGroup prevMeds"><span>${t('旧版用药 · 未记时间','Prior medication · untimed')}</span><strong>${safe(medList(day))}</strong></div>`:''}
-  ${dayTimeline(current().events)}
+  <div id="timelineSlot">${dayTimeline(current())}</div>
  </section>
  ${compact?'':'<section id="pastEntries" class="card logCard"></section>'}
  </aside>`;
@@ -3913,7 +4064,7 @@ function renderJournal(){
   const discard=()=>{const copy={...drafts};delete copy[date];if(persist(rows,copy)){resetForm();renderJournal()}};
   if(isDirty())confirmAction(t('放弃这次修改？','Discard changes?'),t('只清除当前草稿，已确认的饮品和以往记录不受影响。','Only this draft will be discarded. Saved drinks and earlier entries will stay.'),t('放弃','Discard'),discard,true);else discard();
  };
- renderStatus();renderMeds();renderDrinks();renderHistory();bindUndo(date);
+ renderStatus();renderMeds();renderDrinks(false);renderHistory();bindUndo(date);
 }
 function meter(i){
  const f=D.fields[i],v=form.event[f.key],s=$('score'+i),g=$('sGroup'+i);
@@ -4119,13 +4270,9 @@ function legacyDialog(data,k=date){
 }
 
 
-function drinkName(v){
- if(v==='glass')return t('一杯水','Full glass');
- if(v==='half')return t('半杯水','Half glass');
- if(v==='jug')return t('一壶水','Water bottle');
- return D.drinkInfo(v,{},en).name;
-}
+const drinkName=v=>D.pourName(v,en);
 function dIcon(s){
+ s=D.drinkValue(s);
  const key=s==='glass'?'water':typeof s==='object'?'takeaway':s==='redbull'?'can':s==='monster'?'tallcan':s==='cola'?'soda':s;
  return icon(key,'drink-'+key);
 }
@@ -4178,22 +4325,26 @@ function sizeDialog(){
   toast(t('设置已保存','Serving sizes saved'));
  };
 }
-function singleDrink(add){
+function singleDrink(add,clock){
+ const chosenTime=clock.get();
+ if(chosenTime===null)return;
  dialog(t('一次性饮品','One-time drink'),`<p class="tiny">${t('只记这一次，不加入常用选项。','Logged for this date only. It will not be added to the menu.')}</p>
+ ${pourClock(chosenTime)}
  <label for="oneName">${t('饮品名称','Drink name')}</label><input class="passInput" id="oneName" maxlength="50" placeholder="${t('例如某款运动饮料','e.g. a sports drink')}">
  <label class="sizeLine">${t('份数（整数）','Whole units')}<input type="number" id="oneUnits" step="1" inputmode="numeric" min="0" max="999" value="1"></label>
  <label class="sizeLine">${t('容量（选填）','Volume (optional)')}<input type="number" id="oneMl" step="1" inputmode="numeric" min="1" max="5000" placeholder="—">mL</label>
  <label class="sizeLine">${t('整杯咖啡因（选填）','Caffeine (optional)')}<input type="number" id="oneMg" step="1" inputmode="numeric" min="0" max="10000" placeholder="—">mg</label>
  <p class="fineprint">${t('不清楚含量可留空，明确不含咖啡因可填 0。','Leave mg blank if unknown. Enter 0 for caffeine-free drinks.')}</p>
  <div id="oneErr" class="tiny danger" role="alert"></div><div class="modal-actions"><button class="btn" id="backDrink">${t('返回','Back')}</button><button class="btn primary" id="addOne">${t('添加并选中','Add and select')}</button></div>`);
+ const customClock=bindPourClock(clock.manual());
  $('oneName').focus();
- $('backDrink').onclick=()=>drinkDialog('caffeine');
+ $('backDrink').onclick=()=>drinkDialog('caffeine',customClock.manual()?customClock.get():undefined);
  $('oneMg').oninput=()=>{if($('oneMg').value==='0')$('oneUnits').value='0'};
  $('addOne').onclick=()=>{
   const num=id=>$(id).value===''?null:+$(id).value;
   const item={name:$('oneName').value.trim(),units:num('oneUnits'),ml:num('oneMl'),mg:num('oneMg')};
   if(!D.validExtra(item)){$('oneErr').textContent=t('请检查名称和份数。数值请填整数。','Check the name and units. Use whole numbers.');return}
-  add(item);
+  const time=customClock.get();if(time!==null)add(item,time);
  };
 }
 // Count equivalent cups and personal caffeine units independently of physical containers.
@@ -4238,8 +4389,12 @@ function renderDayDrinkList(day,q){
  if(details.hidden)details.open=false;
  $('brewShare').innerHTML=brews.length?brews.map(item=>`<span><bdi>${safe(item.name)}</bdi> <b>${unitText(item.units)}</b></span>`).join(''):t('一壶按 4 杯计','4 cups per bottle');
 }
-function renderDrinks(){
+function renderDrinks(redraw=true){
  const day=current(),q=D.drinks(day);
+ if(redraw)$('timelineSlot').innerHTML=dayTimeline(day);
+ all('[data-pour]').forEach(b=>b.onclick=()=>{
+   const [k,i]=b.dataset.pour.split('-');editPourTime(k,+i);
+ });
  $('drinks').innerHTML=['water','caffeine'].map(k=>{
   const w=k==='water',items=day[k]||[],tiles=items.slice(0,7);
   const label=w?t('饮水','Water'):t('咖啡因','Caffeine');
@@ -4255,7 +4410,8 @@ function renderDrinks(){
  const canUndo=undoOp&&undoOp.date===date&&D.same(undoOp.after,drinkState(day));
  $('drinkUndo').hidden=!canUndo;
  if(canUndo){
-  $('undoText').textContent=(undoOp.add?t('已添加','Added'):t('已删除','Removed'))+' · '+(undoOp.name?drinkName(undoOp.name):t('零杯记录','Zero entry'));
+   const verb=undoOp.op==='time'?t('时间已改','Time updated'):undoOp.add?t('已添加','Added'):t('已删除','Removed');
+   $('undoText').textContent=[verb,undoOp.name?drinkName(undoOp.name):t('零杯记录','Zero entry'),undoOp.time].filter(Boolean).join(' · ');
   $('undoDrink').onclick=()=>{
     if(!undoOp||undoOp.date!==date||!D.same(undoOp.after,drinkState(current())))return;
     const revert={...current()};for(const key of ['water','caffeine','sizes'])delete revert[key];Object.assign(revert,D.clone(undoOp.before));
@@ -4263,28 +4419,61 @@ function renderDrinks(){
   };
  }
 }
-function drinkDialog(k){
+function pourClock(time){
+ const showingToday=date===D.localDay();
+ return `<div class="pourClock"><label for="drinkTime">${icon('clock')}${t('饮用时间','Drink time')}</label>
+  <input id="drinkTime" type="time" step="60" value="${time}">
+  ${showingToday?refreshButton('drinkNow'):`<small>${t('可留空','Optional')}</small>`}</div>`;
+}
+function bindPourClock(manual=false){
+ const el=$('drinkTime');
+ el.oninput=el.onchange=()=>{manual=true};
+ if($('drinkNow'))$('drinkNow').onclick=()=>{el.value=D.timeNow();manual=false};
+ return {manual:()=>manual,get:()=>{
+  if(!el.reportValidity()||el.value&&!D.validTime(el.value))return null;
+  return manual?el.value:date===D.localDay()?D.timeNow():'';
+ }};
+}
+function changePour(day,k,op,v,time=''){
+ if(op==='add'&&day[k]?.length>=4096)return;
+ if(!D.same(drinkState(day),drinkState(current()))){dlg.close();renderDrinks();toast(t('饮品已更新，请重新选择。','Drinks changed. Please select again.'));return}
+ const changed=D.drinkChange(current(),k,op,v,cupSizes,time);
+ if(!writeDay(changed))return;
+ dlg.close();
+ undoOp={date,op,add:op==='zero'||op==='add',name:op==='remove'||op==='time'?day[k][v]:v,time:op==='remove'?day[k][v].time:time,before:drinkState(day),after:drinkState(changed)};
+ renderDrinks();
+}
+function editPourTime(k,index,back=false){
+ const day=current(),v=day[k]?.[index];if(!v)return;
+ const prev=v.time||'';
+ dialog(drinkName(v),`<p class="tiny">${dname(date)}</p>${pourClock(prev)}
+  <div class="modal-actions"><button class="btn" id="pourBack">${t('取消','Cancel')}</button>
+  <button class="btn primary" id="savePourTime">${t('保存时间','Save time')}</button></div>`);
+ const clock=bindPourClock(true);
+ $('pourBack').onclick=()=>back?drinkDialog(k):dlg.close();
+ $('savePourTime').onclick=()=>{
+   const time=clock.get();if(time===null)return;
+   if(time===prev){dlg.close();return}
+   changePour(day,k,'time',index,time);
+ };
+}
+function drinkDialog(k,selectedTime){
  const w=k==='water',title=w?t('饮水','Water'):t('咖啡因','Caffeine'),day=current(),items=day[k],totals=D.drinks(day);
  const value=w?cupText(totals.waterCups):countDrinks(totals.cafCups)+(items?' · '+unitText(totals.cafUnits):'');
  const desc=w?t('一壶按 4 杯计。','One bottle counts as four glasses.'):t('点一下记一杯或一罐。统计时按饮品估算咖啡因。','Tap to log one drink. Caffeine is estimated by beverage in Summary.');
  const sizes=D.drinkTypes[k],s=hasDrinks(day)?day.sizes||{}:cupSizes;
- const amount=v=>{if(!w){const a=D.drinkInfo(v,s,en);return unitText(a.units)+(a.ml!=null?' · '+ml(a.ml):'')}
+ const amount=v=>{v=D.drinkValue(v);if(!w){const a=D.drinkInfo(v,s,en);return unitText(a.units)+(a.ml!=null?' · '+ml(a.ml):'')}
   const n=D.waterPortions[v];return cupText(n)+(s.water?' · '+ml(n*s.water):'')};
- dialog(title+' · '+value,`<p>${dname(date)}<br>${desc}</p>
+ dialog(title+' · '+value,`<p class="tiny">${dname(date)} · ${desc}</p>
+ ${pourClock(selectedTime??(date===D.localDay()?D.timeNow():''))}
  <div class="sizeGrid ${w?'waterGrid':'beverageGrid'}">${sizes.map(v=>`<button class="sizePick" data-drink="${v}">${dIcon(v)}<span class="pickCaption"><strong>${drinkName(v)}</strong><small>${w&&s.water&&v!=='jug'?ml(D.waterPortions[v]*s.water):amount(v)}</small></span></button>`).join('')}${w?'':`<button class="sizePick" id="oneDrink">${icon('plus')}<strong>${t('其他','Other')}</strong><small>${t('仅这一次','One time')}</small></button>`}</div>
- ${!items?`<button class="textBtn quietBtn" id="zeroDrink">${t('没喝，记为 0','Log zero for this date')}</button>`:items.length===0?`<button id="clearDrink" class="textBtn quietBtn">${t('删除零杯记录','Remove zero entry')}</button>`:`<div class="drinkHistory">${items.map((v,i)=>`<div class="between"><span>${dIcon(v)} ${safe(drinkName(v))} · ${amount(v)}</span><button class="textBtn danger" data-drop="${i}">${icon('trash')}${t('删除','Delete')}</button></div>`).join('')}</div>`}
+ ${!items?`<button class="textBtn quietBtn" id="zeroDrink">${t('没喝，记为 0','Log zero for this date')}</button>`:items.length===0?`<button id="clearDrink" class="textBtn quietBtn">${t('删除零杯记录','Remove zero entry')}</button>`:`<div class="drinkHistory">${items.map((v,i)=>`<div class="between"><button type="button" class="textBtn drinkStamp" data-retime="${i}" aria-label="${safe(drinkName(v))} · ${v.time||''} ${t('修改时间','Edit time')}">${v.time||t('补时间','Set time')}${icon('pen')}</button><span>${dIcon(v)} ${safe(drinkName(v))} · ${amount(v)}</span><button class="textBtn danger" data-drop="${i}">${icon('trash')}${t('删除','Delete')}</button></div>`).join('')}</div>`}
  <div class="modal-actions"><button class="textBtn" id="changeSize">${t('杯量与份数','Serving sizes')}</button><button class="btn" id="drinkCancel">${t('关闭','Close')}</button></div>`);
- function apply(op,v){
-  if(op==='add'&&items?.length>=4096)return;
-  const changed=D.drinkChange(day,k,op,v,cupSizes);
-  dlg.close();
-  if(writeDay(changed)){
-   undoOp={date,add:op==='zero'||op==='add',name:op==='remove'?items[v]:v,before:drinkState(day),after:drinkState(changed)};
-   renderDrinks();
-  }
- }
- all('[data-drink]').forEach(b=>b.onclick=()=>apply('add',b.dataset.drink));
- if(!w)$('oneDrink').onclick=()=>singleDrink(v=>apply('add',v));
+ const clock=bindPourClock(selectedTime!=null);
+ const apply=(op,v,time='')=>{if(time!==null)changePour(day,k,op,v,time)};
+ all('[data-drink]').forEach(b=>b.onclick=()=>apply('add',b.dataset.drink,clock.get()));
+ if(!w)$('oneDrink').onclick=()=>singleDrink((v,time)=>apply('add',v,time),clock);
+ all('[data-retime]').forEach(b=>b.onclick=()=>editPourTime(k,+b.dataset.retime,true));
  all('[data-drop]').forEach(b=>b.onclick=()=>apply('remove',+b.dataset.drop));
  if($('zeroDrink'))$('zeroDrink').onclick=()=>apply('zero');
  if($('clearDrink'))$('clearDrink').onclick=()=>apply('clear');
@@ -4602,6 +4791,9 @@ function stateOfDay(r,k){
  return 'logged';
 }
 const reviewStateLabel=x=>({migraine:t('偏头痛','Migraine'),pain:t('其他头痛','Other headache'),clear:t('无头痛','Clear'),warning:t('预感','Premonition'),logged:t('仅其他记录','Other log'),empty:t('未记录','No log'),draft:t('草稿','Draft')})[x];
+function weekPour(p){
+ return `<article class="weekPour"><time>${p.time}</time><span class="momentIcon" data-symbol="${p.kind}">${dIcon(p.item)}</span><bdi>${safe(pourDetails(p))}</bdi></article>`;
+}
 function weekEntry(e,i){
  const marked=e.headState==='premonition'||e.concern;
   const type=D.markedMigraine(e)?'migraine':e.headache>0?'pain':e.headache===0?'clear':marked?'warning':'logged';
@@ -4634,7 +4826,7 @@ function renderMonth(){
   r.untimedMeds!=null?detail('pill',t('旧版用药 · 未记时间','Prior medication · untimed'),medList({meds:r.untimedMeds})):''
  ].join(''):'';
  const brew=r?D.brewStats([r],en).map(d=>safe(d.name)+' × '+d.count+(d.ml==null?'':' ('+ml(d.ml)+')')).join(' · '):'';
- const entries=r?.events||[];
+ const entries=r?.events||[],timeline=r?timelineRows(r):[];
  const addLabel=drafts[k]?t('继续草稿','Resume draft'):r?t('补记 / 修改当天','Add or edit'):t('添加记录','New check-in');
  const title=new Date(a+'T12:00:00').toLocaleDateString(en?'en-US':'zh-CN',{year:'numeric',month:'long'});
  const tabs=[['peak',t('每日最高分','Daily peak')],['days',t('累计天数','Days to date')],['day',t('当日变化','Selected day')]];
@@ -4670,7 +4862,7 @@ function renderMonth(){
    ${undoBox(k)}
    ${facts?`<div class="dayFacts">${facts}</div>`:''}
    ${brew?`<p class="weekBrew">${brew}</p>`:''}
-   ${entries.length?`<div class="weekTimeline">${entries.map(weekEntry).join('')}</div>`:`<div class="weekEmpty">${icon('leaf')}<p>${drafts[k]?t('这一天还有未保存的草稿。','There is an unsaved draft for this date.'):r?t('仅有每日记录。','Daily details only.'):t('这一天还没有记录。','No entries on this date.')}</p></div>`}
+   ${timeline.length?`<div class="weekTimeline">${timeline.map(p=>p.event?weekEntry(p.event,p.index):weekPour(p)).join('')}</div>`:`<div class="weekEmpty">${icon('leaf')}<p>${drafts[k]?t('这一天还有未保存的草稿。','There is an unsaved draft for this date.'):r?t('仅有每日记录。','Daily details only.'):t('这一天还没有记录。','No entries on this date.')}</p></div>`}
    <div class="weekControls">${r?.legacy?`<button id="viewOld" class="textBtn">${t('查看旧版记录','View earlier record')}</button>`:''}${r?`<button id="deleteDay" class="textBtn danger">${icon('trash')}${t('删除这一天','Delete day')}</button>`:''}</div>
   </section>
   ${tagPanel(list)}
@@ -4709,8 +4901,8 @@ function exportDialog(){
  `<div class="dual"><button class="btn" id="zhPdf" ${full.length?'':'disabled'}>中文 PDF</button><button class="btn" id="enPdf" ${full.length?'':'disabled'}>English PDF</button></div>
  <p class="fineprint">${t('备注和自填药名保留原文。报告与表格未加密，分享前请核对。','Notes and custom medication names stay in the original language. Review unencrypted files before sharing.')}</p>
  <h3 class="dialogSection">${t('原始数据','Raw files')}</h3>`+
- buttonFile('xlsx','table',t('Excel 工作簿','Excel workbook'),t('按天记录饮品、经期和睡眠。按次记录症状、用药、状态槽和备注。','Daily drinks, period and sleep. Each check-in includes symptoms, medication, reserves and notes.'))+
- buttonFile('csv','download',t('CSV 原始数据包','CSV bundle'),t('按天和按次分别导出，含原文备注 · ZIP','Separate daily and timed tables, including notes · ZIP'))+
+ buttonFile('xlsx','table',t('Excel 工作簿','Excel workbook'),t('每日总量和饮用时间分表保存。按次记录症状、用药、状态槽和备注。','Daily totals and individual drink times. Each check-in includes symptoms, medication, reserves and notes.'))+
+ buttonFile('csv','download',t('CSV 原始数据包','CSV bundle'),t('每日汇总、各次记录、饮用时间和原文备注 · ZIP','Daily totals, check-ins, drink times and notes · ZIP'))+
  buttonFile('syncFromExport','cloud',syncTitle(),t('GitHub 私有仓库 · 加密同步','Private GitHub repository · Encrypted sync'))+
  buttonFile('toBackup','storage',t('备份与恢复','Backup & restore'),t('加密自动备份、JSON 和导入','Encrypted backups, JSON and import'))+`<p class="danger" id="exportErr"></p>`);
  $('toBackup').onclick=backupDialog;$('syncFromExport').onclick=syncDialog;
@@ -4873,6 +5065,7 @@ function importDialog(){
  buttonFile('template','table',t('下载空白 CSV 模板','Download CSV templates'),t('填写自己的历史记录，两张表可同时选中导入。','Fill in past records and select both files together.'))+
  `<div class="folder-pane importGuide"><strong>${t('填写模板','Using templates')}</strong>
  <p>${t('daily.csv 每天一行，填日期、睡眠小时数、经期和饮品数量。经期 1，非经期 0。half_cups_water 填半杯的次数。','Use daily.csv for sleep hours, period (1 yes, 0 no) and drinks. Enter the number of half glasses in half_cups_water.')}</p>
+ <p>${t('有饮用时间时，导出包还包含 drinks.csv。恢复时请一起选择，或直接导入整个 ZIP。','When drink times are recorded, include drinks.csv on import or select the whole ZIP file.')}</p>
  <p>${t('events.csv 每次一行，日期和时间示例 2026-01-02、08:30。head_state 填 no_pain（无头痛）、migraine（偏头痛）或 premonition（预感），也可留空。选预感时可同时填写 headache 分数。','Use events.csv for check-ins. Use YYYY-MM-DD and HH:MM. For head_state enter no_pain, migraine or premonition, or leave it blank. You can enter a headache score with a premonition.')}</p>
  <p>${t('体力和 SAN 值按 0–100 填写。旧版表会从 0–10 自动换算。可直接选择导出的 ZIP 或 Excel。','Use 0–100 for stamina and mental reserves. Previous 0–10 fields convert automatically. Choose an exported ZIP or workbook directly.')}</p></div>`);
  $('pickImport').onclick=pickImport;
@@ -4899,6 +5092,7 @@ $('file').onchange=async e=>{
   const messages={date:t('检测到未来日期，请检查本机日期和时区。','Check future dates and your device time zone.'),
    repeat:t('每日表的日期重复，请每个日期只保留一行。','There are duplicate dates in the daily table. Use one row per date.'),
    needEvents:t('请同时选择每日表和各次记录表，或直接导入完整导出包。','Select daily.csv and events.csv together or use the full bundle.'),
+   needDrinks:t('饮品明细与每日表不完整或不一致。请同时选择 daily.csv 和 drinks.csv，或导入完整导出包。','Missing or inconsistent drink details. Include daily.csv and drinks.csv together or import the full bundle.'),
    needLegacy:t('请把旧版原始表也一起导入，或使用完整数据包。','Include the legacy sheet or select the complete bundle.'),
    split:t('请把经期、睡眠和饮品放在每日表。症状、用药、状态槽和备注按次填写。','Use daily.csv for period, sleep and drinks. Use events.csv for symptoms, medication, reserves and notes.'),
    empty:t('文件没有可导入的记录。','No records were found.')};
@@ -5235,7 +5429,7 @@ function reviewSync(){
   if(field==='sleep')return v+t(' 小时',' h');
   if(field==='period')return blood({period:v});
   if(field==='menu')return v.map(optionLabel).join(' · ')||'—';
-  if(field==='water'||field==='caffeine')return v.length?v.map(k=>drinkName(k)).join(' · '):'0';
+  if(field==='water'||field==='caffeine')return (Array.isArray(v)?v:[v]).map(k=>[k.time,drinkName(k)].filter(Boolean).join(' ')).join(' · ')||'0';
   if(field==='event')return [tags(v),briefStatus(v),D.eventTags(v).join(' · '),D.fields.slice(1,7).filter(f=>v[f.key]!=null).map(f=>trField(f)+' '+v[f.key]).join(' · '),v.note].filter(Boolean).join('\n');
   return JSON.stringify(v,null,2);
  };
