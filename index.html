@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="daynote-version" content="1.6.2">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-EbUGppj08sPT68xbraYkYu/BhnHMoadxNqzkCinMmw8=' 'sha256-GkqV+t4RkX817RI7n+LWf04wQHIJBKhkNqxbdjDn5MI=' 'sha256-yvkyiFfp8xSvPsAoUdEM9irVi/aVnmKutBT9A19G7wc=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-BqD0Rf5PcDqpSZp5faoJH+ehmNv/Xs4rVjOCyKEevkw=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-l7jkCgCfcOPOofkCS87SQMEFGVcWUFt2yp8Ot3w4l4Q=' 'sha256-4W41ifjJGghaDr7+qP8IVJH008PYpYXpmbKHzWlSQJU='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
+<meta name="daynote-version" content="1.7.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-z+Nlyo76879qHSacXDMYZrfqZ3F9BwaJKzAyDdcCvag=' 'sha256-vM+i4s2yC5GnMNIayW5RbdShzuve3ArpbEUAhBN6e2M=' 'sha256-yvkyiFfp8xSvPsAoUdEM9irVi/aVnmKutBT9A19G7wc=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-BqD0Rf5PcDqpSZp5faoJH+ehmNv/Xs4rVjOCyKEevkw=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-RtGSVkMoLYv30R4B/VfeSn1HYTlmRazZWc1prTI3Zw8=' 'sha256-E/A94KXHs3uiW0dPafDrqTS6IwpN+Fsp1r1h1ooQPxU='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ebe5">
 <meta name="referrer" content="no-referrer">
@@ -1652,7 +1652,7 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 #journal .timeHead{padding-bottom:3px}
 #journal .miniChoices{--tap:35px;--face:28px;display:flex;align-items:center;gap:10px;max-width:100%;min-width:0}
 #journal .weatherOptions{justify-content:flex-end;padding:0 0 4px;margin:0 -3px 0 auto;width:max-content}
-#journal .contextOptions{--between:10px;display:grid;grid-template-columns:repeat(3,minmax(0,2fr)) minmax(0,3fr);gap:var(--between);width:min(100%,calc(9 * var(--tap) + 3 * var(--between)));justify-self:start;margin:0 0 -3px}
+#journal .contextOptions{--between:10px;display:grid;grid-template-columns:repeat(2,minmax(0,2fr)) repeat(2,minmax(0,3fr));gap:var(--between);width:min(100%,calc(10 * var(--tap) + 3 * var(--between)));justify-self:start;margin:0 0 -3px}
 #journal .iconPair{display:flex;align-items:center;min-width:0;flex-shrink:1}
 #journal .miniChoice{--tint:var(--accent);display:grid;place-items:center;width:var(--tap);height:var(--tap);min-width:0;flex:0 1 var(--tap);padding:0;line-height:1}
 #journal .miniChoice span{display:grid;place-items:center;width:var(--face);height:var(--face);border:1px solid var(--border);border-radius:8px;background:var(--fill);color:var(--tint);position:relative}
@@ -2080,24 +2080,23 @@ const weatherLabel=(value,en=false)=>weatherLabels[value]?.[en?1:0]??'';
 function weatherText(e,en=false){
  return Object.keys(weatherKeys).map(k=>weatherLabel(e[k],en)).filter(Boolean).join(' · ');
 }
-// One mutually exclusive, optional choice per pair, local to a single check-in.
-const contextPairs={place:['out','home'],company:['social','alone'],activity:['exercise','rest']};
-const contextKeys={...contextPairs,meal:['hungry','eating','full'],mood:['smile','calm','sad']};
-const contextLabels={out:['外出','Out'],home:['在家','Home'],social:['社交','Social'],alone:['独处','Alone'],exercise:['运动','Exercise'],rest:['休息','Rest'],hungry:['饿','Hungry'],eating:['吃饭','Eating'],full:['饱','Full'],smile:['开心','Happy'],calm:['平静','Calm'],sad:['难过','Sad']};
+// One optional choice per group. Keep the original six daily columns in order.
+const countedContexts={place:['out','home'],company:['social','alone'],activity:['exercise','rest','work']};
+const contextKeys={...countedContexts,meal:['hungry','eating','full'],mood:['smile','calm','sad']};
+const contextLabels={out:['外出','Out'],home:['在家','Home'],social:['社交','Social'],alone:['独处','Alone'],exercise:['运动','Exercise'],rest:['休息','Rest'],work:['工作/学习','Work / study'],hungry:['饿','Hungry'],eating:['吃饭','Eating'],full:['饱','Full'],smile:['开心','Happy'],calm:['平静','Calm'],sad:['难过','Sad']};
 const contextLabel=(value,en=false)=>contextLabels[value]?.[en?1:0]??'';
 const contextText=(e,en=false)=>Object.keys(contextKeys).map(k=>contextLabel(e[k],en)).filter(Boolean).join(' · ');
-// Preserve the original six optional raw export columns for existing spreadsheets.
 function contextCounts(events){
  const counts={};
- for(const [key,pair] of Object.entries(contextPairs)){
-  const [a,b]=pair;
-  let na=0,nb=0;
+ for(const [key,codes] of Object.entries(countedContexts)){
+  let answered=false;
+  for(const code of codes)counts[code]=0;
   for(const e of events){
-   if(e[key]===a)na++;
-   if(e[key]===b)nb++;
+   if(!codes.includes(e[key]))continue;
+   answered=true;
+   counts[e[key]]++;
   }
-  // Missing in both columns means the pair was never answered that day.
-  counts[a]=na+nb?na:null;counts[b]=na+nb?nb:null;
+  if(!answered)for(const code of codes)counts[code]=null;
  }
  return counts;
 }
@@ -2353,7 +2352,7 @@ function drinkChange(original,key,op,value,sizes={}){
  else if(!d.sizes&&!original?.water&&!original?.caffeine)d.sizes=clone(sizes);
  return d;
 }
-return {tagCodes,eventTags,tagStats,markedMigraine,contextPairs,contextKeys,contextLabel,contextText,contextCounts,weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
+return {tagCodes,eventTags,tagStats,markedMigraine,countedContexts,contextKeys,contextLabel,contextText,contextCounts,weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
 })();
 if(typeof module!=='undefined')module.exports=Diary;
 
@@ -2365,7 +2364,7 @@ function rawSheets(list,en=false){
  const D=Diary, tr=(a,b)=>en?b:a, s=D.stats(list);
  const medFields=['any_med','ibuprofen','triptan','naproxen','other_meds'];
  const medCells=m=>[m==null?null:+!!m.length,...D.drugs.map(d=>m==null?null:Number(m.includes(d))),m?.filter(v=>!D.drugs.includes(v)).join('、')||null];
- const contextFields=Object.keys(D.contextKeys),contextCodes=Object.values(D.contextPairs).flat();
+ const contextFields=Object.keys(D.contextKeys),contextCodes=Object.values(D.countedContexts).flat();
  const dHeaders=['date','check_ins','peak_pain','sleep_hours','period',...medFields,'cups_water','jugs_water','total_water_cups','tea_cups','coffee_cups','caffeine_units','water_cup_ml','tea_cup_ml','coffee_cup_ml','water_ml','tea_ml','coffee_ml','total_ml','legacy_record','redbull_cans','monster_cans','cola_cans','other_drinks','caffeine_mg_est','redbull_ml','monster_ml','cola_ml','custom_drinks_json','label_settings_json','other_beverages_ml','half_cups_water','med_check_ins','untimed_meds_json','headache_day','migraine_day','premonition_day','other_headache_day','migraine_episodes','unpaired_migraine_start',...contextCodes.map(k=>k+'_check_ins')];
  const daily=[dHeaders,...list.map(r=>{
   const counts=D.contextCounts(r.events);
@@ -2404,10 +2403,10 @@ function rawSheets(list,en=false){
  ['other_tablets_json',tr('自定义药名和片数，按原名保留。','Custom drug names with their tablet counts, keyed by the original name.')],
  ['place',tr('按次记录，out 外出，home 在家。','Check-in location. out or home.')],
  ['company',tr('按次记录，social 社交，alone 独处。独立于想独处的评分。','Social context. social or alone, independent of the withdrawal rating.')],
- ['activity',tr('按次记录，exercise 运动，rest 休息。','Check-in activity. exercise or rest.')],
+ ['activity',tr('每次可选一项。exercise 运动，rest 休息，work 工作/学习。','Choose one activity per check-in. Use exercise, rest, or work (work or study).')],
  ['meal',tr('按次记录，hungry 饿，eating 吃饭，full 饱。空白为未记。','At check-in, hungry, eating, or full. Blank if unrecorded.')],
  ['mood',tr('按次单选，smile 开心，calm 平静，sad 难过。空白为未记。','Optional mood per check-in. smile = happy, calm = calm, sad = sad. Blank if unrecorded.')],
- ['out_check_ins / home_check_ins / social_check_ins / alone_check_ins / exercise_check_ins / rest_check_ins',tr('按日统计每一项被选中的记录数。未回答的一组两列留空。','Daily check-ins with each response. Both values are blank for an unanswered pair.')],
+ [contextCodes.map(k=>k+'_check_ins').join(' / '),tr('当天选中各状态的记录数。整组未填时，该组各列留空。','Daily check-in counts for each option. All columns in an unanswered group are blank.')],
  ['weather',tr('本次天气。sunny 晴，cloudy 阴，rainy 雨。空白为未记。','Sky at check-in. sunny, cloudy (overcast), or rainy. Blank if unrecorded.')],
  ['feels_like',tr('本次体感。cold 冷，hot 热。空白为未记。','Perceived temperature at check-in. cold or hot. Blank if unrecorded.')],
  ['head_state',tr('no_pain 无头痛，migraine 偏头痛，premonition 预感。预感可同时记头痛分数。旧版按钮值 headache 按 migraine 读取。','no_pain = no headache, migraine = self-reported migraine, premonition = premonition with optional pain score. Prior button value headache is read as migraine.')],
@@ -3316,6 +3315,10 @@ if(typeof module!=='undefined')module.exports=DiarySync;
 // Version numbers identify the application. The journal storage format has its own version.
 const DaynoteRelease=(()=>{
  const history=[
+  {version:'1.7.0',changes:[
+   ['状态槽的运动、休息旁新增笔记本电脑图标，代表工作/学习。三选一，再点可取消。','Choose the laptop for work or study alongside exercise and rest. Tap the selected activity again to clear it.'],
+   ['每条记录单独保存活动，时间轴、月回顾、导出和双语报告都会显示。请先在各台设备上更新，再使用新选项。','Each check-in keeps its own activity in the timeline, monthly review, exports and reports. Update all devices before using the new option.']
+  ]},
   {version:'1.6.2',changes:[
    ['偏头痛发作次数移入累计总结的「有头痛」卡片。分类天数和未配对提示回到「头痛与其他标记」。','The Headache card includes the migraine attack count. Days by type and unmatched starts are back under Headache and markers.'],
    ['当日时间轴去掉分数旁的头部图标，无头痛直接显示 0。','Timeline scores have no head icon. A pain-free entry shows 0.']
@@ -3436,6 +3439,7 @@ const icons={
  alone:'<circle cx="12" cy="7" r="4"/><path d="M4.8 20.5V19A5 5 0 0 1 10 14h4a5 5 0 0 1 5.2 5v1.5"/>',
  exercise:'<g transform="rotate(-40 12 12)"><rect x="4" y="5" width="3.6" height="14" rx="1.2"/><rect x="16.4" y="5" width="3.6" height="14" rx="1.2"/><path d="M7.6 12h8.8M1 9v6m22-6v6M1 12h3m16 0h3"/></g>',
  rest:'<path d="M2 5v15m20 0v-8a3 3 0 0 0-3-3h-7v7M2 16h20"/><circle cx="7" cy="11" r="2.4"/>',
+ work:'<path d="M4 15.5V6a1.5 1.5 0 0 1 1.5-1.5h13A1.5 1.5 0 0 1 20 6v9.5M4 15.5h16l2 3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1Z"/><path d="M10.5 16h3"/>',
  booklet:'<path d="M6 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 18a2 2 0 0 1 2-2h14M9 7h7m-7 4h5"/>',
  sky:'<circle cx="8.4" cy="8.5" r="3.6"/><path d="M8.4 1v1.5M1 8.5h1.4M3 3l1.2 1.2M13.8 3l-1.2 1.2M3 14l1.2-1.2"/><path d="M9.2 20a4 4 0 0 1-.2-8 5.4 5.4 0 0 1 10 1.4A3.3 3.3 0 0 1 19 20Z" fill="var(--chip)"/>',
  rainy:'<path d="M5 14a4 4 0 0 1 1-7.8 6.2 6.2 0 0 1 11.8 1.4A3.4 3.4 0 0 1 19 14M8.5 13l-2 5m6.7-3.5L10.5 21m7-8-2 5"/>',
