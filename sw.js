@@ -1,12 +1,19 @@
 'use strict';
 // Cache only the blank site. Never intercept or cache credentials, API responses or user data.
 const prefix='daynote-safe-'+self.registration.scope+'-';
-const version=prefix+'780BZ1zq0RUTAr';
+const version=prefix+'EfGniMe2n4oeyL';
+const appVersion='1.1.0';
+// The manual version check reads version.json from the network, never from this cache.
+self.addEventListener('message',event=>{
+ if(event.data?.type==='DAYNOTE_VERSION')event.ports[0]?.postMessage({version:appVersion});
+});
 const root=new URL(self.registration.scope);
 const assets=['index.html','icon.png','manifest.webmanifest'].map(f=>new URL(f,root).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(version);
- await c.addAll(assets.map(u=>new Request(u,{cache:'reload',credentials:'omit',redirect:'error'})));
+ const responses=await Promise.all(assets.map(u=>fetch(u,{cache:'reload',credentials:'omit',redirect:'error'})));
+ if(responses.some(r=>!r.ok)||!(await responses[0].clone().text()).includes('<meta name="daynote-version" content="'+appVersion+'">'))throw Error('Incomplete release');
+ await Promise.all(responses.map((r,i)=>c.put(assets[i],r)));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

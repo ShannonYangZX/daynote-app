@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-/2QM9pXl2LtYzV/5KhxCz4RR7/aoc3e3ERdGNVHFmU4=' 'sha256-Un9JOIcSXnjftBUQP6c6zXsM5S5eZ1hlKk6tZHzFBNw=' 'sha256-hmqWL2Y3ziM1tvJ0KD7zGMek9YP3g8tlj9GqBDP6eAM=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-IjQ+k+hExhfMoqXRWI7p3493zU7dKUdPy4RZ2oDL77E=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-RORa12g0Q0eYOf7PL09db8ubQnm4ksWEANeA8KPv9ik='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
+<meta name="daynote-version" content="1.1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-JbgcoOuvSJL+LyunqLL4jSyMdT+AxNtsL6994K/cRH4=' 'sha256-E6Z9eTS7EBNCrbNsurkrNlO+CXVmf372R+Wdh8UtZFY=' 'sha256-ePs6qNsgNZfhW/dQm9bEL02M/2TXAqbKa1MXJ4ILePw=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-b3RQnaPZw6BZpne7jGchZsjk76o45QQm5eWpH1J1UqY=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-QNDtqEzaMnl5eRPMe1ptxk7NbMYwcrtW/UGjAYRnISo=' 'sha256-oED7ZUegnIu4c2C5hIwPzLQYDXhQwecyjIylWshPhlE='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ebe5">
 <meta name="referrer" content="no-referrer">
@@ -1633,6 +1634,44 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .syncImport button{white-space:nowrap}
 @media(max-width:540px){#dialogBody .syncPanel .passInput{font-size:16px}}
 @media(min-width:1211px) and (max-width:1350px){#menu .syncTop.joined span{display:none} .top-inner{grid-template-columns:auto 1fr auto}#menu nav{justify-self:center}}
+
+/* Weather belongs to one check-in. Let two independent selections fit on one line. */
+#journal .gweather .badge{background:var(--chip);color:var(--strong)}
+#journal .weatherOptions{display:grid;align-items:center;grid-template-columns:minmax(0,3fr) 1px minmax(0,2fr);max-width:336px;width:100%;column-gap:clamp(8px,2.3vw,15px)}
+.weatherOptions>i{display:block;height:56%;background:var(--border)}
+.weatherSet{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(4px,1.5vw,9px)}
+.weatherTile{--tint:var(--accent);border:1px solid var(--border);background:var(--fill);color:var(--sub);width:100%;min-width:0;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;position:relative;font-size:.78rem;line-height:1.1}
+.weatherTile .icon{width:43%;height:auto;max-width:23px;stroke-width:1.8;color:var(--tint)}
+.weatherTile[data-sky=sunny]{--tint:#946421}.weatherTile[data-sky=cloudy]{--tint:#566c77}.weatherTile[data-sky=rainy]{--tint:#356b84}.weatherTile[data-sky=cold]{--tint:#416895}.weatherTile[data-sky=hot]{--tint:#a24f37}
+[data-theme=dark] .weatherTile[data-sky=sunny]{--tint:#ddbb79}
+[data-theme=dark] .weatherTile[data-sky=cloudy]{--tint:#b0bfc4}
+[data-theme=dark] .weatherTile[data-sky=rainy]{--tint:#96c0ca}
+[data-theme=dark] .weatherTile[data-sky=cold]{--tint:#a1bde0}
+[data-theme=dark] .weatherTile[data-sky=hot]{--tint:#e9a488}
+@media(hover:hover){.weatherTile:hover{background:var(--hover);border-color:var(--tint)}}
+.weatherTile[aria-pressed=true]{border-color:var(--tint);box-shadow:inset 0 0 0 1px var(--tint);background:var(--chip);background:color-mix(in srgb,var(--tint) 14%,var(--panel));color:var(--ink);font-weight:650}
+.weatherTile[aria-pressed=true]:after{content:'';position:absolute;inset:5px 6px auto auto;width:5px;height:5px;border-radius:50%;background:var(--tint)}
+.weatherTile:lang(en){font-size:.69rem}
+#journal .gweather .controls{grid-template-columns:minmax(0,1fr)}
+@media(max-width:390px){.weatherTile{gap:2px;border-radius:10px;font-size:.74rem}.weatherTile:lang(en){font-size:.63rem}.weatherTile[aria-pressed=true]:after{width:4px;height:4px;top:4px;right:4px}}
+.bottom-help{flex-wrap:wrap;align-items:center;row-gap:3px}
+.bottom-help .textBtn{min-height:34px}
+.versionRow{display:flex;gap:9px 14px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:18px;padding-top:15px;border-top:1px solid var(--line)}
+.versionRow .btn{min-height:40px;font-size:.9rem}
+.versionRow .textBtn{font-size:.9rem;gap:7px;min-height:38px}
+.versionRow.releaseTop{border:0;margin:0;padding:0}
+.versionRow b{font-size:1rem;color:var(--strong)}
+.versionResult{margin:12px 0;padding:11px 14px;background:var(--fill);border-radius:11px;font-size:.92rem;color:var(--sub)}
+.changelogHeading{margin:21px 0 6px;padding-top:14px;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+.releaseItem{position:relative;margin-left:6px;border-left:1px solid var(--border);padding:6px 0 10px 17px}
+.releaseItem:last-child{border-color:transparent;padding-bottom:0}
+.releaseItem:before{content:'';width:9px;height:9px;border-radius:100%;background:var(--chipline);position:absolute;left:-5px;top:14px;box-shadow:0 0 0 3px var(--panel)}
+.releaseItem:first-child:before{background:var(--strong)}
+.releaseItem h3{display:flex;gap:9px;align-items:center}
+.releaseItem small{background:var(--chip);padding:2px 8px;border-radius:12px;color:var(--strong);font-weight:500;font-size:.75rem}
+.releaseItem ul{margin:7px 0 0;padding:0;list-style:none}
+.releaseItem li{margin:5px 0;color:var(--sub);font-size:.9rem;line-height:1.55}
+@media(max-width:440px){.versionRow{gap:7px}.versionRow .btn{font-size:.84rem;padding:8px 10px}.versionRow .textBtn{font-size:.83rem}}
 </style>
 </head>
 <body>
@@ -1643,7 +1682,7 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 <div class="warning syncWarning" id="syncWarning" hidden><span id="syncMsg"></span><button class="textBtn" id="syncAction"></button></div>
 <div id="draftWarning" class="warning" hidden></div>
 <div id="screen"></div>
-<div class="bottom-help"><span id="disk"></span><button class="textBtn" id="backups"></button></div>
+<div class="bottom-help"><span id="disk"></span><button class="textBtn" id="backups"></button><button class="textBtn" id="releaseInfo" type="button"></button></div>
 </main>
 <dialog id="dialog" aria-labelledby="dialogTitle">
   <div class="between dialog-head"><h2 id="dialogTitle"></h2><button class="square small" type="button" id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
@@ -1882,9 +1921,16 @@ const validMeds=names=>names===undefined||(Array.isArray(names)&&names.length<=5
 function validDaily(d){
  return (d.sleep===undefined||validN(d.sleep,24))&&(d.period===undefined||[0,1].includes(d.period))&&validMeds(d.meds);
 }
-function hasEvent(e){return e.meds!==undefined||[...ratingKeys,...oldKeys].some(k=>e[k]!=null)||!!e.concern||!!e.note?.trim()||e.phase!=='check'}
+const weatherKeys={weather:['sunny','cloudy','rainy'],temperature:['cold','hot']};
+const weatherLabels={sunny:['晴','Sunny'],cloudy:['阴','Cloudy'],rainy:['雨','Rain'],cold:['冷','Cold'],hot:['热','Hot']};
+const weatherLabel=(value,en=false)=>weatherLabels[value]?.[en?1:0]??'';
+function weatherText(e,en=false){
+ return Object.keys(weatherKeys).map(k=>weatherLabel(e[k],en)).filter(Boolean).join(' · ');
+}
+function hasEvent(e){return !!e.weather||!!e.temperature||e.meds!==undefined||[...ratingKeys,...oldKeys].some(k=>e[k]!=null)||!!e.concern||!!e.note?.trim()||e.phase!=='check'}
 function isEvent(e,strict=true){
- return validMeds(e?.meds)&&validTabletMap(e)&&only(e,['id','time','note','meds','tablets','headState','phase','concern','sense','worry',...ratingKeys,...oldKeys])&&typeof e.id==='string'&&/^[a-zA-Z0-9_-]{1,72}$/.test(e.id)&&
+ return validMeds(e?.meds)&&validTabletMap(e)&&only(e,['id','time','note','meds','tablets','headState','phase','concern','sense','worry',...Object.keys(weatherKeys),...ratingKeys,...oldKeys])&&typeof e.id==='string'&&/^[a-zA-Z0-9_-]{1,72}$/.test(e.id)&&
+  Object.entries(weatherKeys).every(([key,choices])=>e[key]===undefined||choices.includes(e[key]))&&
   (validTime(e.time)||(!strict&&e.time===''))&&['check','migraine','start','end','old_start','old_end'].includes(e.phase)&&typeof e.concern==='boolean'&&validHead(e)&&
   ['sense','worry'].every(k=>e[k]===undefined||typeof e[k]==='boolean')&&typeof e.note==='string'&&e.note.length<=2000&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/.test(e.note)&&
   [...ratingKeys,...oldKeys].every(k=>e[k]===undefined||(reserve(k)?validInt(e[k],0,100):validN(e[k],10)))&&(!strict||hasEvent(e));
@@ -2094,7 +2140,7 @@ function drinkChange(original,key,op,value,sizes={}){
  else if(!d.sizes&&!original?.water&&!original?.caffeine)d.sizes=clone(sizes);
  return d;
 }
-return {two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
+return {weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
 })();
 if(typeof module!=='undefined')module.exports=Diary;
 
@@ -2114,7 +2160,7 @@ function rawSheets(list,en=false){
    const other=Object.entries(e.tablets||{}).filter(([k])=>!D.drugs.includes(k));
    return [...D.drugs.map(n=>D.tabletCount(e,n)),other.length?JSON.stringify(Object.fromEntries(other)):null];
  };
- const events=[['date','local_time','event','concern',...D.ratingKeys.map(D.fieldKey),'notes','entry_id',...medFields,'head_state','migraine_active',...(prior?['old_effort','old_drift','old_sense','old_worry']:[]),'ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json'],...list.flatMap(r=>r.events.map(e=>[r.date,e.time,e.phase,+e.concern,...D.ratingKeys.map(k=>e[k]),e.note||null,e.id,...medCells(e.meds),e.headState,D.attackValue(e),...(prior?[e.effort,e.drift,e.sense==null?null:+e.sense,e.worry==null?null:+e.worry]:[]),...tabletCells(e)]))];
+ const events=[['date','local_time','event','concern',...D.ratingKeys.map(D.fieldKey),'notes','entry_id',...medFields,'head_state','migraine_active',...(prior?['old_effort','old_drift','old_sense','old_worry']:[]),'ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','weather','feels_like'],...list.flatMap(r=>r.events.map(e=>[r.date,e.time,e.phase,+e.concern,...D.ratingKeys.map(k=>e[k]),e.note||null,e.id,...medCells(e.meds),e.headState,D.attackValue(e),...(prior?[e.effort,e.drift,e.sense==null?null:+e.sense,e.worry==null?null:+e.worry]:[]),...tabletCells(e),e.weather??null,e.temperature??null]))];
  const prev=[D.legacyColumns.map(c=>c[0]),...list.filter(d=>d.legacy).map(d=>D.legacyValues({date:d.date,...d.legacy}))];
  const summary=[[tr('指标','Measure'),tr('数值或均值','Value or mean'),tr('有效天数','Days with data'),tr('头痛日均值','Headache mean'),tr('有效头痛日','Headache n'),tr('无痛日均值','Pain-free mean'),tr('有效无痛日','Pain-free n')],
  [tr('有记录的天数','Days logged'),s.n],[tr('头痛日','Headache days'),s.pain],[tr('无头痛日','Pain-free days'),s.clear],[tr('头痛状态未分类','Unclassified days'),s.unknown],
@@ -2139,6 +2185,8 @@ function rawSheets(list,en=false){
  ['headache_check_ins / migraine_check_ins / other_headache_check_ins',tr('头痛记录总次数等于偏头痛记录与其他头痛记录之和。按次计数，同一次发作可能有多条记录。无按次头痛信息时留空。','Total headache check-ins are the sum of migraine and other headache entries. Multiple entries may refer to the same attack. Blank if no headache status was logged by time.')],
  ['ibuprofen_tablets / triptan_tablets / naproxen_tablets',tr('本条用药记录保存的片数，未设片数时留空。','Tablets reported in this check-in. Blank if no tablet count was specified.')],
  ['other_tablets_json',tr('自定义药名和片数，按原名保留。','Custom drug names with their tablet counts, keyed by the original name.')],
+ ['weather',tr('本次天气。sunny 晴，cloudy 阴，rainy 雨。空白为未记。','Sky at check-in. sunny, cloudy (overcast), or rainy. Blank if unrecorded.')],
+ ['feels_like',tr('本次体感。cold 冷，hot 热。空白为未记。','Perceived temperature at check-in. cold or hot. Blank if unrecorded.')],
  ['head_state',tr('no_pain 无头痛，migraine 偏头痛，premonition 预感。预感可同时记头痛分数。旧版按钮值 headache 按 migraine 读取。','no_pain = no headache, migraine = self-reported migraine, premonition = premonition with optional pain score. Prior button value headache is read as migraine.')],
  ['migraine_active / migraine_day',tr('偏头痛为 1，无头痛为 0。预感或未选留空。保留旧版自报发作。日内有 1 则按 1 计。','Migraine = 1, no headache = 0, premonition or no choice = blank. Prior migraine markers are retained. Any 1 sets the day to 1.')],
  ['headache_day / premonition_day',tr('选偏头痛或头痛分数大于 0 算头痛日。只有 0 分算无头痛日。仅预感且未评分不分组。预感日含旧版预感或担心。','Migraine selected or a positive pain score = 1. Zero alone = 0. Otherwise blank. Premonition days include historical anticipation or worry.')],
@@ -2416,6 +2464,13 @@ function entry(r,prior,fromCSV){
    if(entries.length)e.tablets=Object.fromEntries(entries);
  }
  if(present(r.entry_id))e.id=String(r.entry_id);
+ for(const [field,codes] of Object.entries(D.weatherKeys)){
+   const cell=r[field==='temperature'?'feels_like':field];
+   if(!present(cell))continue;
+   const value=String(cell).trim().toLowerCase();
+   e[field]=codes.find(k=>[k,D.weatherLabel(k),D.weatherLabel(k,true).toLowerCase()].includes(value));
+   if(!e[field])fail();
+ }
  if(present(r.event))e.phase=String(r.event).trim();
  e.note=String(r.notes??'');
  if(fromCSV)e.note=e.note.replace(/^'(?=[\s\u0000-\u0020]*[=+@\-＝＋＠－])/u,'');
@@ -2510,7 +2565,7 @@ async function read(files,limit=D.localDay()){
 }
 function template(){
  const daily=[['date','sleep_hours','period','cups_water','half_cups_water','jugs_water','tea_cups','coffee_cups','water_cup_ml','tea_cup_ml','coffee_cup_ml','redbull_cans','monster_cans','cola_cans','redbull_ml','monster_ml','cola_ml','other_drinks']];
- const events=[['date','local_time','head_state','event','concern',...D.ratingKeys.map(D.fieldKey),'any_med','ibuprofen','triptan','naproxen','other_meds','ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','notes']];
+ const events=[['date','local_time','head_state','event','concern',...D.ratingKeys.map(D.fieldKey),'any_med','ibuprofen','triptan','naproxen','other_meds','ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','notes','weather','feels_like']];
  return {daily,events};
 }
 return {read,template,assemble,csv};
@@ -2736,6 +2791,7 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
     paragraph(markers.join('    ·    '),r.date,ink);
     if(e.meds!=null)paragraph(t('本次用药    ','Medication    ')+(e.meds.length?e.meds.map(m=>D.drugWithCount(e,m,en)).join(' / '):t('未用药','None')),r.date,green,32,14.5);
     const details=D.fields.slice(1).filter(f=>e[f.key]!=null).map(f=>(en?f.en:f.zh)+' '+e[f.key]);
+     if(D.weatherText(e,en))details.push(t('天气 ','Weather ')+D.weatherText(e,en));
     if(e.effort!=null)details.push(t('旧版费力 ','Earlier effort ')+e.effort);
     if(e.drift!=null)details.push(t('旧版走神 ','Earlier distraction ')+e.drift);
     if(details.length)paragraph(details.join('   /   '),r.date,sub,32,14.5);
@@ -3019,10 +3075,85 @@ if(typeof module!=='undefined')module.exports=DiarySync;
 </script>
 <script>
 'use strict';
+// Version numbers identify the application. The journal storage format has its own version.
+const DaynoteRelease=(()=>{
+ const history=[
+  {version:'1.1.0',changes:[
+   ['每次记录可选晴、阴或雨，再选冷或热。再次点选即可取消。','Add the sky and how warm or cold it felt at each check-in. Tap a choice again to clear it.'],
+   ['月回顾、表格和就诊报告保留每次的天气。','Weather is included in monthly details, spreadsheets and visit reports.'],
+   ['在显示设置里检查更新，点页底版本号查看更新日志。','Check for updates in Display options or open the release notes from the footer.']
+  ]},
+  {version:'1.0.0',changes:[
+   ['加入可选的加密同步，支持离线记录和跨设备合并。','Optional encrypted sync with offline editing and merging across devices.'],
+   ['按次记录症状和用药，按天汇总饮品、睡眠与经期。','Log symptoms and medication by time, with daily drinks, sleep and cycle details.']
+  ]}
+ ];
+ const version=history[0].version;
+ const site=''; // The portable build can point to a specific published site.
+ function parse(v){
+  if(typeof v!=='string'||!/^(?:0|[1-9]\d{0,7})(?:\.(?:0|[1-9]\d{0,7})){2}$/.test(v))throw Error('Invalid version');
+  return v.split('.').map(Number);
+ }
+ function compare(a,b){
+  const x=parse(a),y=parse(b);
+  return x[0]-y[0]||x[1]-y[1]||x[2]-y[2];
+ }
+ async function check(where,request){
+  const local=where.protocol==='file:';
+  if(local&&!site)throw Error('No site configured');
+  const url=(local?site:'./')+'version.json?check='+Date.now();
+  const ctrl=new AbortController();
+  const timeout=setTimeout(()=>ctrl.abort(),12000);
+  try{
+   const response=await request(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:ctrl.signal});
+   if(!response.ok)throw Error('Unavailable');
+   const data=await response.json();
+   if(data.app!=='daynote')throw Error('Unexpected response');
+   parse(data.version);
+   return data.version;
+  }finally{clearTimeout(timeout)}
+ }
+ function probe(worker){
+  return new Promise((resolve,reject)=>{
+   const channel=new MessageChannel();
+   const timeout=setTimeout(()=>{channel.port1.close();reject(Error('No response'))},1800);
+   channel.port1.onmessage=event=>{clearTimeout(timeout);channel.port1.close();resolve(event.data?.version)};
+   worker.postMessage({type:'DAYNOTE_VERSION'},[channel.port2]);
+  });
+ }
+ async function prepare(sw,latest){
+  if(!sw)return;
+  const reg=await sw.getRegistration('./');
+  if(!reg)return;
+  await reg.update();
+  // Wait for the new worker to finish caching and take over before reloading.
+  const until=Date.now()+18000;
+  while(Date.now()<until){
+   const worker=sw.controller||reg.active;
+   if(worker&&worker.state==='activated'&&!reg.installing&&!reg.waiting){
+    const cached=await probe(worker);
+    if(compare(cached,latest)>=0)return;
+   }
+   await new Promise(resolve=>setTimeout(resolve,300));
+  }
+  throw Error('Update pending');
+ }
+ return {version,site,history,compare,check,prepare};
+})();
+if(typeof module!=='undefined')module.exports=DaynoteRelease;
+
+</script>
+<script>
+'use strict';
 (() => {
 const D=Diary, $=id=>document.getElementById(id);
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const icons={
+ booklet:'<path d="M6 3h13a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM4 18a2 2 0 0 1 2-2h14M9 7h7m-7 4h5"/>',
+ sky:'<circle cx="8.4" cy="8.5" r="3.6"/><path d="M8.4 1v1.5M1 8.5h1.4M3 3l1.2 1.2M13.8 3l-1.2 1.2M3 14l1.2-1.2"/><path d="M9.2 20a4 4 0 0 1-.2-8 5.4 5.4 0 0 1 10 1.4A3.3 3.3 0 0 1 19 20Z" fill="var(--chip)"/>',
+ rainy:'<path d="M5 14a4 4 0 0 1 1-7.8 6.2 6.2 0 0 1 11.8 1.4A3.4 3.4 0 0 1 19 14M8.5 13l-2 5m6.7-3.5L10.5 21m7-8-2 5"/>',
+ cold:'<path d="M12 1.7v20.6m-9-15.5 18 10.4M3 17.2 21 6.8M8.9 3.6l3.1 3.1 3.1-3.1M8.9 20.4l3.1-3.1 3.1 3.1M3.1 10.3l4.3-1.1-1.1-4.3M20.9 13.7l-4.3 1.1 1.1 4.3M6.3 19.1l1.1-4.3-4.3-1.1M17.7 4.9l-1.1 4.3 4.3 1.1"/>',
+ hot:'<path d="M7 13.2V4.8a2.8 2.8 0 1 1 5.6 0v8.4a4.8 4.8 0 1 1-5.6 0Z"/><path d="M9.8 8v9.2m6.4-6.5 2 1m-2-7.8 2-1M17 7.3h3.7"/><circle cx="9.8" cy="17.1" r="1.85" fill="currentColor" stroke="none"/>',
  cloud:'<path d="M6 18H5a4 4 0 1 1 1-7.9 6.2 6.2 0 0 1 12.1-1A4.5 4.5 0 0 1 19 18h-1"/><path d="M9 14l3-3 3 3m-3-3v10"/>',
  refresh:'<path d="M20 10a8 8 0 1 0-.8 6M20 4v6h-6"/>',
  revert:'<path d="M4 5v7h7M4 12l4.2-4.1a7.6 7.6 0 1 1 1.3 11.5"/>',
@@ -3092,7 +3223,7 @@ const medName=d=>D.drugLabel(d,en),medList=d=>d.meds==null?'—':d.meds.length?d
 const blood=d=>d.period==null?'—':d.period?t('经期','On period'):t('非经期','Not on period');
 const flags=e=>[e.phase==='check'||(e.headState==='migraine'&&e.phase==='migraine')?'':flagLabel(e.phase),e.concern&&e.headState!=='premonition'?flagLabel('concern'):''].filter(Boolean).join(' · ');
 const headCaption=e=>D.headCaption(e,en);
-const tags=e=>[e.time,headCaption(e),flags(e),e.meds!=null?medList(e):''].filter(Boolean).join(' · ');
+const tags=e=>[e.time,headCaption(e),flags(e),e.meds!=null?medList(e):'',D.weatherText(e,en)].filter(Boolean).join(' · ');
 const briefStatus=e=>[e.stamina!=null?t('体力 ','Stamina ')+e.stamina:'',e.san!=null?t('SAN ','Mental reserves ')+e.san:''].filter(Boolean).join(' · ');
 const svgButton=(id,symbol,name)=>`<button id="${id}" class="square small" aria-label="${name}" title="${name}" type="button">${icon(symbol)}</button>`;
 const buttonFile=(id,ico,title,detail,disabled=false)=>`<button class="file-option" id="${id}" ${disabled?'disabled':''}><span class="badge">${icon(ico)}</span><span><strong>${title}</strong><small>${detail}</small></span>${icon('chevron')}</button>`;
@@ -3212,6 +3343,8 @@ function header(){
  $('theme').onclick=settings;$('export').onclick=exportDialog;$('import').onclick=importDialog;$('import').disabled=blocked;
  $('backupRetry').textContent=$('backups').textContent=t('备份与恢复','Backup & restore');
  $('backupRetry').onclick=$('backups').onclick=backupDialog;
+ $('releaseInfo').textContent='v'+DaynoteRelease.version+' · '+t('更新日志','What’s new');
+ $('releaseInfo').onclick=()=>releasePanel(false);
  $('disk').innerHTML=icon('lock')+'<span id="backupStatus"></span>';
  folderStatus(folderMessage,folderProblem);storageAlert();paintSync();
 }
@@ -3223,9 +3356,56 @@ function applyTheme(){
 function settings(){
  const root=document.documentElement;
  dialog(t('外观与评分','Display options'),`<div class="tones">${[['light',t('雾绿','Mist')],['dim',t('柔灰','Dim')],['dark',t('夜间','Night')]].map(([k,v])=>`<button data-tone="${k}" class="btn" aria-pressed="${root.dataset.theme===k}"><b></b>${v}</button>`).join('')}</div><label class="replace"><input id="plain" type="checkbox" ${root.dataset.plain==='1'?'checked':''}>${t('隐藏风景插画','Hide the landscape')}</label><label class="replace"><input id="numbers" type="checkbox" ${showNumbers?'checked':''}>${t('在滑条上显示数字','Show scores on sliders')}</label><p class="fineprint">${t('症状 0–10 分，向右越重。体力和 SAN 值 0–100，向右越充足。只记自然感受，不必刻意测试光线或声音。','Symptoms run from 0 to 10, mild to severe. Stamina and mental reserves run from 0 to 100, empty to full. No need to test yourself with light or sound.')}</p>`);
- for(const b of all('[data-tone]'))b.onclick=()=>{root.dataset.theme=b.dataset.tone;setPref('theme',b.dataset.tone);applyTheme();for(const v of all('[data-tone]'))v.setAttribute('aria-pressed',String(v===b))};
+  $('dialogBody').insertAdjacentHTML('beforeend',`<section class="versionRow"><button type="button" class="textBtn" id="showLog">${icon('booklet')}<span>v${DaynoteRelease.version} · ${t('更新日志','What’s new')}</span></button><button type="button" class="btn" id="checkNow">${icon('refresh')}${t('检查更新','Check for updates')}</button></section>`);
+  $('showLog').onclick=()=>releasePanel(false);
+  $('checkNow').onclick=()=>releasePanel(true);
+  for(const b of all('[data-tone]'))b.onclick=()=>{root.dataset.theme=b.dataset.tone;setPref('theme',b.dataset.tone);applyTheme();for(const v of all('[data-tone]'))v.setAttribute('aria-pressed',String(v===b))};
  $('plain').onchange=()=>{const x=$('plain').checked?'1':'0';setPref('plain',x);root.dataset.plain=x};
  $('numbers').onchange=()=>{showNumbers=$('numbers').checked;setPref('numbers',showNumbers?'1':'0');applyTheme()};
+}
+function releasePanel(start){
+ const R=DaynoteRelease;
+ const log=R.history.map((v,n)=>`<section class="releaseItem"><h3>v${v.version}${n?'':` <small>${t('当前版本','Current version')}</small>`}</h3><ul>${v.changes.map(pair=>`<li>${t(...pair)}</li>`).join('')}</ul></section>`).join('');
+ const offline=location.protocol==='file:';
+ dialog(t('版本与更新','Version & updates'),`<div class="versionRow releaseTop"><b>${t('日间手记','Daynote')} v${R.version}</b><button type="button" class="btn" id="checkVersion">${icon('refresh')}${t('检查更新','Check for updates')}</button></div>
+ <div class="versionResult" role="status" aria-live="polite" id="versionResult" hidden></div>
+ <button type="button" id="installRelease" class="btn primary" hidden>${t('更新并刷新','Update and reload')}</button>
+ ${offline?`<p class="fineprint">${t('本地文件只检查线上版本号。网页版与本地文件的记录分开保存。','This file checks only the published version. The website has separate local storage.')}</p>`:''}
+ <h3 class="changelogHeading">${t('更新日志','What’s new')}</h3><div class="releaseLog">${log}</div>`);
+ const button=$('checkVersion'),result=$('versionResult'),install=$('installRelease');
+ const current=()=>dlg.open&&$('checkVersion')===button;
+ const show=text=>{result.hidden=false;result.textContent=text};
+ button.onclick=async()=>{
+   button.disabled=true;install.hidden=true;
+   show(t('正在检查…','Checking…'));
+   try{
+     const latest=await R.check(location,fetch);
+     if(!current())return;
+     if(R.compare(latest,R.version)<=0){show(t('已是最新版本','You’re up to date')+' · v'+R.version);return}
+     show(t('发现新版本 ','New version available ')+'v'+latest);
+     if(offline){
+       if(R.site)result.insertAdjacentHTML('beforeend',`<a class="textBtn" target="_blank" rel="noopener noreferrer" href="${safe(R.site)}">${t('打开网页版','Open website')}</a>`);
+       return;
+     }
+     install.hidden=false;
+     install.onclick=async()=>{
+       if(sessionOnly||blocked||errorKind==='invalidDraft'||errorKind==='full'||(isDirty()&&!drafts[date])||($('sleep')&&!$('sleep').validity.valid)){
+         show(t('请先保存或备份本机记录，再更新。','Save or back up local entries before updating.'));return
+       }
+       if(job){show(t('同步中，请稍后再试。','Sync in progress. Please try again shortly.'));return}
+       install.disabled=button.disabled=true;
+       show(t('正在准备新版本…','Preparing the update…'));
+       try{
+         await R.prepare(navigator.serviceWorker,latest);
+         if(current())location.reload();
+       }catch{
+         if(current())show(t('新版暂未就绪，请稍后重试。现有版本仍可使用。','Update not ready yet. Try again later. Your current version still works.'));
+       }finally{install.disabled=button.disabled=false}
+     };
+   }catch{if(current())show(t('暂时无法检查更新。请联网后重试。','Unable to check for updates. Try again when connected.'))}
+   finally{button.disabled=false}
+ };
+ if(start)return button.onclick();
 }
 function draftNotice(){
  const keys=Object.keys(drafts).filter(k=>k!==date||page!=='daily').sort();
@@ -3279,6 +3459,23 @@ function renderStatus(){
 
 
 const badge=(i,s)=>`<h3 class="entry-heading"><span class="badge">${icon(i)}</span>${s}</h3>`;
+function weatherPicker(e){
+ const symbols={sunny:'sun',cloudy:'cloud',rainy:'rainy',hot:'hot',cold:'cold'};
+ const group=(field,title)=>`<div class="weatherSet" role="group" aria-label="${title}">${D.weatherKeys[field].map(code=>{
+  const label=D.weatherLabel(code,en);
+  return `<button type="button" class="weatherTile" data-sky="${code}" data-field="${field}" aria-pressed="${e[field]===code}" aria-label="${label}" title="${label}">${icon(symbols[code])}<span>${label}</span></button>`;
+ }).join('')}</div>`;
+ return `<div class="weatherOptions">${group('weather',t('天气','Sky'))}<i aria-hidden="true"></i>${group('temperature',t('体感','Feels like'))}</div>`;
+}
+function bindWeather(){
+ const buttons=all('[data-sky]');
+ for(const b of buttons)b.onclick=()=>{
+   const {field,sky}=b.dataset,e=form.event;
+   if(e[field]===sky)delete e[field];else e[field]=sky;
+   for(const option of buttons)if(option.dataset.field===field)option.setAttribute('aria-pressed',String(e[field]===option.dataset.sky));
+   mark();
+ };
+}
 function renderJournal(){
  updateClock();
  const field=(f,i)=>`<div class="measure" id="meter${i}"><div class="fieldLabel"><label for="score${i}">${i===0?t('程度','Pain'):trField(f)}</label>${[1,7,8].includes(i)?`<button class="hint" type="button" data-help="${i}" aria-label="${trField(f)} · ${t('说明','Help')}">${icon('info')}</button>`:''}</div>
@@ -3326,6 +3523,7 @@ function renderJournal(){
  ${pair(1,'swirl',t('身体不适','Symptoms'),1,2)}
  ${pair(2,'sun',t('感官','Sensitivity'),3,4)}
  ${pair(3,'smile',t('情绪与社交','Mood & social'),5,6)}
+ ${section('weather','sky',t('天气','Weather'),weatherPicker(form.event))}
  ${compact?rail:''}
  <div class="noteBlock"><label class="noteTitle" for="note">${icon('pen')}${t('其他想记的','Notes')}<small>${t('选填','Optional')}</small></label>
  <textarea id="note" rows="2" maxlength="2000" placeholder="${t('随手记一点…','Anything else to remember?')}"></textarea></div>
@@ -3336,6 +3534,7 @@ function renderJournal(){
  if($('today'))$('today').onclick=()=>openDate(D.localDay());
  $('time').oninput=()=>{form.event.time=$('time').value;form.manual=true;mark();renderMedHistory()};
  $('now').onclick=useCurrentTime;
+ bindWeather();
  $('note').value=form.event.note;$('note').oninput=()=>{form.event.note=$('note').value;mark()};
  D.fields.forEach((f,i)=>{
   const slider=$('score'+i);
@@ -3520,6 +3719,7 @@ function confirmEntry(){
  const option=(attr,k,label,active)=>`<button class="drug" data-${attr}="${k}" type="button" aria-pressed="${active}">${label}</button>`;
  dialog(form.editing?t('确认修改','Confirm changes'):t('确认记录','Confirm check-in'),`<div class="entryReview"><strong>${dname(date)}</strong><div class="reviewClock"><label>${t('时间','Time')}<input id="finalTime" type="time" step="60" value="${e.time}" required></label>${refreshButton('finalNow')}</div></div>
  ${recap?`<p class="recapHead">${icon('head')}<b>${safe(recap)}</b></p>`:''}
+ ${D.weatherText(e,en)?`<div class="reviewRecap"><span>${icon('sky')}${D.weatherText(e,en)}</span></div>`:''}
  ${e.meds!=null||briefStatus(e)?`<div class="reviewRecap">${e.meds!=null?`<span>${icon('pill')}${safe(medList(e))}</span>`:''}${briefStatus(e)?`<span>${icon('bolt')}${briefStatus(e)}</span>`:''}</div>`:''}
  ${start||end?`<div id="migraineOptions" class="med-list review">${option('phase',timing,flagLabel(timing),e.phase===timing)}<span class="tiny">${t('选填，使用本次记录时间','Optional. Uses this check-in time.')}</span></div>`:''}
  <div id="reviewError" class="tiny danger" role="alert"></div><div class="modal-actions"><button class="btn" id="goBack">${t('返回','Back')}</button><button class="btn primary" id="confirmSave">${t('确认保存','Confirm and save')}</button></div>`);
@@ -4040,6 +4240,7 @@ function weekEntry(e,i){
  <div class="entryMarks">${markers.length?safe(markers.join(' · ')):e.meds!=null?t('用药记录','Medication'):reserves?t('状态槽','Reserves'):t('日常记录','Check-in')}</div>
  ${reserves?`<div class="entryStat">${icon('bolt')}${reserves}</div>`:''}
  ${e.meds!=null?`<div class="entryStat">${icon('pill')}${safe(medList(e))}</div>`:''}
+  ${D.weatherText(e,en)?`<div class="entryStat">${icon('sky')}${D.weatherText(e,en)}</div>`:''}
  ${rest.length?`<div class="entryStat">${rest.join(' · ')}</div>`:''}
  ${e.note?`<p class="weekNote">${safe(e.note)}</p>`:''}
  </div><div class="entryActions"><button class="textBtn" data-weekedit="${i}" aria-label="${t('修改 ','Edit ')+e.time}">${icon('pen')}<span>${t('修改','Edit')}</span></button>
@@ -4682,7 +4883,7 @@ document.addEventListener('visibilitychange',onReturn);
 applyTheme();resetForm();navigate();setInterval(tick,15000);
 window.addEventListener('online',()=>{if(mode==='limit')return;trySoon()});
 setInterval(trySoon,60000);trustedStart();
-if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
+if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{});
 })();
 
 </script>
