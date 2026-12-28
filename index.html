@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="daynote-version" content="1.8.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-nzo0sZ/8z/8ZpaX68WscqmC8KC+BzyZ2gASP3tzW45E=' 'sha256-h8vRnmonxz8YsbrqZgmTFb0NAokMT8sXzTtjay2GFao=' 'sha256-1rsC9/0WuOEYFO7l/i5KTNF2+DAKos1Gt13c4PIGq/c=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-/WjgCmtoJNTFf7vOtBmQwkPGEAyaCaWF2wURdmDue3s=' 'sha256-4DyI1BKx+gjdBlvEIP/WNTzz8lYVoqJYUUe28asftXU=' 'sha256-DGxiu1kQmrc09ARJfKs21dpUC2f1kC177ED+TFvcTJg=' 'sha256-EFwbcb/eILCwqCuBf0LExGAU2t/4bdzBUmQmTK8rPT4='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
+<meta name="daynote-version" content="1.8.1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-nzo0sZ/8z/8ZpaX68WscqmC8KC+BzyZ2gASP3tzW45E=' 'sha256-h8vRnmonxz8YsbrqZgmTFb0NAokMT8sXzTtjay2GFao=' 'sha256-1rsC9/0WuOEYFO7l/i5KTNF2+DAKos1Gt13c4PIGq/c=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-/WjgCmtoJNTFf7vOtBmQwkPGEAyaCaWF2wURdmDue3s=' 'sha256-4DyI1BKx+gjdBlvEIP/WNTzz8lYVoqJYUUe28asftXU=' 'sha256-sHiMHf3EY9aaancLKAA2dkCr6AWi+k8MxRinyRN6h2g=' 'sha256-NanndA+gUokCit7B3pxO96ooqKMT8gCwUz2TVxXjUFE='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ebe5">
 <meta name="referrer" content="no-referrer">
@@ -3443,6 +3443,10 @@ if(typeof module!=='undefined')module.exports=DiarySync;
 // Version numbers identify the application. The journal storage format has its own version.
 const DaynoteRelease=(()=>{
  const history=[
+  {version:'1.8.1',changes:[
+   ['修复网页和桌面应用同时打开时，点饮品没有反应的问题。另一窗口同步后，饮品面板仍可使用。','Fixed unresponsive drink buttons when the website and installed app are open together. Background sync keeps the picker usable.'],
+   ['两边先后添加的饮品都会保留。若保存失败，饮品面板内会直接显示原因。','Drinks added in succession from both windows are kept. Save errors appear in the drink panel.']
+  ]},
   {version:'1.8.0',changes:[
    ['今天添加饮水、咖啡、茶或其他饮品时自动记下时间。可直接改时间，也可稍后在时间轴或饮品列表修改。','Water, coffee, tea and other drinks get a time when added today. Change it now or later in the timeline or drink list.'],
    ['饮品跟随当天的记录按时间排列，每日总量只算一次。以往未记时间的饮品可补时间。请先更新所有设备。','Drinks appear alongside check-ins and count once toward daily totals. You can add a time to older drinks. Update all devices before use.']
@@ -3678,6 +3682,17 @@ function storageAlert(){
 function validForm(a){
  return !!a&&D.isEvent(a.event,false)&&D.validDaily(a.day)&&typeof a.editing==='boolean'&&typeof a.manual==='boolean'&&typeof a.fixed==='boolean'&&Object.keys(a.day).every(k=>['meds','period','sleep'].includes(k));
 }
+function readDrafts(data,upgrade){
+ if(data!=null&&(typeof data!=='object'||Array.isArray(data)))throw Error('draft');
+ const pending={};
+ for(const [day,d] of Object.entries(data||{})){
+  if(upgrade)d.event=upgrade(d.event);
+  d.event=D.normalizeHead(d.event);
+  if(!D.validDay(day)||!validForm(d))throw Error('draft');
+  pending[day]=d;
+ }
+ return pending;
+}
 function loadJournal(){
  let old,oldDraft,prior,fromRecent,fromFour;
  try{
@@ -3693,7 +3708,7 @@ function loadJournal(){
     const state=JSON.parse(snapshot??prior);
     if(state.sync?.cfg&&state.sync.base&&state.sync.tokenBox)link=state.sync;
     rows=fromFour!=null?D.upgrade4(state.rows):fromRecent==null&&prior!=null?D.upgrade3(state.rows):D.clean(state.rows);
-    for(const [day,d] of Object.entries(state.drafts||{})){if(fromRecent==null&&prior!=null)d.event=fromFour!=null?D.scaleUp(d.event):D.upgradeEvent(d.event);d.event=D.normalizeHead(d.event);if(!D.validDay(day)||!validForm(d))throw Error('draft');drafts[day]=d}
+    drafts=readDrafts(state.drafts,fromRecent==null&&prior!=null?(fromFour!=null?D.scaleUp:D.upgradeEvent):null);
   }else{
     rows=D.migrate(JSON.parse(old||'{}'));
     if(Object.keys(JSON.parse(oldDraft||'{}')).length)errorKind='prior';
@@ -3702,9 +3717,16 @@ function loadJournal(){
  try{localStorage.setItem('rijian:v9:test','1');localStorage.removeItem('rijian:v9:test')}catch{sessionOnly=true;errorKind='temp'}
 }
 function persist(next,pending,saved=false,newLink=link){
- if(blocked)return false;
+ if(blocked&&errorKind!=='stale')return false;
  if(!sessionOnly)try{
-   if(localStorage.getItem(STORE)!==snapshot){blocked=true;errorKind='stale';storageAlert();return false}
+   // Recheck at the write boundary too: storage events are delivered asynchronously.
+   const latest=localStorage.getItem(STORE);
+   if(latest!==snapshot||blocked){
+    const ordinary=newLink===link;
+    if(!refreshShared(latest,true))return false;
+    if(!ordinary)return false;
+    newLink=link;
+   }
    if(saved&&newLink)newLink={...newLink,ids:DiarySync.track(rows,newLink.ids,next)};
    const str=JSON.stringify({rows:next,drafts:pending,...(newLink?{sync:newLink}:{})});
    if(str!==snapshot){localStorage.setItem(STORE,str);snapshot=str}
@@ -4320,7 +4342,9 @@ function sizeDialog(){
    if(m!=='')sizes[k+'Mg']=+m;
   }
   if(!D.validSizes(sizes)){$('sizeError').textContent=t('请用整数。容量 1–5000 mL，份数 0–999，咖啡因 0–10000 mg。','Use whole numbers. Enter 1–5,000 mL, 0–999 units or 0–10,000 mg.');return}
-  if(hasDrinks(d)&&!writeDay({...d,sizes}))return;
+  if(!refreshShared()||hasDrinks(d)&&!writeDay({...d,sizes})){
+   $('sizeError').textContent=drinkFailure();return
+  }
   cupSizes=sizes;setPref('cups5',JSON.stringify(sizes));changed();undoOp=null;dlg.close();renderDrinks();
   toast(t('设置已保存','Serving sizes saved'));
  };
@@ -4393,7 +4417,7 @@ function renderDrinks(redraw=true){
  const day=current(),q=D.drinks(day);
  if(redraw)$('timelineSlot').innerHTML=dayTimeline(day);
  all('[data-pour]').forEach(b=>b.onclick=()=>{
-   const [k,i]=b.dataset.pour.split('-');editPourTime(k,+i);
+   const [k,i]=b.dataset.pour.split('-');editPourTime(k,+i,false,day);
  });
  $('drinks').innerHTML=['water','caffeine'].map(k=>{
   const w=k==='water',items=day[k]||[],tiles=items.slice(0,7);
@@ -4413,38 +4437,61 @@ function renderDrinks(redraw=true){
    const verb=undoOp.op==='time'?t('时间已改','Time updated'):undoOp.add?t('已添加','Added'):t('已删除','Removed');
    $('undoText').textContent=[verb,undoOp.name?drinkName(undoOp.name):t('零杯记录','Zero entry'),undoOp.time].filter(Boolean).join(' · ');
   $('undoDrink').onclick=()=>{
-    if(!undoOp||undoOp.date!==date||!D.same(undoOp.after,drinkState(current())))return;
+    if(!refreshShared())return toast(drinkFailure());
+    if(!undoOp||undoOp.date!==date||!D.same(undoOp.after,drinkState(current())))return toast(t('饮品已更改，无法撤销。','Drinks have changed. Cannot undo.'));
     const revert={...current()};for(const key of ['water','caffeine','sizes'])delete revert[key];Object.assign(revert,D.clone(undoOp.before));
-    if(writeDay(revert)){undoOp=null;renderDrinks();toast(t('已撤销','Undone'))}
+    if(writeDay(revert)){undoOp=null;renderDrinks();toast(t('已撤销','Undone'))}else toast(drinkFailure());
   };
  }
+}
+function drinkFailure(){
+ if(errorKind==='stale')return t('另一窗口有更改。请保留未保存的内容，刷新后再试。','Another window changed this journal. Keep unsaved work and reload before trying again.');
+ if(errorKind==='full')return t('本机保存失败，请检查存储空间后重试。','Could not save. Check available storage and try again.');
+ return t('本机记录暂时无法写入，请先备份并检查页面提示。','Saving is paused. Back up your journal and check the storage notice.');
+}
+function drinkProblem(message=drinkFailure()){
+ const box=$('drinkError');
+ if(!dlg.open||!box)return toast(message);
+ box.hidden=false;box.textContent=message;
+ box.scrollIntoView?.({block:'nearest'});
 }
 function pourClock(time){
  const showingToday=date===D.localDay();
  return `<div class="pourClock"><label for="drinkTime">${icon('clock')}${t('饮用时间','Drink time')}</label>
   <input id="drinkTime" type="time" step="60" value="${time}">
-  ${showingToday?refreshButton('drinkNow'):`<small>${t('可留空','Optional')}</small>`}</div>`;
+  ${showingToday?refreshButton('drinkNow'):`<small>${t('可留空','Optional')}</small>`}</div>
+  <div id="drinkError" class="tiny danger" role="alert" hidden></div>`;
 }
 function bindPourClock(manual=false){
  const el=$('drinkTime');
- el.oninput=el.onchange=()=>{manual=true};
- if($('drinkNow'))$('drinkNow').onclick=()=>{el.value=D.timeNow();manual=false};
+ const clear=()=>{if(!blocked)$('drinkError').hidden=true};
+ if(blocked)drinkProblem();
+ el.oninput=el.onchange=()=>{manual=true;clear()};
+ if($('drinkNow'))$('drinkNow').onclick=()=>{el.value=D.timeNow();manual=false;clear()};
  return {manual:()=>manual,get:()=>{
-  if(!el.reportValidity()||el.value&&!D.validTime(el.value))return null;
-  return manual?el.value:date===D.localDay()?D.timeNow():'';
+  if(!manual)return date===D.localDay()?D.timeNow():'';
+  const time=el.value.replace(/^(\d\d:\d\d):00(?:\.0+)?$/,'$1');
+  if(el.validity?.valid===false||time&&!D.validTime(time)){
+   drinkProblem(t('请检查饮用时间，或清空时间后重试。','Check or clear the drink time and try again.'));
+   el.reportValidity?.();return null;
+  }
+  return time;
  }};
 }
 function changePour(day,k,op,v,time=''){
- if(op==='add'&&day[k]?.length>=4096)return;
- if(!D.same(drinkState(day),drinkState(current()))){dlg.close();renderDrinks();toast(t('饮品已更新，请重新选择。','Drinks changed. Please select again.'));return}
- const changed=D.drinkChange(current(),k,op,v,cupSizes,time);
- if(!writeDay(changed))return;
+ if(!refreshShared())return drinkProblem();
+ const latest=current();
+ if(op==='add'&&latest[k]?.length>=4096)return drinkProblem(t('当日饮品条数已达上限。','The daily drink limit has been reached.'));
+ // Add to the latest list. Positional changes need the exact list the user saw.
+ if(op!=='add'&&!D.same(day[k],latest[k])){dlg.close();renderDrinks();toast(t('饮品已更新，请重新选择。','Drinks changed. Please select again.'));return}
+ const changed=D.drinkChange(latest,k,op,v,cupSizes,time);
+ if(!writeDay(changed))return drinkProblem();
  dlg.close();
- undoOp={date,op,add:op==='zero'||op==='add',name:op==='remove'||op==='time'?day[k][v]:v,time:op==='remove'?day[k][v].time:time,before:drinkState(day),after:drinkState(changed)};
+ undoOp={date,op,add:op==='zero'||op==='add',name:op==='remove'||op==='time'?latest[k][v]:v,time:op==='remove'?latest[k][v].time:time,before:drinkState(latest),after:drinkState(changed)};
  renderDrinks();
 }
-function editPourTime(k,index,back=false){
- const day=current(),v=day[k]?.[index];if(!v)return;
+function editPourTime(k,index,back,day){
+ const v=day[k]?.[index];if(!v)return;
  const prev=v.time||'';
  dialog(drinkName(v),`<p class="tiny">${dname(date)}</p>${pourClock(prev)}
   <div class="modal-actions"><button class="btn" id="pourBack">${t('取消','Cancel')}</button>
@@ -4458,6 +4505,7 @@ function editPourTime(k,index,back=false){
  };
 }
 function drinkDialog(k,selectedTime){
+ refreshShared();
  const w=k==='water',title=w?t('饮水','Water'):t('咖啡因','Caffeine'),day=current(),items=day[k],totals=D.drinks(day);
  const value=w?cupText(totals.waterCups):countDrinks(totals.cafCups)+(items?' · '+unitText(totals.cafUnits):'');
  const desc=w?t('一壶按 4 杯计。','One bottle counts as four glasses.'):t('点一下记一杯或一罐。统计时按饮品估算咖啡因。','Tap to log one drink. Caffeine is estimated by beverage in Summary.');
@@ -4473,7 +4521,7 @@ function drinkDialog(k,selectedTime){
  const apply=(op,v,time='')=>{if(time!==null)changePour(day,k,op,v,time)};
  all('[data-drink]').forEach(b=>b.onclick=()=>apply('add',b.dataset.drink,clock.get()));
  if(!w)$('oneDrink').onclick=()=>singleDrink((v,time)=>apply('add',v,time),clock);
- all('[data-retime]').forEach(b=>b.onclick=()=>editPourTime(k,+b.dataset.retime,true));
+ all('[data-retime]').forEach(b=>b.onclick=()=>editPourTime(k,+b.dataset.retime,true,day));
  all('[data-drop]').forEach(b=>b.onclick=()=>apply('remove',+b.dataset.drop));
  if($('zeroDrink'))$('zeroDrink').onclick=()=>apply('zero');
  if($('clearDrink'))$('clearDrink').onclick=()=>apply('clear');
@@ -5127,13 +5175,78 @@ function previewRestore(data){
   if(persist(next,pending,true)){undoHistory.length=0;undoOp=null;resetForm();render();toast(t('已导入 ','Imported ')+countDays(keys.length))}
  };
 }
-dlg.addEventListener('close',()=>{if(!dlg.open)$('dialogBody').innerHTML=''});
+dlg.addEventListener('close',()=>{
+ if(dlg.open)return;
+ $('dialogBody').innerHTML='';
+ if(errorKind==='stale')refreshShared();
+});
 document.addEventListener('click',e=>{if(e.target.closest('[data-action="backup"]'))backupDialog()});
 window.addEventListener('hashchange',navigate);
-window.addEventListener('storage',e=>{
- if((e.key===STORE||e.key===null)&&!sessionOnly){
-  try{if(localStorage.getItem(STORE)!==snapshot){blocked=true;errorKind='stale';storageAlert()}}catch{}
+// Chrome tabs and the installed app share one journal. Never write a stale copy
+// back over a newer one. A sync heartbeat alone must not disable the editor.
+function refreshShared(raw,metadataOnly=false){
+ if(sessionOnly)return true;
+ if(blocked&&errorKind!=='stale')return false;
+ const pause=()=>{
+  blocked=true;errorKind='stale';storageAlert();
+  if($('formStatus'))renderStatus();
+  if(dlg.open&&$('drinkError'))drinkProblem();
+  return false;
+ };
+ const resume=()=>{
+  if(errorKind!=='stale')return;
+  blocked=false;errorKind='';storageAlert();
+  if($('formStatus'))renderStatus();
+ };
+ let next,pending,peer;
+ try{
+  if(raw===undefined)raw=localStorage.getItem(STORE);
+  if(raw===snapshot){resume();return true}
+  if(!raw)return pause();
+  const state=JSON.parse(raw);
+  peer=state.sync??null;
+  // Reconnecting, locking or changing accounts requires a fresh page.
+  if(!!peer!==!!link||peer&&['cfg','tokenBox','trust','keyId'].some(k=>!D.same(link[k],peer[k])))return pause();
+  next=D.clean(state.rows);pending=readDrafts(state.drafts);
+  if(peer){
+   S.validate({rows:next,ids:peer.ids,prefs:{}});
+   S.validate(peer.base);
+  }
+ }catch{return pause()}
+ const revised=!D.same(rows,next)||!D.same(drafts,pending);
+ const incoming=next[date]||{events:[]};
+ const replacing=!D.same(drafts[date],pending[date])||!D.same(D.getDaily(current()),D.getDaily(incoming));
+ if(revised){
+  if(metadataOnly||dlg.open&&!$('drinkTime'))return pause();
+  const edited=d=>d.events.find(e=>e.id===form.event.id);
+  if(form.editing&&!D.same(edited(current()),edited(incoming)))return pause();
+  // Never replace work in progress or a partial input with another window's form.
+  if(replacing&&(form.editing||isDirty()&&!D.same(form,drafts[date])||
+      document.activeElement?.matches?.('#note,#sleep,#time,.slider')||$('sleep')&&!$('sleep').validity.valid))return pause();
  }
+ if(peer){
+  // Invalidate a pending async result if the other window advanced the base.
+  if(job){again=true;setSyncMode('waiting')}
+  else peer.cfg=link.cfg;
+ }
+ snapshot=raw;link=peer;
+ resume();
+ if(!revised)return true;
+ rows=next;drafts=pending;
+ if(replacing)resetForm();
+ if(page!=='daily'||replacing)render();
+ else{
+  // Keep the user's cursor, dialog and unfinished symptom entry intact.
+  renderDrinks();renderHistory();renderMedHistory();renderStatus();
+ }
+ return true;
+}
+window.addEventListener('storage',e=>{
+ if(e.key===STORE||e.key===null)refreshShared();
+ if(e.key==='rijian:cups5'){
+  try{const sizes=JSON.parse(pref('cups5','null'));if(D.validSizes(sizes))cupSizes=sizes}catch{}
+ }
+ if(e.key==='rijian:medMenu'){medMenu=loadMenu();if($('medList'))renderMeds()}
 });
 let sizeTimer;
 window.addEventListener('resize',()=>{clearTimeout(sizeTimer);sizeTimer=setTimeout(()=>{if(page==='month')paintMonthChart();if(page==='summary'&&$('chart'))plot(listed());if(page==='daily'&&$('journal')&&$('journal').dataset.compact!==String(matchMedia('(max-width: 840px)').matches))renderJournal()},150)});
@@ -5307,7 +5420,7 @@ async function runSync(){
   }
  }finally{
   job=false;
-  if(again&&live())schedule(700);
+   if(again&&key===onlineKey&&api===transport)schedule(700);
  }
 }
 async function trustedStart(){
@@ -5447,7 +5560,7 @@ function tick(reopened=false){
   const advance=date===today&&!form.editing&&!isDirty();if(reviewDate===today)reviewDate=next;today=next;if(advance){date=today;undoOp=null;resetForm()}render();
  }else if(page==='daily'&&!dlg.open)updateClock(reopened);
 }
-const onReturn=()=>{if(!document.hidden){tick(true);trySoon()}};
+const onReturn=()=>{if(!document.hidden){refreshShared();tick(true);trySoon()}};
 window.addEventListener('pageshow',onReturn);
 window.addEventListener('focus',onReturn);
 document.addEventListener('visibilitychange',onReturn);
