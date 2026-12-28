@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="daynote-version" content="1.5.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-EZsUSOaOqGbcMzzwEDdwXGU3ea6PilQg/qzzK+2RRBA=' 'sha256-hlw6YkVNPFJX9hygTIl4No3aiDo02GWPf0igZVw3wCw=' 'sha256-vsCrlfqKZ2BLXWoZ+850/7PqqB/sVXWZmLSIPr6Je7U=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-LdEJ+AIkadvlqapDJtTJujiYQrfhVPONTo1wH501ops=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-RcdU4jY/NoTdprZ6p7kjaS65CJW8+QgumAgYO7aBXag=' 'sha256-gww44jvrhbzU8jWLUq8R0tkLIiJHTX3yto8rZJT0Ggg='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
+<meta name="daynote-version" content="1.6.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-EbUGppj08sPT68xbraYkYu/BhnHMoadxNqzkCinMmw8=' 'sha256-GkqV+t4RkX817RI7n+LWf04wQHIJBKhkNqxbdjDn5MI=' 'sha256-yvkyiFfp8xSvPsAoUdEM9irVi/aVnmKutBT9A19G7wc=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-BqD0Rf5PcDqpSZp5faoJH+ehmNv/Xs4rVjOCyKEevkw=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-iPBf6pElwpIgMOjQ8n/yXn97nPnwQCgpBu5oCifseCA=' 'sha256-eZ7sWlzMSXkdgue1XqZ+vOMrYS1HRz0MS0j5eb+FXHQ='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ebe5">
 <meta name="referrer" content="no-referrer">
@@ -1399,7 +1399,7 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .weekTimeline{margin-top:19px}
 .weekEntry{display:grid;grid-template-columns:100px minmax(0,1fr) auto;align-items:start;gap:12px;border-top:1px solid var(--line);padding:19px 2px;line-height:1.64}
 .weekEntry time{display:flex;align-items:center;gap:12px;color:var(--strong);font-weight:620;font-variant-numeric:tabular-nums}
-.entryMarks{font-weight:600;line-height:1.64}
+.entryMarks{font-weight:600;line-height:1.64;gap:6px;flex-wrap:wrap}
 .entryContent{min-width:0;overflow-wrap:anywhere}
 .entryStat,.weekNote{margin-top:5px;font-size:.915rem;color:var(--sub);gap:7px}
 .entryStat svg.icon{width:16px;height:16px;flex:none;color:var(--muted)}
@@ -1512,7 +1512,9 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .monthlyStats>div+div{border-left:1px solid var(--border)}
 .monthlyStats span{font-size:.86rem;line-height:1.35;color:var(--sub);overflow-wrap:anywhere}
 .monthlyStats strong{font-variant-numeric:tabular-nums;font-size:1.63rem;line-height:1.25;font-weight:630;color:var(--tone);overflow-wrap:anywhere}
-.monthlyStats small,.monthlyStats span:last-child{font-size:.8rem;font-weight:480;color:var(--muted)}
+.episodeLine{color:var(--strong);font-size:.93rem;font-weight:600;margin-top:12px}
+.episodeLine+.countNote{margin-top:4px}
+.monthlyStats small{font-size:.8rem;font-weight:480;color:var(--muted)}
 .countNote{font-size:.81rem;color:var(--muted);line-height:1.55;margin:9px 0 0}
 .trendChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:16px 0 9px;padding:3px;border-radius:12px;border:1px solid var(--border)}
 .trendChoices button{min-height:34px;padding:4px 2px;border-radius:9px;color:var(--sub);font-size:.86rem;line-height:1.35}
@@ -1531,13 +1533,13 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .reviewPlot text{font-family:inherit;font-size:12px;font-variant-numeric:tabular-nums}
 .monthGuide{stroke:var(--chipline);stroke-width:1.2;stroke-dasharray:3 4;opacity:.7}
 .series{color:var(--accent)}
-.series.migraineChecks{color:var(--migraine)}
-.series.otherPainChecks{color:var(--ordinary)}
+.series.migraineDays{color:var(--migraine)}
+.series.otherPainDays{color:var(--ordinary)}
 .plotLine{stroke:currentColor;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
 .plotMark{stroke:var(--panel);stroke-width:1.1;fill:currentColor}
-.otherPainChecks .plotLine{stroke-dasharray:4 4}
-.otherPainChecks .plotMark{stroke:currentColor;fill:var(--panel);stroke-width:1.8}
-.otherPainChecks .plotMark[data-shared]{fill:none;stroke-width:1.55}
+.otherPainDays .plotLine{stroke-dasharray:4 4}
+.otherPainDays .plotMark{stroke:currentColor;fill:var(--panel);stroke-width:1.8}
+.otherPainDays .plotMark[data-shared]{fill:none;stroke-width:1.55}
 .reviewPlot rect[data-chartidx]{cursor:pointer}
 .chartEmpty{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);max-width:90%;width:max-content;text-align:center;padding:6px 10px;font-size:.87rem;background:var(--panel);border-radius:6px;color:var(--muted)}
 #trendNote{margin-top:2px}
@@ -1686,9 +1688,8 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
  #journal .g3 .slider-group{grid-template-columns:minmax(0,1fr) 28px 40px;column-gap:2px}
  #journal .tapTag{--tap:40px;--face:30px}
 }
-.monthPanels+.tagPanel{margin-top:20px}
+#month .tagTail{margin-top:12px}
 .tagPanel{min-width:0;color:var(--sub);font-variant-numeric:tabular-nums}
-.card.tagPanel{padding:0 22px}
 .tagPanel summary,.tagRow{display:flex;align-items:center;gap:10px;min-height:48px;list-style:none}
 .tagPanel summary{cursor:pointer}
 .tagPanel summary::-webkit-details-marker{display:none}
@@ -1697,12 +1698,12 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .tagPanel summary .icon:last-child{margin-left:auto;width:16px;height:16px}
 .tagPanel[open]>summary .icon:last-child{transform:rotate(180deg)}
 #summary .tagTail{margin-top:-8px}
-#summary .tagTail>summary{width:fit-content;margin-left:auto;min-height:42px;font-size:.86rem;color:var(--muted);font-weight:500;gap:5px;padding:0 9px;border-radius:10px}
-#summary .tagTail>summary .icon{color:currentColor;width:14px;height:14px}
-#summary .tagTail[open]>summary{color:var(--strong)}
-@media(hover:hover){#summary .tagTail>summary:hover{background:var(--fill);color:var(--strong)}}
-#summary .tagTail[open] .tagData{margin-top:6px;padding:0}
-#summary .tagTail .tagData>div{border:1px solid var(--line);background:var(--panel)}
+ :is(#summary,#month) .tagTail>summary{width:fit-content;margin-left:auto;min-height:42px;font-size:.86rem;color:var(--muted);font-weight:500;gap:5px;padding:0 9px;border-radius:10px}
+ :is(#summary,#month) .tagTail>summary .icon{color:currentColor;width:14px;height:14px}
+ :is(#summary,#month) .tagTail[open]>summary{color:var(--strong)}
+@media(hover:hover){ :is(#summary,#month) .tagTail>summary:hover{background:var(--fill);color:var(--strong)}}
+ :is(#summary,#month) .tagTail[open] .tagData{margin-top:6px;padding:0}
+ :is(#summary,#month) .tagTail .tagData>div{border:1px solid var(--line);background:var(--panel)}
 .tagData{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 15px}
 .tagData>div{min-width:0;background:var(--fill);border-radius:12px;padding:0 14px}
 .tagRow b{color:var(--strong);letter-spacing:.04em}
@@ -1712,8 +1713,6 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .tagData li span{margin-left:auto;display:flex;justify-content:flex-end;gap:3px 12px;flex-wrap:wrap;color:var(--muted)}
 .tagData time{white-space:nowrap}
 @media(max-width:660px){
- .monthPanels+.tagPanel{margin-top:12px}
- .card.tagPanel{padding:0 14px}
  .tagPanel>summary{min-height:49px}
  .tagData{grid-template-columns:minmax(0,1fr);gap:6px;padding-bottom:12px}
 }
@@ -1753,7 +1752,13 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .momentIcon .icon{width:16px;height:16px}
 .momentIcon[data-symbol=mood]{color:#905958}
 [data-theme=dark] .momentIcon[data-symbol=mood]{color:#e5aeab}
-.momentPre{margin-left:auto;padding:2px 6px;border-radius:6px;font-size:.75rem;font-weight:570;line-height:1.4;color:#61577b;background:#e7e4ed;white-space:nowrap}
+.momentStrip :is(.momentPre,.momentMigraine,.momentOther){margin-left:auto}
+.momentPre,.momentMigraine,.momentOther{display:inline-block;padding:2px 6px;border-radius:6px;font-size:.75rem;font-weight:570;line-height:1.4;max-width:100%;text-align:center;overflow-wrap:anywhere}
+.momentPre{color:#65547e;background:#ebe5f3}
+.momentMigraine{color:#904b48;background:#f3e2df}
+.momentOther{color:#815920;background:#f3ead7}
+[data-theme=dark] .momentMigraine{color:#f1b7b0;background:#503938}
+[data-theme=dark] .momentOther{color:#ebca94;background:#473c2a}
 [data-theme=dark] .momentPre{color:#d1caea;background:#423f52}
 .momentScore{height:calc(2 * var(--mid));padding-left:4px;gap:2px;color:var(--sub);font-size:.83rem;font-weight:550;white-space:nowrap;flex-shrink:0}
 .momentScore .icon,.moment .momentMore{width:15px;height:15px}
@@ -1997,10 +2002,10 @@ function headCaption(e,en=false){
  if(e.headState==='premonition')return label+' · '+pain;
  return e.headache===0?headText('no_pain',en):pain;
 }
-const migraine=e=>e.headState!=null?e.headState==='migraine':['migraine','start','end'].includes(e.phase);
+const migraine=e=>e.headState!=null?e.headState==='migraine':['migraine','start'].includes(e.phase);
 // A legacy end marker closes the prior segment. Each other entry speaks only for itself.
 const markedMigraine=e=>e.phase!=='end'&&migraine(e);
-const attackValue=e=>e.headState==='no_pain'?0:migraine(e)?1:null;
+const attackValue=e=>e.headState==='no_pain'||e.phase==='end'?0:markedMigraine(e)?1:null;
 function validHead(e){
  if(e.headState===undefined)return true;
  if(e.headState==='migraine')return !e.concern&&['migraine','start'].includes(e.phase)&&(e.headache===undefined||e.headache>0);
@@ -2223,28 +2228,52 @@ const mean=ns=>{
  const known=ns.filter(Number.isFinite);
  return {n:known.length,avg:known.length?known.reduce((a,x)=>a+x,0)/known.length:null};
 };
-function daily(day,date){
+// Pair explicit boundaries in saved local time before filtering, so changing the
+// view never splits a pair. Attribute a completed pair to its start date.
+function episodeCounts(rows,dates){
+ const byDate=new Map();
+ let open=null;
+ for(const date of dates){
+  const boundaries=rows[date].events.filter(e=>e.phase==='start'||e.phase==='end');
+  if(!boundaries.length)continue;
+  const day={migraineEpisodes:0,openStarts:0};
+  byDate.set(date,day);
+  // At one minute close a prior interval first, then allow one new start.
+  const minutes=new Map();
+  for(const e of boundaries)minutes.set(e.time,(minutes.get(e.time)||0)|(e.phase==='end'?1:2));
+  for(const time of [...minutes.keys()].sort()){
+   const marks=minutes.get(time);
+   if((marks&1)&&open){open.migraineEpisodes++;open=null}
+   if((marks&2)&&!open)open=day;
+  }
+ }
+ if(open)open.openStarts=1;
+ return byDate;
+}
+function daily(day,date,pairs=episodeCounts({[date]:day},[date])){
  const e=sortEvents(day.events);
  const ratings=e.map(a=>a.headache).concat(day.legacy?.headache).filter(Number.isFinite);
- // Count positive check-ins, not distinct attacks. A resolution alone adds no attack.
- const migraineChecks=e.filter(markedMigraine).length;
- const otherPainChecks=e.filter(a=>a.headache>0&&(!migraine(a)||a.phase==='end')).length;
- const painChecks=migraineChecks+otherPainChecks;
- const reportedPain=migraineChecks>0;
+ const reportedPain=e.some(markedMigraine);
+ // Both subtypes may be present on the same day. The union counts that day once.
+ const otherPain=day.legacy?.headache>0||e.some(a=>a.headache>0&&!markedMigraine(a));
+ const {migraineEpisodes,openStarts}=pairs.get(date)||{migraineEpisodes:0,openStarts:0};
  const peak=ratings.length?Math.max(...ratings):null;
  // A zero elsewhere on the same date is not a pain severity rating for an unscored attack.
  const pain=reportedPain&&peak===0?null:peak;
  const kind=reportedPain||pain>0?'pain':pain===0?'clear':'unknown';
- const attack=e.some(migraine)?1:e.some(a=>a.headState==='no_pain')?0:null;
+ const attack=reportedPain?1:e.some(a=>attackValue(a)===0)?0:null;
  // Keep the dated aggregate out of the editable storage object. [] means an explicit 'none'.
  const reported=e.filter(a=>a.meds!=null),used=reported.filter(a=>a.meds.length);
  const meds=day.meds==null&&!reported.length?undefined:[...new Set([...(day.meds||[]),...used.flatMap(a=>a.meds)])];
- const out={...day,events:e,date,...drinks(day),headache:pain,kind,attack,migraineChecks,otherPainChecks,painChecks,concern:e.some(a=>a.concern),prePain:e.some(a=>a.concern&&a.headache>0),migraine:attack===1,
+ const out={...day,events:e,date,...drinks(day),headache:pain,kind,attack,otherPain,migraineEpisodes,openStarts,concern:e.some(a=>a.concern),prePain:e.some(a=>a.concern&&a.headache>0),migraine:reportedPain,
   untimedMeds:day.meds,meds,med:meds==null?null:Number(meds.length>0),medChecks:reported.length?used.length:null};
  for(const k of ratingKeys.slice(1))out[k]=mean(e.map(a=>a[k])).avg;
  return out;
 }
-const select=(rows,[a,b])=>Object.keys(rows).filter(d=>d>=a&&d<=b).sort().map(k=>daily(rows[k],k));
+function select(rows,[a,b]){
+ const dates=Object.keys(rows).sort(),pairs=episodeCounts(rows,dates);
+ return dates.filter(d=>d>=a&&d<=b).map(k=>daily(rows[k],k,pairs));
+}
 // Daily proportions count each classified local date once, irrespective of check-in frequency.
 function shareText(fraction){
  if(fraction==null)return '—';
@@ -2268,9 +2297,9 @@ function stats(list){
   const classified=pain.length+clear.length;
  return {n:list.length,pain:pain.length,clear:clear.length,unknown:list.length-pain.length-clear.length,
    classified,painShare:classified?pain.length/classified:null,clearShare:classified?clear.length/classified:null,
-   migraineChecks:total('migraineChecks'),otherPainChecks:total('otherPainChecks'),painChecks:total('painChecks'),otherPainDays:countFlag('otherPainChecks'),
+   migraineEpisodes:total('migraineEpisodes'),openStarts:total('openStarts'),otherPainDays:countFlag('otherPain'),
    intensity:mean(pain.map(d=>d.headache)).avg,scoredPain:pain.filter(d=>d.headache!=null).length,means,period:pKnown.filter(d=>d.period===1).length,periodKnown:pKnown.length,
-   medDays:taken.length,medKnown:known.length,medChecks,untimedDays,drugDays,concern:countFlag('concern'),prePain:countFlag('prePain'),migraine:countFlag('migraine'),starts:list.reduce((n,r)=>n+r.events.filter(e=>e.phase==='start').length,0),
+   medDays:taken.length,medKnown:known.length,medChecks,untimedDays,drugDays,concern:countFlag('concern'),prePain:countFlag('prePain'),migraine:countFlag('migraine'),
    entries:list.reduce((n,r)=>n+r.events.length,0),old:countFlag('legacy')};
 }
 function descriptions(en,volumes=true){
@@ -2320,11 +2349,11 @@ function rawSheets(list,en=false){
  const medFields=['any_med','ibuprofen','triptan','naproxen','other_meds'];
  const medCells=m=>[m==null?null:+!!m.length,...D.drugs.map(d=>m==null?null:Number(m.includes(d))),m?.filter(v=>!D.drugs.includes(v)).join('、')||null];
  const contextFields=Object.keys(D.contextKeys),contextCodes=Object.values(D.contextPairs).flat();
- const dHeaders=['date','check_ins','peak_pain','sleep_hours','period',...medFields,'cups_water','jugs_water','total_water_cups','tea_cups','coffee_cups','caffeine_units','water_cup_ml','tea_cup_ml','coffee_cup_ml','water_ml','tea_ml','coffee_ml','total_ml','legacy_record','redbull_cans','monster_cans','cola_cans','other_drinks','caffeine_mg_est','redbull_ml','monster_ml','cola_ml','custom_drinks_json','label_settings_json','other_beverages_ml','half_cups_water','med_check_ins','untimed_meds_json','headache_day','migraine_day','premonition_day','headache_check_ins','migraine_check_ins','other_headache_check_ins',...contextCodes.map(k=>k+'_check_ins')];
+ const dHeaders=['date','check_ins','peak_pain','sleep_hours','period',...medFields,'cups_water','jugs_water','total_water_cups','tea_cups','coffee_cups','caffeine_units','water_cup_ml','tea_cup_ml','coffee_cup_ml','water_ml','tea_ml','coffee_ml','total_ml','legacy_record','redbull_cans','monster_cans','cola_cans','other_drinks','caffeine_mg_est','redbull_ml','monster_ml','cola_ml','custom_drinks_json','label_settings_json','other_beverages_ml','half_cups_water','med_check_ins','untimed_meds_json','headache_day','migraine_day','premonition_day','other_headache_day','migraine_episodes','unpaired_migraine_start',...contextCodes.map(k=>k+'_check_ins')];
  const daily=[dHeaders,...list.map(r=>{
   const counts=D.contextCounts(r.events);
   return [r.date,r.events.length,r.headache,r.sleep,r.period,...medCells(r.meds),r.waterGlasses,r.jugs,r.waterCups,r.teas,r.coffees,r.cafUnits,r.sizes?.water,r.sizes?.tea,r.sizes?.coffee,r.waterMl,r.teaMl,r.coffeeMl,r.totalMl,+!!r.legacy,r.redbull,r.monster,r.cola,r.extras.map(x=>x.name).join('、')||null,r.cafMg,r.sizes?.redbull,r.sizes?.monster,r.sizes?.cola,r.extras.length?JSON.stringify(r.extras):null,
-  (opts=>Object.keys(opts).length?JSON.stringify(opts):null)(Object.fromEntries(Object.entries(r.sizes||{}).filter(([k])=>k.endsWith('Mg')||k.endsWith('Units')))),r.cafMl,r.halfGlasses,r.medChecks,r.untimedMeds==null?null:JSON.stringify(r.untimedMeds),r.kind==='unknown'?null:+(r.kind==='pain'),r.attack,+r.concern,...(r.events.some(e=>e.headache!=null||e.phase==='migraine'||e.phase==='start')?[r.painChecks,r.migraineChecks,r.otherPainChecks]:[null,null,null]),...contextCodes.map(k=>counts[k])];})];
+  (opts=>Object.keys(opts).length?JSON.stringify(opts):null)(Object.fromEntries(Object.entries(r.sizes||{}).filter(([k])=>k.endsWith('Mg')||k.endsWith('Units')))),r.cafMl,r.halfGlasses,r.medChecks,r.untimedMeds==null?null:JSON.stringify(r.untimedMeds),r.kind==='unknown'?null:+(r.kind==='pain'),r.kind==='unknown'?null:+r.migraine,+r.concern,r.kind==='unknown'?null:+r.otherPain,r.migraineEpisodes,r.openStarts,...contextCodes.map(k=>counts[k])];})];
  const prior=list.some(d=>d.events.some(e=>['effort','drift','sense','worry'].some(k=>e[k]!=null)));
  const tabletCells=e=>{
    const other=Object.entries(e.tablets||{}).filter(([k])=>!D.drugs.includes(k));
@@ -2344,16 +2373,16 @@ function rawSheets(list,en=false){
  [tr('预感天数（含旧版预感或担心）','Premonition days (including prior anticipation or worry)'),s.concern],
  [tr('其中预感伴头痛的天数（同一条记录）','Premonition with pain in the same entry (days)'),s.prePain],
  [tr('明确标记偏头痛的天数','Days marked as migraine'),s.migraine],
- [tr('头痛记录总次数（含偏头痛）','Headache check-ins (including migraine)'),s.painChecks],
- [tr('偏头痛记录次数','Migraine check-ins'),s.migraineChecks],
- [tr('其他头痛记录次数','Other headache check-ins'),s.otherPainChecks],
- [tr('偏头痛开始标记次数','Migraine onset markers'),s.starts],
+ [tr('其他头痛日','Other headache days'),s.otherPainDays],
+ [tr('偏头痛发作次数（已配对，按开始日）','Completed migraine attacks by start date'),s.migraineEpisodes],
+ [tr('未配对的偏头痛开始','Unmatched migraine starts'),s.openStarts],
  ...s.drugDays.flatMap(d=>[[D.drugLabel(d.name,en)+tr(' · 用药天数',' · days'),d.n,s.medKnown],[D.drugLabel(d.name,en)+tr(' · 有时间的记录次数',' · timed check-ins'),d.times]]),
  [tr('累计咖啡因份数','Total caffeine units'),s.means.cafUnits.all.n?list.reduce((v,d)=>v+(d.cafUnits??0),0):null,s.means.cafUnits.all.n],
  [tr('按饮品统计','Beverages'),tr('杯 / 罐数','Count'),tr('整数份','Units'),tr('估算 mg','Estimated mg'),'mL'],
  ...D.brewStats(list,en).map(item=>[item.name,item.count,item.units,item.mg,item.ml])];
  const dict=[[tr('字段','Field'),tr('含义','Meaning')],['date / local_time',tr('当地日期及记录时间，可修改。','Local date and editable check-in time.')],
- ['headache_check_ins / migraine_check_ins / other_headache_check_ins',tr('头痛记录总次数等于偏头痛记录与其他头痛记录之和。按次计数，同一次发作可能有多条记录。无按次头痛信息时留空。','Total headache check-ins are the sum of migraine and other headache entries. Multiple entries may refer to the same attack. Blank if no headache status was logged by time.')],
+ ['other_headache_day',tr('非偏头痛记录的头痛评分大于 0 时记为 1，含旧版日评分。两类头痛可在同日出现，头痛日合计只计一天。','A positive score outside a migraine entry, including a legacy daily score, sets this to 1. A day can have both types and counts once overall.')],
+ ['migraine_episodes / unpaired_migraine_start',tr('按完整历史配对，开始后首次明确结束算一次发作，计入开始日。重复开始合并，未配对的开始单列。','Across all saved dates, pair a start with the next explicit end and count it on the start date. Repeated starts merge. Unmatched starts are separate.')],
  ['ibuprofen_tablets / triptan_tablets / naproxen_tablets',tr('本条用药记录保存的片数，未设片数时留空。','Tablets reported in this check-in. Blank if no tablet count was specified.')],
  ['other_tablets_json',tr('自定义药名和片数，按原名保留。','Custom drug names with their tablet counts, keyed by the original name.')],
  ['place',tr('按次记录，out 外出，home 在家。','Check-in location. out or home.')],
@@ -2365,7 +2394,7 @@ function rawSheets(list,en=false){
  ['weather',tr('本次天气。sunny 晴，cloudy 阴，rainy 雨。空白为未记。','Sky at check-in. sunny, cloudy (overcast), or rainy. Blank if unrecorded.')],
  ['feels_like',tr('本次体感。cold 冷，hot 热。空白为未记。','Perceived temperature at check-in. cold or hot. Blank if unrecorded.')],
  ['head_state',tr('no_pain 无头痛，migraine 偏头痛，premonition 预感。预感可同时记头痛分数。旧版按钮值 headache 按 migraine 读取。','no_pain = no headache, migraine = self-reported migraine, premonition = premonition with optional pain score. Prior button value headache is read as migraine.')],
- ['migraine_active / migraine_day',tr('偏头痛为 1，无头痛为 0。预感或未选留空。保留旧版自报发作。日内有 1 则按 1 计。','Migraine = 1, no headache = 0, premonition or no choice = blank. Prior migraine markers are retained. Any 1 sets the day to 1.')],
+ ['migraine_active / migraine_day',tr('本条偏头痛记 1，无头痛或结束记 0，其他留空。按日统计时只看当天明确的偏头痛标记，只有结束不增加偏头痛日。头痛未分类的日期，两类日指标留空。','This entry uses 1 for migraine, 0 for no headache or an end, blank otherwise. Only an explicit migraine counts toward migraine days. An end alone does not. Both subtype flags are blank on unclassified dates.')],
  ['headache_day / premonition_day',tr('选偏头痛或头痛分数大于 0 算头痛日。只有 0 分算无头痛日。仅预感且未评分不分组。预感日含旧版预感或担心。','Migraine selected or a positive pain score = 1. Zero alone = 0. Otherwise blank. Premonition days include historical anticipation or worry.')],
  [tr('头痛日占比 / 无头痛日占比','Headache / pain-free day shares'),tr('分母为头痛日与无头痛日的合计，每天只算一次。未分类日不计。没有有效日期时占比留空。CSV 用 0–1 的小数表示占比。','Each classified date counts once. The denominator is headache days plus pain-free days. No classified days means a blank share. CSV stores fractions from 0 to 1.')],
  ['event',tr('check 普通记录。migraine 自认明确偏头痛，start 和 end 标记其开始和结束。old_start 和 old_end 为以前的普通头痛标记。','check = ordinary entry, migraine = self-identified migraine, start / end = migraine markers. old_start / old_end are prior headache markers.')],
@@ -2679,7 +2708,12 @@ function entry(r,prior,fromCSV){
    if(state==='migraine'&&!present(r.event))e.phase='migraine';
    if(state==='premonition'&&!present(r.concern))e.concern=true;
  }
- if(present(r.migraine_active)&&bit(r.migraine_active)!==D.attackValue(e))fail();
+ if(present(r.migraine_active)){
+  const flag=bit(r.migraine_active);
+  // Older exports set the derived flag to 1 on a legacy closing marker.
+  const legacyEnd=e.headState==null&&e.phase==='end'&&flag===1;
+  if(!legacyEnd&&flag!==D.attackValue(e))fail();
+ }
  for(const k of ['sense','worry'])if(present(r['old_'+k]))e[k]=!!bit(r['old_'+k]);
  for(const k of ['effort','drift'])if(present(r['old_'+k]))e[k]=number(r['old_'+k]);
  return e;
@@ -2917,7 +2951,7 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
  const lines=[
    t('用药日 / 已填用药天数    '+pair(st.medDays,st.medKnown)+'           经期日 / 已知天数    '+pair(st.period,st.periodKnown),'Medication days / logged    '+pair(st.medDays,st.medKnown)+'          Menstrual days / logged    '+pair(st.period,st.periodKnown)),
    t('有时间的用药记录 '+st.medChecks+' 次。无时间的旧记录只计天数，同时选多种药计一次。','Medication check-ins '+st.medChecks+'. Untimed records count toward days only. Multiple drugs in one entry count once.'),
-   med,t('自报偏头痛 '+days(st.migraine)+'，开始标记 '+st.starts+' 次。预感 '+days(st.concern)+'，其中伴头痛 '+days(st.prePain)+'。','Migraine '+days(st.migraine)+'   ·   Onset markers '+st.starts+'   ·   Premonition '+days(st.concern)+'   ·   With pain '+days(st.prePain))
+   med,t('偏头痛 '+days(st.migraine)+'，已配对发作 '+st.migraineEpisodes+' 次。其他头痛 '+days(st.otherPainDays)+'。预感 '+days(st.concern)+'，其中伴头痛 '+days(st.prePain)+'。','Migraine '+days(st.migraine)+'  ·  Paired attacks '+st.migraineEpisodes+'  ·  Other headache '+days(st.otherPainDays)+'  ·  Premonition '+days(st.concern)+'  ·  With pain '+days(st.prePain))
  ];
  lines.forEach((v,i)=>txt(v,48,771+23*i,15,false,ink,'left',754));
  rect(48,864,754,160,soft);
@@ -2945,7 +2979,8 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
      room(23,date);txt(line,48+indent,y+11,size,false,color);y+=23
    }
  }
- paragraph(t('头痛记录共 '+st.painChecks+' 次，其中偏头痛 '+st.migraineChecks+' 次，其他头痛 '+st.otherPainChecks+' 次。记录次数可能包含同一次发作的多次记录。','Headache check-ins '+st.painChecks+'   ·   Migraine '+st.migraineChecks+'   ·   Other headache '+st.otherPainChecks+'. Several check-ins can describe one attack.'),null,ink,0);
+ paragraph(t('头痛日共 '+st.pain+' 天，其中偏头痛 '+days(st.migraine)+'，其他头痛 '+days(st.otherPainDays)+'。同一天两类可重叠，合计只算一天。','Headache days '+st.pain+'   ·   Migraine '+days(st.migraine)+'   ·   Other headache '+days(st.otherPainDays)+'. Subtypes can overlap. Each date counts once overall.'),null,ink,0);
+ paragraph(t('偏头痛发作 '+st.migraineEpisodes+' 次，未配对开始 '+st.openStarts+' 次。按完整历史配对，明确开始至下一次明确结束计一次，归入开始日。','Completed migraine attacks '+st.migraineEpisodes+'   ·   Unmatched starts '+st.openStarts+'. In the full diary, each start is paired with the next explicit end. Repeated starts merge. Attacks count on the start date.'),null,ink,0);
  y+=8;
  if(st.drugDays.length>3){
    paragraph(t('其他用药    ','Other medications    ')+st.drugDays.slice(3).map(drugText).join('   ·   '),null,ink,0);
@@ -3264,6 +3299,12 @@ if(typeof module!=='undefined')module.exports=DiarySync;
 // Version numbers identify the application. The journal storage format has its own version.
 const DaynoteRelease=(()=>{
  const history=[
+  {version:'1.6.0',changes:[
+   ['月回顾、累计总结和导出按日期统计头痛。月度折线可查看累计天数。','Month, Summary and exports use headache days. The monthly chart tracks cumulative days.'],
+   ['偏头痛发作按明确的开始和结束配对，跨日归入开始日。未配对的开始另列。','Migraine attacks require paired starts and ends. They count on the start date. Unmatched starts appear separately.'],
+   ['预感、偏头痛和其他头痛有不同的小标签。平静表情改用圆点眼。月回顾底部可展开附加标记。','Premonitions, migraines and other headaches have distinct labels. Calm has dot eyes. Additional markers expand at the bottom of Month.'],
+   ['累计总结的范围依次为近 7 天、近 30 天、全部和自定义。','Summary offers 7 days, 30 days, All and Custom in that order.']
+  ]},
   {version:'1.5.0',changes:[
    ['「情绪与社交」可为本次记录选一个表情，开心、平静或难过。再次点按可取消。','Choose Happy, Calm or Sad in Mood & social for each check-in. Tap again to clear.'],
    ['每日时间轴直接写「预感」，头痛分数单独显示。月回顾只显示逐条详情。','The daily timeline labels premonitions separately from pain scores. Month view keeps one detailed list.'],
@@ -3356,7 +3397,7 @@ const D=Diary, $=id=>document.getElementById(id);
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const icons={
  chatPair:'<path d="M6.5 17 3 19v-4a6.5 6.5 0 0 1-1-3.5C2 7.4 5.6 4 10 4s8 3.4 8 7.5S14.4 19 10 19a9 9 0 0 1-3.5-2Z"/><path d="M17.5 8.6c2.7.8 4.5 3 4.5 5.5 0 1.3-.4 2.5-1.2 3.5V21l-3.2-1.5a7 7 0 0 1-4.2 0M7 11.5h.1M10 11.5h.1M13 11.5h.1"/>',
- calm:'<circle cx="12" cy="12" r="9.4"/><path d="M8.7 15.3h6.6M7.4 9.5q1.4 1.3 2.8 0m3.6 0q1.4 1.3 2.8 0"/>',
+ calm:'<circle cx="12" cy="12" r="9.4"/><g stroke="none" fill="currentColor"><circle cx="8.7" cy="10.3" r="1.28"/><circle cx="15.3" cy="10.3" r="1.28"/></g><path d="M10.3 15.1h3.4"/>',
  sad:'<circle cx="12" cy="12" r="9.4"/><path d="M8.2 16.7q2.8-3.1 5.8-.7M8.3 9.2l1-.5m5.4 0 1 .5"/><path d="M16.7 10.9c-.6 1.1-1.7 2.4-1.7 3.4a1.7 1.7 0 0 0 3.4 0c0-1-1.1-2.3-1.7-3.4Z" stroke-width=".8" fill="currentColor"/>',
  utensil:'<path d="M7 2.5v5.2a5 5 0 0 0 10 0V2.5M12 2.5v6M12 12.7v8.8"/>',
  biscuit:'<path d="M13.2 6.6a3.05 3.05 0 1 1 5.7-1.5 3.05 3.05 0 1 1-1.5 5.7l-6.6 6.6a3.05 3.05 0 1 1-5.7 1.5 3.05 3.05 0 1 1 1.5-5.7Z" fill="currentColor" fill-opacity=".09"/><path d="M10.6 13.4h.01M13.4 10.6h.01"/>',
@@ -3444,6 +3485,11 @@ const medName=d=>D.drugLabel(d,en),medList=d=>d.meds==null?'—':d.meds.length?d
 const blood=d=>d.period==null?'—':d.period?t('经期','On period'):t('非经期','Not on period');
 const flags=e=>[e.phase==='check'||(e.headState==='migraine'&&e.phase==='migraine')?'':flagLabel(e.phase),e.concern&&e.headState!=='premonition'?flagLabel('concern'):''].filter(Boolean).join(' · ');
 const headCaption=e=>D.headCaption(e,en);
+function headBadge(e){
+ if(D.markedMigraine(e))return `<span class="momentMigraine">${t('偏头痛','Migraine')}</span>`;
+ if(e.headState==='premonition'||e.concern)return `<span class="momentPre">${t('预感','Premonition')}</span>`;
+ return e.headache>0?`<span class="momentOther">${t('其他头痛','Other headache')}</span>`:'';
+}
 const tags=e=>[e.time,headCaption(e),flags(e),e.meds!=null?medList(e):'',D.weatherText(e,en),D.contextText(e,en)].filter(Boolean).join(' · ');
 const briefStatus=e=>[e.stamina!=null?t('体力 ','Stamina ')+e.stamina:'',e.san!=null?t('SAN ','Mental reserves ')+e.san:''].filter(Boolean).join(' · ');
 const svgButton=(id,symbol,name)=>`<button id="${id}" class="square small" aria-label="${name}" title="${name}" type="button">${icon(symbol)}</button>`;
@@ -3719,15 +3765,14 @@ function dayTimeline(events){
    for(const k of Object.keys(D.contextKeys))if(e[k])symbols.push(glyph(k,e[k],D.contextLabel(e[k],en)));
    if(e.meds?.length)symbols.push(glyph('medicine','pill',medList(e)));
    for(const k of Object.keys(D.weatherKeys))if(e[k])symbols.push(glyph(k,e[k],D.weatherLabel(e[k],en)));
-   const pain=e.headache,warning=e.headState==='premonition'||e.concern;
-   const pre=warning&&!marked?`<span class="momentPre">${t('预感','Premonition')}</span>`:'';
-   const score=pain!=null||marked?`<span class="momentScore" title="${safe(headCaption(e)||flags(e))}">${icon('head')}${pain??''}</span>`:'';
+   const pain=e.headache,badge=headBadge(e);
+   const score=pain!=null?`<span class="momentScore" title="${safe(headCaption(e)||flags(e))}">${icon('head')}${pain}</span>`:'';
    const symptoms=D.fields.slice(1,7).filter(f=>e[f.key]!=null).map(f=>trField(f)+' '+e[f.key]);
    const line=[D.contextText(e,en),headCaption(e),flags(e),briefStatus(e),...symptoms,e.meds!=null?medList(e):'',D.weatherText(e,en)].filter(Boolean).join(' · ')||t('日常记录','Check-in');
-   if(!symbols.length&&!score&&!pre)symbols.push(glyph('other',e.stamina!=null||e.san!=null?'bolt':'pen',line));
+   if(!symbols.length&&!score&&!badge)symbols.push(glyph('other',e.stamina!=null||e.san!=null?'bolt':'pen',line));
    return `<details class="moment" data-time="${e.time}" data-marked="${marked}" data-segment="${segment}" style="--gap:${space}px">
     <summary aria-label="${safe(e.time+' · '+line)}"><time datetime="${e.time}">${e.time}</time><span class="momentPin" aria-hidden="true"></span>
-     <span class="momentStrip" aria-hidden="true">${symbols.join('')}${pre}</span>${score}${icon('down','momentMore')}</summary>
+     <span class="momentStrip" aria-hidden="true">${symbols.join('')}${badge}</span>${score}${icon('down','momentMore')}</summary>
     <div class="momentText">${safe(line)}${e.note?`<p>${safe(e.note)}</p>`:''}</div>
    </details>`;
  }).join('');
@@ -4220,7 +4265,7 @@ function listed(){return D.select(rows,period())}
 function renderReport(){
  const dates=period(),list=listed();
  $('screen').innerHTML=`<div class="report-title"><div><h1>${t('累计总结','Summary')}</h1><p>${range==='all'?t('全部记录 · ','All records · '):''}${dates[0]} – ${dates[1]}</p></div><div class="switch">
- ${[['all',t('全部','All')],['7',t('近 7 天','7 days')],['30',t('近 30 天','30 days')],['month',t('本月','Month')],['custom',t('自定义','Custom')]].map(([k,n])=>`<button data-range="${k}" aria-pressed="${k===range}">${n}</button>`).join('')}</div></div>
+ ${[['7',t('近 7 天','7 days')],['30',t('近 30 天','30 days')],['all',t('全部','All')],['custom',t('自定义','Custom')]].map(([k,n])=>`<button data-range="${k}" aria-pressed="${k===range}">${n}</button>`).join('')}</div></div>
  ${range==='custom'?`<div class="custom-range"><label>${t('从','From')}<input id="startDate" type="date" min="1900-01-01" max="${today}" value="${custom[0]}"></label><label>${t('至','To')}<input id="endDate" type="date" min="1900-01-01" max="${today}" value="${custom[1]}"></label><button class="btn primary" id="apply">${t('应用','Apply')}</button><span class="danger" id="rangeError"></span></div>`:''}
  <div id="summary"></div>`;
  all('[data-range]').forEach(b=>b.onclick=()=>{range=b.dataset.range;renderReport()});
@@ -4258,13 +4303,13 @@ function dayShareNote(s){
  const counts=t('未分类 '+s.unknown+' 天 · 带时间的记录 '+s.entries+' 次',countDays(s.unknown)+' unclassified · '+s.entries+(s.entries===1?' timed entry':' timed entries'));
  return `<div class="dayBasis"><p>${explanation}</p><p>${counts}</p></div>`;
 }
-function tagPanel(list,compact=false){
+function tagPanel(list){
  const rows=D.tagStats(list).map(({code,days,checks,dates})=>{
   const totals=`<b>${code}</b><span>${medCount(checks)} · ${countDays(days)}</span>`;
   const log=dates.map(({date,times})=>`<li><time datetime="${date}">${date}</time><span>${times.map(time=>`<time datetime="${date}T${time}">${time}</time>`).join('')}</span></li>`).join('');
   return `<div><div class="tagRow">${totals}</div>${log?`<ul aria-label="${code}">${log}</ul>`:''}</div>`;
  }).join('');
- return `<details class="${compact?'tagPanel tagTail':'card tagPanel'}"><summary>${compact?'':icon('ticket')}${t('附加标记','Additional markers')}${icon('down')}</summary><div class="tagData">${rows}</div></details>`;
+ return `<details class="tagPanel tagTail"><summary>${t('附加标记','Additional markers')}${icon('down')}</summary><div class="tagData">${rows}</div></details>`;
 }
 function summary(list){
  const s=D.stats(list),stats=[[t('已记录','Logged'),s.n,'calendar'],[kindName('pain'),s.pain,'head'],[kindName('clear'),s.clear,'leaf'],[t('头痛日平均最高分','Mean peak pain'),nfmt(s.intensity),'chart']];
@@ -4277,12 +4322,12 @@ function summary(list){
  <section class="card trend"><div class="between"><h2>${t('每日变化','Daily trend')}</h2><label class="select"><select id="metric" aria-label="${t('趋势指标','Trend measure')}">${metrics.map(([k,n])=>`<option value="${k}" ${k===metric?'selected':''}>${n}</option>`).join('')}</select>${icon('down')}</label></div><div id="chart"></div></section>
  <section class="card extras"><div><h2>${t('用药记录','Medication')}</h2><p class="help-text">${s.medKnown?t('用药 '+s.medDays+' 天，带时间的用药记录 '+s.medChecks+' 次。',countDays(s.medDays)+' with medication · '+medCount(s.medChecks)+' reporting use.'):t('未填写用药情况。','No medication data.')}</p><div class="med-totals">${s.medKnown?s.drugDays.filter(m=>m.n).map(m=>`<span class="med-stat">${safe(medName(m.name))}<b>${countDays(m.n)} · ${m.untimed&&!m.times?t('未记时间','untimed'):medCount(m.times)}</b></span>`).join(''):''}</div>
  <p class="tiny">${t('同一天只计 1 天。同一条记录选多种药，总次数计 1 次。','Each date counts once. Several drugs in one check-in count as one entry.')}${s.untimedDays?t(' 旧版有 '+s.untimedDays+' 天用药未记时间，只计天数。',' Untimed prior records on '+countDays(s.untimedDays)+' count toward days only.'):''}</p></div>
- <div><h2>${t('记录标记','Markers')}</h2><p class="help-text">${countsText(s)}<br>${t('自报偏头痛 ','Migraine reported · ')+countDays(s.migraine)}<br>${t('预感 ','Premonition · ')+countDays(s.concern)}${t('，其中伴头痛 ',' · With pain ')+countDays(s.prePain)}<br>${t('经期 / 已填天数','On period / logged')}　${s.periodKnown?s.period+' / '+s.periodKnown:'—'}</p><p class="tiny">${t('同一发作可记多次。标记偏头痛开始 '+s.starts+' 次。同一条记录里选了预感且头痛分数大于 0，才算预感伴头痛。预感含旧版的预感或担心。','Migraine onset markers '+s.starts+'. Pain with a premonition requires a positive score in the same check-in. Premonitions include earlier anticipation or worry flags.')}</p></div></section>
+ <div><h2>${t('头痛与其他标记','Headache and markers')}</h2><p class="help-text">${t('偏头痛 ','Migraine · ')+countDays(s.migraine)} · ${t('其他头痛 ','Other headache · ')+countDays(s.otherPainDays)}<br>${episodeText(s)}<br>${t('预感 ','Premonition · ')+countDays(s.concern)}${t('，其中伴头痛 ',' · With pain ')+countDays(s.prePain)}<br>${t('经期 / 已填天数','On period / logged')}　${s.periodKnown?s.period+' / '+s.periodKnown:'—'}</p><p class="tiny">${episodeNote()} ${t('预感伴头痛指同一条记录中有预感且头痛分数大于 0。','A premonition with pain requires a positive score in the same entry.')}</p></div></section>
  ${brewPanel(list)}
  <section class="card comparison-card"><h2>${t('头痛日与无头痛日对比','Headache and pain-free days')}</h2>
  <p class="help-text">${t('每格显示均值和有效天数。体力和 SAN 值为 0–100，越高越充足。症状为 0–10，越高越重。','Means and days with data. Stamina and mental reserves are 0–100, higher is better. Symptoms are 0–10, higher is worse.')}</p><div class="scroll"><table class="comparison"><thead><tr><th>${t('记录项','Measure')}</th><th>${kindName('all')}</th><th>${kindName('pain')}</th><th>${kindName('clear')}</th></tr></thead><tbody>${table}</tbody></table></div>
  <div class="compare-foot"><p>${t('选过「偏头痛」或头痛评分大于 0 即为头痛日。只有 0 分且未选过「偏头痛」才算无头痛日。只记预感、没打分的日期不分组。平均最高分只使用有疼痛评分的头痛日。','Headache days include Migraine selections or positive scores. A zero alone is pain-free. Premonition alone stays unclassified. Mean peak uses scored headache days only.')}</p><p>${t('其他症状先取一天内的平均值，再按天平均，逐项排除缺失。一壶水按 4 杯计。两类饮品都记录且容量已知时才计算全天总量，没喝可记 0。仅描述差异。','Other ratings are averaged within days, then across days. Missing values are excluded per measure. One bottle is four cups. Total mL requires both categories and known volumes. Log zero for none. Comparisons are descriptive.')}</p>${s.old?`<p>${t('含旧版 '+s.old+' 天，沿用原头痛分和每日信息，其余旧评分在原始数据中单独保留。','Earlier records cover '+countDays(s.old)+'. Older symptom scales are kept separate in the raw data.')}</p>`:''}</div></section>
- ${tagPanel(list,true)}`;
+ ${tagPanel(list)}`;
  $('metric').onchange=()=>{metric=$('metric').value;plot(list)};$('pdfs').onclick=exportDialog;plot(list)
 }
 function plot(list){
@@ -4400,15 +4445,17 @@ function moveMonth(step){
  const logged=[...Object.keys(rows),...Object.keys(drafts)].filter(d=>d>=first&&d<=limit).sort();
  selectDay(rows[wanted]||drafts[wanted]?wanted:logged.at(-1)||wanted);
 }
-const entryTimes=n=>n+t(' 次',n===1?' entry':' entries');
-function countsText(s){
- return t('头痛记录共 '+s.painChecks+' 次，其中偏头痛 '+s.migraineChecks+' 次，其他头痛 '+s.otherPainChecks+' 次。',
- 'Headache check-ins '+s.painChecks+' · Migraine '+s.migraineChecks+' · Other headache '+s.otherPainChecks+'.');
+function episodeText(s){
+ const paired=t('偏头痛发作 '+s.migraineEpisodes+' 次','Completed migraines · '+s.migraineEpisodes);
+ return paired+(s.openStarts?t(' · 未配对开始 '+s.openStarts+' 次',' · Unmatched starts '+s.openStarts):'');
+}
+function episodeNote(){
+ return t('同日两类头痛可重叠，合计只算一天。仅配对的开始与结束算一次发作，归入开始日。','Subtypes can overlap. Each date counts once overall. Only paired starts and ends count as attacks, dated by onset.');
 }
 function markerNames(row,day){
  const tags=[];
  if(row?.migraine)tags.push('migraine');
- if(row?.otherPainChecks||(!row?.migraine&&row?.kind==='pain'))tags.push('pain');
+ if(row?.otherPain)tags.push('pain');
  if(row?.kind==='clear')tags.push('clear');
  if(row?.concern)tags.push('warning');
  if(row&&!tags.length)tags.push('logged');
@@ -4428,22 +4475,29 @@ function calendarDays(days,lookup){
  }).join('');
 }
 function monthlyStats(s){
- const stat=(name,num,days,status)=>`<div data-status="${status}"><span>${name}</span><strong>${num}<small>${t(' 次',num===1?' entry':' entries')}</small></strong><span>${countDays(days)}</span></div>`;
- return stat(t('全部头痛','All headaches'),s.painChecks,s.pain,'total')+stat(t('偏头痛','Migraine'),s.migraineChecks,s.migraine,'migraine')+stat(t('其他头痛','Other headache'),s.otherPainChecks,s.otherPainDays,'pain');
+ const stat=(name,days,status)=>`<div data-status="${status}"><span>${name}</span><strong>${days}<small>${t(' 天',days===1?' day':' days')}</small></strong></div>`;
+ return stat(t('全部头痛','All headaches'),s.pain,'total')+stat(t('偏头痛','Migraine'),s.migraine,'migraine')+stat(t('其他头痛','Other headache'),s.otherPainDays,'pain');
 }
 function paintMonthChart(){
  const root=$('monthChart');if(!root)return;
  const days=monthDays(),map=new Map(listed().map(r=>[r.date,r])),focus=map.get(reviewDate);
- const perEntry=monthMode==='day',byCount=monthMode==='counts';
- const series=byCount?[['migraineChecks',reviewStateLabel('migraine')],['otherPainChecks',reviewStateLabel('pain')]]:[['headache',t('头痛程度','Pain')]];
- const source=perEntry?(focus?.events.filter(e=>e.headache!=null)||[]):
- days.map(d=>{const r=map.get(d);return r?.events.some(e=>e.headache!=null||e.phase==='migraine'||e.phase==='start')||(!byCount&&r?.headache!=null)?r:{}});
+ const perEntry=monthMode==='day',byCount=monthMode==='days';
+ const series=byCount?[['migraineDays',reviewStateLabel('migraine')],['otherPainDays',reviewStateLabel('pain')]]:[['headache',t('头痛程度','Pain')]];
+ let migraineDays=0,otherPainDays=0;
+ const source=perEntry?(focus?.events.filter(e=>e.headache!=null)||[]):days.map(date=>{
+  const r=map.get(date);
+  if(!r||r.kind==='unknown')return {};
+  if(!byCount)return r;
+  if(r.migraine)migraineDays++;
+  if(r.otherPain)otherPainDays++;
+  return {migraineDays,otherPainDays};
+ });
  const width=Math.max(224,Math.round(root.getBoundingClientRect().width)),L=perEntry?32:25,R=width-(perEntry?26:17),T=13,B=155;
- const step=byCount?Math.max(1,Math.ceil(Math.max(0,...source.map(r=>Math.max(r.migraineChecks||0,r.otherPainChecks||0)))/4)):2;
+ const step=byCount?Math.max(1,Math.ceil(Math.max(migraineDays,otherPainDays)/4)):2;
  const nTicks=byCount?4:5,high=nTicks*step;
  const x=i=>source.length>1?L+i*(R-L)/(source.length-1):(L+R)/2;
  const y=v=>B-(B-T)*v/high;
- const title=byCount?t('每日头痛记录数，按日期显示','Daily headache check-ins by date'):perEntry?t('当日头痛评分','Pain by check-in'):t('每天最高头痛分','Peak pain by day');
+ const title=byCount?t('月内累计偏头痛日和其他头痛日','Cumulative migraine and other headache days this month'):perEntry?t('当日头痛评分','Pain by check-in'):t('每天最高头痛分','Peak pain by day');
  const grid=Array.from({length:nTicks+1},(_,i)=>`<line x1="${L}" x2="${R}" y1="${y(i*step)}" y2="${y(i*step)}" class="gridline"/><text x="${L-14}" y="${y(i*step)+4}">${step*i}</text>`).join('');
  const ticks=Math.max(0,Math.min(source.length-1,perEntry?Math.floor((R-L)/66):width<325?4:6));
  const active=perEntry?source.length-1:days.indexOf(reviewDate);
@@ -4458,7 +4512,7 @@ function paintMonthChart(){
   const d=source[i];
   if(perEntry)return d?d.time+' · '+headCaption(d):t('当天还没有头痛评分','No pain scores on this date');
   const when=days[i].slice(5).replace('-','/');
-  return when+' · '+(byCount?d?.painChecks!=null?t('偏头痛 '+d.migraineChecks+' 次 · 其他头痛 '+d.otherPainChecks+' 次','Migraine '+d.migraineChecks+' · Other headache '+d.otherPainChecks):t('未记录头痛情况','No headache status'):d?.headache!=null?t('最高 ','Peak ')+d.headache+'/10':t('未评分','No score'));
+  return when+' · '+(byCount?d?.migraineDays!=null?t('累计偏头痛 '+d.migraineDays+' 天 · 其他头痛 '+d.otherPainDays+' 天','To date · Migraine '+countDays(d.migraineDays)+' · Other headache '+countDays(d.otherPainDays)):t('未记录头痛情况','No headache status'):d?.headache!=null?t('最高 ','Peak ')+d.headache+'/10':t('未评分','No score'));
  };
  let dots=0;
  const lines=series.map(([field])=>{
@@ -4467,8 +4521,8 @@ function paintMonthChart(){
    const v=row[field];if(v==null){previous=false;return}
    const xx=x(i),yy=y(v);dots++;
    path+=(previous?'L':'M')+xx+' '+yy;previous=true;
-   const shared=field==='otherPainChecks'&&row.migraineChecks===v;
-   points+=`<circle class="plotMark"${shared?' data-shared="true"':''} cx="${xx}" cy="${yy}" r="${field==='migraineChecks'?3.4:field==='otherPainChecks'?(shared?5.1:3.7):3.1}"><title>${safe(describe(i))}</title></circle>`;
+   const shared=field==='otherPainDays'&&row.migraineDays===v;
+   points+=`<circle class="plotMark"${shared?' data-shared="true"':''} cx="${xx}" cy="${yy}" r="${field==='migraineDays'?3.4:field==='otherPainDays'?(shared?5.1:3.7):3.1}"><title>${safe(describe(i))}</title></circle>`;
   });
   return points?`<g class="series ${field}"><path class="plotLine" d="${path}"/>${points}</g>`:'';
  }).join('');
@@ -4494,9 +4548,7 @@ function paintMonthChart(){
  const single=available===1;
  $('trendNote').textContent=perEntry?
    t('按当天的记录时间排列，每个点是一次头痛评分。','Each point is one pain score, in time order on the selected date.'):
-   byCount?single?
-    t('只有 1 天记录了头痛情况。两个点分别显示当天两类头痛的记录次数。','Only one date has headache data. Each point shows that day’s count for one category.'):
-    t('横轴是日期。每天按两类头痛分别计次，没填头痛情况的日子留空。','Each date shows separate counts for migraine and other headache. Dates without headache data are blank.'):
+   byCount?t('按月累计，每类头痛每天最多增加 1 天。没填头痛情况的日期留空。','Running totals from the start of the month. Each type adds at most one day per date. Unknown dates are blank.'):
    single?t('只有 1 天有评分，图上只显示当天的最高分。','Only one day has a score. The point shows its highest rating.'):
     t('横轴是日期。每天取最高分，未评分的日期留空，0 分表示无头痛。','Each point shows the day’s highest score. Unrated days are blank. Zero means no pain.');
 }
@@ -4512,13 +4564,14 @@ const reviewStateLabel=x=>({migraine:t('偏头痛','Migraine'),pain:t('其他头
 function weekEntry(e,i){
  const marked=e.headState==='premonition'||e.concern;
   const type=D.markedMigraine(e)?'migraine':e.headache>0?'pain':e.headache===0?'clear':marked?'warning':'logged';
- const markers=[headCaption(e),flags(e)].filter(Boolean);
+ const badge=headBadge(e);
+ const markers=badge?[e.headache!=null?e.headache+'/10':'',e.phase==='start'?t('开始','Onset'):['check','migraine'].includes(e.phase)?'':flagLabel(e.phase),marked&&D.markedMigraine(e)?t('预感','Premonition'):''].filter(Boolean):[headCaption(e),flags(e)].filter(Boolean);
  const reserves=briefStatus(e);
  const rest=D.fields.slice(1,7).filter(f=>e[f.key]!=null).map(f=>trField(f)+' '+e[f.key]);
  if(e.effort!=null||e.drift!=null)rest.push(t('旧版费力 / 走神 ','Prior effort / distraction ')+(e.effort??'—')+' / '+(e.drift??'—'));
  return `<article class="weekEntry" data-status="${type}">
  <time>${e.time}</time><div class="entryContent">
- <div class="entryMarks">${markers.length?safe(markers.join(' · ')):e.meds!=null?t('用药记录','Medication'):reserves?t('状态槽','Reserves'):t('日常记录','Check-in')}</div>
+ <div class="entryMarks">${badge}${badge||markers.length?safe(markers.join(' · ')):e.meds!=null?t('用药记录','Medication'):reserves?t('状态槽','Reserves'):t('日常记录','Check-in')}</div>
  ${reserves?`<div class="entryStat">${icon('bolt')}${reserves}</div>`:''}
  ${e.meds!=null?`<div class="entryStat">${icon('pill')}${safe(medList(e))}</div>`:''}
   ${D.weatherText(e,en)?`<div class="entryStat">${icon('sky')}${D.weatherText(e,en)}</div>`:''}
@@ -4543,7 +4596,7 @@ function renderMonth(){
  const entries=r?.events||[];
  const addLabel=drafts[k]?t('继续草稿','Resume draft'):r?t('补记 / 修改当天','Add or edit'):t('添加记录','New check-in');
  const title=new Date(a+'T12:00:00').toLocaleDateString(en?'en-US':'zh-CN',{year:'numeric',month:'long'});
- const tabs=[['peak',t('每日最高分','Daily peak')],['counts',t('每日记录数','Daily counts')],['day',t('当日变化','Selected day')]];
+ const tabs=[['peak',t('每日最高分','Daily peak')],['days',t('累计天数','Days to date')],['day',t('当日变化','Selected day')]];
  const monthSpan=monthPeriod().map(d=>d.slice(5).replace('-','/')).join(' – ');
  const legend=['migraine','pain','clear','warning','logged','draft'].map(tag=>`<span><i data-status="${tag}"></i>${reviewStateLabel(tag)}</span>`).join('');
  $('screen').innerHTML=`<article id="month">
@@ -4562,17 +4615,16 @@ function renderMonth(){
     <div class="calBottom"><span>${t('已记录 ','Logged ')}<b>${countDays(s.n)}</b></span><span>${t('预感 ','Premonition ')}<b>${countDays(s.concern)}</b></span><button type="button" class="textBtn" id="showDay">${t('当天明细','Day details')}${icon('down')}</button></div>
    </section>
    <section class="card monthReport">
-    <div class="calTop monthScope"><h2>${t('头痛记录 · 月度汇总','Monthly headache totals')}</h2><span>${monthSpan}</span></div>
+    <div class="calTop monthScope"><h2>${t('头痛日 · 月度汇总','Monthly headache totals')}</h2><span>${monthSpan}</span></div>
     <div class="monthlyStats">${monthlyStats(s)}</div>
-    <p class="countNote">${t('同一天可记多次，天数只算一次。已标记偏头痛开始 '+s.starts+' 次。','Repeat check-ins on one date count as one day. Migraine onset markers '+s.starts+'.')}</p>
+    <p class="episodeLine">${episodeText(s)}</p><p class="countNote">${episodeNote()}</p>
     <div class="trendChoices" role="group" aria-label="${t('查看趋势','Trend view')}">${tabs.map(([v,n])=>`<button data-trend="${v}" aria-pressed="${monthMode===v}">${n}</button>`).join('')}</div>
-    <div class="trendBand"><span id="monthReadout" aria-live="polite"></span><span class="seriesKey" id="seriesKey" ${monthMode==='counts'?'':'hidden'}><i></i>${reviewStateLabel('migraine')}<i></i>${reviewStateLabel('pain')}</span></div>
+    <div class="trendBand"><span id="monthReadout" aria-live="polite"></span><span class="seriesKey" id="seriesKey" ${monthMode==='days'?'':'hidden'}><i></i>${reviewStateLabel('migraine')}<i></i>${reviewStateLabel('pain')}</span></div>
     <div id="monthChart"></div><p id="trendNote" class="countNote"></p>
    </section>
   </div>
-  ${tagPanel(list)}
   <section class="card weekDetail" id="weekDetail">
-   <div class="weekDetailHead"><div><h2>${dname(k)}</h2><span>${t('按次记录 '+entries.length+' 条',entries.length+(entries.length===1?' check-in':' check-ins'))}${r?.painChecks?t(' · 偏头痛 '+r.migraineChecks+' 次 · 其他头痛 '+r.otherPainChecks+' 次',' · Migraine '+r.migraineChecks+' · Other headache '+r.otherPainChecks):''}${r?.prePain?t(' · 预感伴头痛',' · Premonition with pain'):''}</span></div>
+   <div class="weekDetailHead"><div><h2>${dname(k)}</h2><span>${t('按次记录 '+entries.length+' 条',entries.length+(entries.length===1?' check-in':' check-ins'))}${r?.migraine?' · '+reviewStateLabel('migraine'):''}${r?.otherPain?' · '+reviewStateLabel('pain'):''}${r?.prePain?t(' · 预感伴头痛',' · Premonition with pain'):''}</span></div>
    <button id="weekOpen" class="btn primary">${icon(drafts[k]?'pen':'plus')}${addLabel}</button></div>
    ${undoBox(k)}
    ${facts?`<div class="dayFacts">${facts}</div>`:''}
@@ -4580,6 +4632,7 @@ function renderMonth(){
    ${entries.length?`<div class="weekTimeline">${entries.map(weekEntry).join('')}</div>`:`<div class="weekEmpty">${icon('leaf')}<p>${drafts[k]?t('这一天还有未保存的草稿。','There is an unsaved draft for this date.'):r?t('仅有每日记录。','Daily details only.'):t('这一天还没有记录。','No entries on this date.')}</p></div>`}
    <div class="weekControls">${r?.legacy?`<button id="viewOld" class="textBtn">${t('查看旧版记录','View earlier record')}</button>`:''}${r?`<button id="deleteDay" class="textBtn danger">${icon('trash')}${t('删除这一天','Delete day')}</button>`:''}</div>
   </section>
+  ${tagPanel(list)}
  </article>`;
  $('prevMonth').onclick=()=>moveMonth(-1);$('nextMonth').onclick=()=>moveMonth(1);
  $('thisMonth').onclick=()=>selectDay(today);
@@ -4589,7 +4642,7 @@ function renderMonth(){
  for(const button of all('[data-trend]'))button.onclick=()=>{
   monthMode=button.dataset.trend;
   for(const el of all('[data-trend]'))el.setAttribute('aria-pressed',String(el.dataset.trend===monthMode));
-  $('seriesKey').hidden=monthMode!=='counts';
+  $('seriesKey').hidden=monthMode!=='days';
   paintMonthChart();
  };
  paintMonthChart();
