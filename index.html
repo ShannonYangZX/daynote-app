@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="daynote-version" content="1.3.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-BvBAcB10ucmE3/cAuBy37xTMZTTpZeNjhXWln+pKCAg=' 'sha256-yN3bt8uE40qSwmGjJGd/qGQHCyaRFrujewteHdoMqLU=' 'sha256-5BghgVa551wWd8k72JXxJB3GFBIZbz1HQyydqMpmc70=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-LdEJ+AIkadvlqapDJtTJujiYQrfhVPONTo1wH501ops=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-brntUTUexB4xPLw+6conV2v4V7rvkFi04ZvOdSF8+WI=' 'sha256-vjVes+Ygg0IZHJSTSed6xJbZSty0l1dr5s7DvFMr9gU='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
+<meta name="daynote-version" content="1.4.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-EMM/TEqN5sLj3oFMEpE60lGb1UY29Xvmt1+4vY9eh40=' 'sha256-Ij9Z6Bpshvj2EQvlk7atbM27unw/ktz6PS5o5xhSC20=' 'sha256-vsCrlfqKZ2BLXWoZ+850/7PqqB/sVXWZmLSIPr6Je7U=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-LdEJ+AIkadvlqapDJtTJujiYQrfhVPONTo1wH501ops=' 'sha256-skpJhTDbaNBrOMWE0Cff1lrHwzARVFzskWlJ8CbkE5c=' 'sha256-kmTa23+ueLNlYurlKS8583TbDJbqvlNJmorE5rgxPqI=' 'sha256-pselfRcJXubDmK+tWWKWap9DOgL1jmx0A2qnAfJN6HI='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ebe5">
 <meta name="referrer" content="no-referrer">
@@ -1669,6 +1669,38 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 #journal .miniChoice[aria-pressed=true] .icon{stroke-width:2.2}
 #journal .contextOptions .miniChoice[aria-pressed=true] span{background:var(--primary);border-color:var(--primary);box-shadow:none;color:var(--over)}
 #journal .miniChoice[aria-pressed=true]:focus-visible span{outline-offset:2px}
+#journal .g3 .slider-group{grid-template-columns:minmax(0,1fr) 30px 36px;column-gap:3px}
+#journal .g3 .slider-group .erase{width:100%}
+#journal .tapTag{--tap:36px;--face:28px;grid-column:3;grid-row:1}
+#journal .tapTag[aria-pressed=true] span{background:var(--primary);color:var(--over);border-color:var(--primary);box-shadow:none}
+@media(pointer:coarse){
+ #journal .g3 .slider-group{grid-template-columns:minmax(0,1fr) 28px 40px;column-gap:2px}
+ #journal .tapTag{--tap:40px;--face:30px}
+}
+.monthPanels+.tagPanel{margin-top:20px}
+.card.tagPanel{min-width:0;padding:0 22px;color:var(--sub);font-variant-numeric:tabular-nums}
+.tagPanel summary,.tagRow{display:flex;align-items:center;gap:10px;min-height:48px;list-style:none}
+.tagPanel summary{cursor:pointer}
+.tagPanel summary::-webkit-details-marker{display:none}
+.tagPanel>summary{color:var(--ink);font-weight:620;min-height:56px}
+.tagPanel summary .icon{color:var(--accent)}
+.tagPanel summary .icon:last-child{margin-left:auto;width:16px;height:16px}
+.tagPanel[open]>summary .icon:last-child,.tagPanel details[open] summary .icon{transform:rotate(180deg)}
+.tagData{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 0 15px}
+.tagData>details,.tagData>div{background:var(--fill);border-radius:12px;padding:0 14px}
+.tagRow b{color:var(--strong);letter-spacing:.04em}
+.tagRow span,.tagData ul{font-size:.9rem}
+.tagData ul{list-style:none;max-height:14rem;overflow:auto;padding:0;margin:0 0 8px}
+.tagData li{border-top:1px solid var(--line);display:flex;align-items:baseline;gap:14px;padding:8px 0}
+.tagData li span{margin-left:auto;text-align:right;overflow-wrap:anywhere}
+.tagData time{white-space:nowrap}
+@media(max-width:660px){
+ .monthPanels+.tagPanel{margin-top:12px}
+ .card.tagPanel{padding:0 14px}
+ .tagPanel>summary{min-height:49px}
+ .tagData{grid-template-columns:minmax(0,1fr);gap:6px;padding-bottom:12px}
+}
+@media print{.card.tagPanel{display:none}}
 @media(pointer:coarse){#journal .miniChoices{--tap:41px;--face:30px}#journal .miniChoice .icon{width:18px;height:18px}}
 @media(max-width:420px){#journal .contextOptions{--between:6px}}
 
@@ -2028,9 +2060,23 @@ function contextCounts(events){
  return counts;
 }
 const choices={...weatherKeys,...contextKeys};
-function hasEvent(e){return Object.keys(choices).some(k=>e[k]!=null)||e.meds!==undefined||[...ratingKeys,...oldKeys].some(k=>e[k]!=null)||!!e.concern||!!e.note?.trim()||e.phase!=='check'}
+const tagCodes=['MM0','SS1'];
+const eventTags=e=>tagCodes.filter(k=>e?.[k]===1);
+function tagStats(list){
+ return tagCodes.map(code=>{
+  const dates=[];
+  let checks=0;
+  for(const {date,events} of list){
+   const times=events.filter(e=>e[code]===1).map(e=>e.time);
+   if(times.length){dates.push({date,times});checks+=times.length}
+  }
+  return {code,checks,days:dates.length,dates:dates.reverse()};
+ });
+}
+function hasEvent(e){return eventTags(e).length>0||Object.keys(choices).some(k=>e[k]!=null)||e.meds!==undefined||[...ratingKeys,...oldKeys].some(k=>e[k]!=null)||!!e.concern||!!e.note?.trim()||e.phase!=='check'}
 function isEvent(e,strict=true){
- return validMeds(e?.meds)&&validTabletMap(e)&&only(e,['id','time','note','meds','tablets','headState','phase','concern','sense','worry',...Object.keys(choices),...ratingKeys,...oldKeys])&&typeof e.id==='string'&&/^[a-zA-Z0-9_-]{1,72}$/.test(e.id)&&
+ return validMeds(e?.meds)&&validTabletMap(e)&&only(e,['id','time','note','meds','tablets','headState','phase','concern','sense','worry',...tagCodes,...Object.keys(choices),...ratingKeys,...oldKeys])&&typeof e.id==='string'&&/^[a-zA-Z0-9_-]{1,72}$/.test(e.id)&&
+  tagCodes.every(k=>e[k]===undefined||e[k]===1)&&
   Object.entries(choices).every(([key,values])=>e[key]===undefined||values.includes(e[key]))&&
   (validTime(e.time)||(!strict&&e.time===''))&&['check','migraine','start','end','old_start','old_end'].includes(e.phase)&&typeof e.concern==='boolean'&&validHead(e)&&
   ['sense','worry'].every(k=>e[k]===undefined||typeof e[k]==='boolean')&&typeof e.note==='string'&&e.note.length<=2000&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/.test(e.note)&&
@@ -2241,7 +2287,7 @@ function drinkChange(original,key,op,value,sizes={}){
  else if(!d.sizes&&!original?.water&&!original?.caffeine)d.sizes=clone(sizes);
  return d;
 }
-return {markedMigraine,contextPairs,contextKeys,contextLabel,contextText,contextCounts,weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
+return {tagCodes,eventTags,tagStats,markedMigraine,contextPairs,contextKeys,contextLabel,contextText,contextCounts,weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
 })();
 if(typeof module!=='undefined')module.exports=Diary;
 
@@ -2264,7 +2310,8 @@ function rawSheets(list,en=false){
    const other=Object.entries(e.tablets||{}).filter(([k])=>!D.drugs.includes(k));
    return [...D.drugs.map(n=>D.tabletCount(e,n)),other.length?JSON.stringify(Object.fromEntries(other)):null];
  };
- const events=[['date','local_time','event','concern',...D.ratingKeys.map(D.fieldKey),'notes','entry_id',...medFields,'head_state','migraine_active',...(prior?['old_effort','old_drift','old_sense','old_worry']:[]),'ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','weather','feels_like',...contextFields],...list.flatMap(r=>r.events.map(e=>[r.date,e.time,e.phase,+e.concern,...D.ratingKeys.map(k=>e[k]),e.note||null,e.id,...medCells(e.meds),e.headState,D.attackValue(e),...(prior?[e.effort,e.drift,e.sense==null?null:+e.sense,e.worry==null?null:+e.worry]:[]),...tabletCells(e),e.weather??null,e.temperature??null,...contextFields.map(k=>e[k]??null)]))];
+ const markers=list.some(r=>r.events.some(e=>D.eventTags(e).length))?D.tagCodes:[];
+ const events=[['date','local_time','event','concern',...D.ratingKeys.map(D.fieldKey),'notes','entry_id',...medFields,'head_state','migraine_active',...(prior?['old_effort','old_drift','old_sense','old_worry']:[]),'ibuprofen_tablets','triptan_tablets','naproxen_tablets','other_tablets_json','weather','feels_like',...contextFields,...markers],...list.flatMap(r=>r.events.map(e=>[r.date,e.time,e.phase,+e.concern,...D.ratingKeys.map(k=>e[k]),e.note||null,e.id,...medCells(e.meds),e.headState,D.attackValue(e),...(prior?[e.effort,e.drift,e.sense==null?null:+e.sense,e.worry==null?null:+e.worry]:[]),...tabletCells(e),e.weather??null,e.temperature??null,...contextFields.map(k=>e[k]??null),...markers.map(k=>e[k]??null)]))];
  const prev=[D.legacyColumns.map(c=>c[0]),...list.filter(d=>d.legacy).map(d=>D.legacyValues({date:d.date,...d.legacy}))];
  const summary=[[tr('指标','Measure'),tr('数值或均值','Value or mean'),tr('有效天数','Days with data'),tr('头痛日均值','Headache mean'),tr('有效头痛日','Headache n'),tr('无痛日均值','Pain-free mean'),tr('有效无痛日','Pain-free n')],
  [tr('有记录的天数','Days logged'),s.n],[tr('头痛日','Headache days'),s.pain],[tr('无头痛日','Pain-free days'),s.clear],[tr('头痛状态未分类','Unclassified days'),s.unknown],
@@ -2573,6 +2620,13 @@ function entry(r,prior,fromCSV){
    if(entries.length)e.tablets=Object.fromEntries(entries);
  }
  if(present(r.entry_id))e.id=String(r.entry_id);
+ for(const code of D.tagCodes){
+   const cell=r[code.toLowerCase()];
+   if(!present(cell))continue;
+   const value=number(cell);
+   if(value!==0&&value!==1)fail();
+   if(value===1)e[code]=1;
+ }
  for(const [field,codes] of Object.entries({...D.weatherKeys,...D.contextKeys})){
    const cell=r[field==='temperature'?'feels_like':field];
    if(!present(cell))continue;
@@ -3189,6 +3243,11 @@ if(typeof module!=='undefined')module.exports=DiarySync;
 // Version numbers identify the application. The journal storage format has its own version.
 const DaynoteRelease=(()=>{
  const history=[
+  {version:'1.4.0',changes:[
+   ['每次记录可选两个独立标记。再次点按即可取消。','Two optional markers per check-in. Tap again to clear.'],
+   ['在月回顾或累计总结中展开「附加标记」，按区间查看次数、天数和时间。','Expand Additional markers in Month or Summary to see counts, days and times in the selected period.'],
+   ['原始数据按代号导出标记。中英文就诊报告不列标记代号。','Raw data uses marker codes. Both PDF reports omit these codes.']
+  ]},
   {version:'1.3.0',changes:[
    ['今天和月回顾新增当日时间轴。点开任意时间点，可查看这次记录的详情。','See a daily timeline in Today and Monthly review. Tap a time to expand the check-in.'],
    ['标记偏头痛后，时间轴变成玫瑰色，直到下一条未标记偏头痛的记录。普通头痛和预感保持常色。','A rose line starts at a migraine marker and resets at the next entry without one. Other headaches and premonitions keep the usual colour.'],
@@ -3270,6 +3329,9 @@ if(typeof module!=='undefined')module.exports=DaynoteRelease;
 const D=Diary, $=id=>document.getElementById(id);
 const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
 const icons={
+ utensil:'<path d="M7 2.5v5.2a5 5 0 0 0 10 0V2.5M12 2.5v6M12 12.7v8.8"/>',
+ biscuit:'<path d="M13.2 6.6a3.05 3.05 0 1 1 5.7-1.5 3.05 3.05 0 1 1-1.5 5.7l-6.6 6.6a3.05 3.05 0 1 1-5.7 1.5 3.05 3.05 0 1 1 1.5-5.7Z" fill="currentColor" fill-opacity=".09"/><path d="M10.6 13.4h.01M13.4 10.6h.01"/>',
+ ticket:'<path d="M3.5 4.5v6.4a2 2 0 0 0 .6 1.4l8.3 8.2a1.9 1.9 0 0 0 2.7 0l5.4-5.4a1.9 1.9 0 0 0 0-2.7l-8.2-8.3a2 2 0 0 0-1.4-.6H4.5a1 1 0 0 0-1 1Z"/><circle cx="8" cy="8" r="1.3"/>',
  hungry:'<path d="M2 11h20c-.9 5-4.3 8-10 8S2.9 16 2 11ZM8 21h8M9 5h6"/>',
  eating:'<path d="M3 3v5a3.4 3.4 0 0 0 6.8 0V3M6.4 3v18m13 0V3c-3.2 1.8-4.7 5.4-4.7 10h4.7"/>',
  full:'<path d="M3 11a3.8 3.8 0 0 1 3-4 4 4 0 0 1 6-2.5A4 4 0 0 1 18 7a3.8 3.8 0 0 1 3 4" fill="currentColor" fill-opacity=".35"/><path d="M2 11h20c-.9 5-4.3 8-10 8S2.9 16 2 11ZM8 21h8M8 8.5h.3m4-.9h.3m3.4 1h.3"/>',
@@ -3639,10 +3701,16 @@ function dayTimeline(events){
  }).join('');
  return `<section class="dayTimeline" aria-label="${title}"><div class="trackTitle"><h3>${title}</h3>${legend}</div><div class="timePoints">${points}</div></section>`;
 }
+function tagButton(key){
+ const slot=key==='irritable'?0:key==='withdraw'?1:-1;
+ if(slot<0)return '';
+ const code=D.tagCodes[slot];
+ return `<button type="button" class="miniChoice tapTag" data-tag="${code}" aria-label="${code}" aria-pressed="${form.event[code]===1}"><span>${icon(slot?'biscuit':'utensil')}</span></button>`;
+}
 function renderJournal(){
  updateClock();
  const field=(f,i)=>`<div class="measure" id="meter${i}"><div class="fieldLabel"><label for="score${i}">${i===0?t('程度','Pain'):trField(f)}</label>${[1,7,8].includes(i)?`<button class="hint" type="button" data-help="${i}" aria-label="${trField(f)} · ${t('说明','Help')}">${icon('info')}</button>`:''}</div>
- <div class="slider-group" id="sGroup${i}"><div class="track-wrap"><input type="range" id="score${i}" class="slider" min="0" max="${f.reserve?100:10}" step="${f.reserve?1:0.1}" value="0"><span class="float-value" id="scoreText${i}"></span></div>${f.reserve?`<output class="reserveValue" id="reserve${i}" for="score${i}">—</output>`:''}<button class="erase" id="erase${i}" type="button" aria-label="${t('清除','Clear ')+trField(f)}">${icon('x')}</button></div></div>`;
+ <div class="slider-group" id="sGroup${i}"><div class="track-wrap"><input type="range" id="score${i}" class="slider" min="0" max="${f.reserve?100:10}" step="${f.reserve?1:0.1}" value="0"><span class="float-value" id="scoreText${i}"></span></div>${f.reserve?`<output class="reserveValue" id="reserve${i}" for="score${i}">—</output>`:''}<button class="erase" id="erase${i}" type="button" aria-label="${t('清除','Clear ')+trField(f)}">${icon('x')}</button>${tagButton(f.key)}</div></div>`;
  const day=form.day;
  const section=(num,symbol,label,body,perDay=false)=>`<section class="section g${num}">${badge(symbol,label)}<div class="controls">${body}${perDay?`<small class="sharedText">${t('按天记录，同一天共用','Once per day, shared by all entries')}</small>`:''}</div></section>`;
  const pair=(n,s,label,a,b,tip='')=>section(n,s,label,field(D.fields[a],a)+field(D.fields[b],b)+tip);
@@ -3700,6 +3768,12 @@ function renderJournal(){
  $('time').oninput=()=>{form.event.time=$('time').value;form.manual=true;mark();renderMedHistory()};
  $('now').onclick=useCurrentTime;
  bindChoices();
+ for(const b of all('[data-tag]'))b.onclick=()=>{
+  const code=b.dataset.tag,e=form.event;
+  if(e[code]===1)delete e[code];else e[code]=1;
+  b.setAttribute('aria-pressed',String(e[code]===1));
+  mark();
+ };
  $('note').value=form.event.note;$('note').oninput=()=>{form.event.note=$('note').value;mark()};
  D.fields.forEach((f,i)=>{
   const slider=$('score'+i);
@@ -4152,6 +4226,15 @@ function dayShareNote(s){
  const counts=t('未分类 '+s.unknown+' 天 · 带时间的记录 '+s.entries+' 次',countDays(s.unknown)+' unclassified · '+s.entries+(s.entries===1?' timed entry':' timed entries'));
  return `<div class="dayBasis"><p>${explanation}</p><p>${counts}</p></div>`;
 }
+function tagPanel(list){
+ const rows=D.tagStats(list).map(({code,days,checks,dates})=>{
+  const totals=`<b>${code}</b><span>${medCount(checks)} · ${countDays(days)}</span>`;
+  if(!checks)return `<div class="tagRow">${totals}</div>`;
+  const log=dates.map(({date,times})=>`<li><time>${date}</time><span>${times.join('　')}</span></li>`).join('');
+  return `<details><summary class="tagRow">${totals}${icon('down')}</summary><ul>${log}</ul></details>`;
+ }).join('');
+ return `<details class="card tagPanel"><summary>${icon('ticket')}${t('附加标记','Additional markers')}${icon('down')}</summary><div class="tagData">${rows}</div></details>`;
+}
 function summary(list){
  const s=D.stats(list),stats=[[t('已记录','Logged'),s.n,'calendar'],[kindName('pain'),s.pain,'head'],[kindName('clear'),s.clear,'leaf'],[t('头痛日平均最高分','Mean peak pain'),nfmt(s.intensity),'chart']];
  const cards=`<div class="summary-cards">${stats.map(([name,val,i],idx)=>`<div class="card summary-stat"><div class="metric-name"><span class="badge">${icon(i)}</span>${name}</div><div class="metric-score">${val}<small>${idx===3?'/ 10':t('天',val===1?'day':'days')}</small>${idx===1?dayShare(s,'pain'):idx===2?dayShare(s,'clear'):''}</div></div>`).join('')}</div>`;
@@ -4164,6 +4247,7 @@ function summary(list){
  <section class="card extras"><div><h2>${t('用药记录','Medication')}</h2><p class="help-text">${s.medKnown?t('用药 '+s.medDays+' 天，带时间的用药记录 '+s.medChecks+' 次。',countDays(s.medDays)+' with medication · '+medCount(s.medChecks)+' reporting use.'):t('未填写用药情况。','No medication data.')}</p><div class="med-totals">${s.medKnown?s.drugDays.filter(m=>m.n).map(m=>`<span class="med-stat">${safe(medName(m.name))}<b>${countDays(m.n)} · ${m.untimed&&!m.times?t('未记时间','untimed'):medCount(m.times)}</b></span>`).join(''):''}</div>
  <p class="tiny">${t('同一天只计 1 天。同一条记录选多种药，总次数计 1 次。','Each date counts once. Several drugs in one check-in count as one entry.')}${s.untimedDays?t(' 旧版有 '+s.untimedDays+' 天用药未记时间，只计天数。',' Untimed prior records on '+countDays(s.untimedDays)+' count toward days only.'):''}</p></div>
  <div><h2>${t('记录标记','Markers')}</h2><p class="help-text">${countsText(s)}<br>${t('自报偏头痛 ','Migraine reported · ')+countDays(s.migraine)}<br>${t('预感 ','Premonition · ')+countDays(s.concern)}${t('，其中伴头痛 ',' · With pain ')+countDays(s.prePain)}<br>${t('经期 / 已填天数','On period / logged')}　${s.periodKnown?s.period+' / '+s.periodKnown:'—'}</p><p class="tiny">${t('同一发作可记多次。标记偏头痛开始 '+s.starts+' 次。同一条记录里选了预感且头痛分数大于 0，才算预感伴头痛。预感含旧版的预感或担心。','Migraine onset markers '+s.starts+'. Pain with a premonition requires a positive score in the same check-in. Premonitions include earlier anticipation or worry flags.')}</p></div></section>
+ ${tagPanel(list)}
  ${brewPanel(list)}
  <section class="card comparison-card"><h2>${t('头痛日与无头痛日对比','Headache and pain-free days')}</h2>
  <p class="help-text">${t('每格显示均值和有效天数。体力和 SAN 值为 0–100，越高越充足。症状为 0–10，越高越重。','Means and days with data. Stamina and mental reserves are 0–100, higher is better. Symptoms are 0–10, higher is worse.')}</p><div class="scroll"><table class="comparison"><thead><tr><th>${t('记录项','Measure')}</th><th>${kindName('all')}</th><th>${kindName('pain')}</th><th>${kindName('clear')}</th></tr></thead><tbody>${table}</tbody></table></div>
@@ -4455,6 +4539,7 @@ function renderMonth(){
     <div id="monthChart"></div><p id="trendNote" class="countNote"></p>
    </section>
   </div>
+  ${tagPanel(list)}
   <section class="card weekDetail" id="weekDetail">
    <div class="weekDetailHead"><div><h2>${dname(k)}</h2><span>${t('按次记录 '+entries.length+' 条',entries.length+(entries.length===1?' check-in':' check-ins'))}${r?.painChecks?t(' · 偏头痛 '+r.migraineChecks+' 次 · 其他头痛 '+r.otherPainChecks+' 次',' · Migraine '+r.migraineChecks+' · Other headache '+r.otherPainChecks):''}${r?.prePain?t(' · 预感伴头痛',' · Premonition with pain'):''}</span></div>
    <button id="weekOpen" class="btn primary">${icon(drafts[k]?'pen':'plus')}${addLabel}</button></div>
@@ -5027,7 +5112,7 @@ function reviewSync(){
   if(field==='period')return blood({period:v});
   if(field==='menu')return v.map(optionLabel).join(' · ')||'—';
   if(field==='water'||field==='caffeine')return v.length?v.map(k=>drinkName(k)).join(' · '):'0';
-  if(field==='event')return [tags(v),briefStatus(v),D.fields.slice(1,7).filter(f=>v[f.key]!=null).map(f=>trField(f)+' '+v[f.key]).join(' · '),v.note].filter(Boolean).join('\n');
+  if(field==='event')return [tags(v),briefStatus(v),D.eventTags(v).join(' · '),D.fields.slice(1,7).filter(f=>v[f.key]!=null).map(f=>trField(f)+' '+v[f.key]).join(' · '),v.note].filter(Boolean).join('\n');
   return JSON.stringify(v,null,2);
  };
  const side=(id,label,val)=>`<article class="syncPick"><strong>${label}</strong><pre>${safe(preview(val))}</pre><button class="btn" id="${id}">${t('保留','Keep ')+label}</button></article>`;
