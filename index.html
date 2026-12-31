@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="daynote-version" content="1.11.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-AThr+gF7QKixAARs43DLgfJgPK4nEDKDL/6VmsfGmW4=' 'sha256-qkFUg+BApYf035/e+Cs36guzP1gYFfB1RdPGmslleY4=' 'sha256-ouHSTqHlH0GT3KUtij7HI1iVQHvBf/ck+EXsoZz7eMI=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-rNcBFYjuvJbqT+JXpqiUmxW1WhOTjwt4hAv4AMqpyS8=' 'sha256-g1g6fwyjXeJJDapu4FwL9z29hjhaEMUTPMkSSylxiz8=' 'sha256-dvHFdMd9kWyd+YxcI+9UssAuZbXdU2hkzKbuvmd7NMM=' 'sha256-k29rTCeBZ+UT2VYfEtLXhMoYUtOuClQDQgZnwPoVn4E='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
+<meta name="daynote-version" content="1.11.1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-DyC3Oy7U6hFEw2NUxe0OXtIU0oEnbPGO6GPC4s1kLds=' 'sha256-D3hxYb1ZrR7THZfuRa1NOAphlY/mrsdUzDKYCnLOtko=' 'sha256-ouHSTqHlH0GT3KUtij7HI1iVQHvBf/ck+EXsoZz7eMI=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-6Dz5KCh5GkmvVEAk+sj4i+mJFpv99fbRwwYDccvhfLw=' 'sha256-g1g6fwyjXeJJDapu4FwL9z29hjhaEMUTPMkSSylxiz8=' 'sha256-9y7DuP72XIXG/R+f0qDLHkhitNG6BFVHwyzUEJcCtk4=' 'sha256-xwTHmlSPw98DXym+2ZZWuv11q8azGdrbdFHqnejs+Ks='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ebe5">
 <meta name="referrer" content="no-referrer">
@@ -2537,7 +2537,8 @@ function shareText(fraction){
  return (Math.round(fraction*1000)/10)+'%';
 }
 const dayGroups=Object.freeze(['baseline','pain']);
-const comparisonGroups=Object.freeze([...dayGroups,'migraine']);
+// Only this comparison splits headache days. Totals and trends keep the inclusive pain group.
+const comparisonGroups=Object.freeze(['baseline','otherPain','migraine']);
 // Compare at the displayed precision. Missing references and equal values have no arrow.
 const meanText=v=>Number.isFinite(v)?(Math.round((v+Number.EPSILON)*10)/10).toFixed(1):'—';
 function comparisonArrow(v,base){
@@ -2547,7 +2548,7 @@ function comparisonArrow(v,base){
 }
 function stats(list){
  const pain=list.filter(d=>d.kind==='pain'),clear=list.filter(d=>d.kind==='clear'),mild=list.filter(d=>d.kind==='mild');
- const baseline=list.filter(d=>d.group==='baseline'),migraine=pain.filter(d=>d.migraine);
+ const baseline=list.filter(d=>d.group==='baseline'),otherPain=pain.filter(d=>d.otherPain),migraine=pain.filter(d=>d.migraine);
  const carry=list[0]?.continued?1:0;
  const known=list.filter(d=>d.meds!=null),taken=known.filter(d=>d.med===1),pKnown=list.filter(d=>d.period!=null);
  const medEvents=known.flatMap(d=>d.events.filter(e=>e.meds?.length)),medChecks=medEvents.length;
@@ -2559,7 +2560,7 @@ function stats(list){
  const means={};
  for(const k of [...ratingKeys.slice(1),'sleep','waterCups','cafUnits','cafMg','waterMl','teaMl','coffeeMl','cafMl','totalMl']){
     const average=days=>mean(days.map(d=>d[k]));
-    means[k]={all:average(list),baseline:average(baseline),pain:average(pain),migraine:average(migraine),clear:average(clear),mild:average(mild)};
+    means[k]={all:average(list),baseline:average(baseline),pain:average(pain),otherPain:average(otherPain),migraine:average(migraine),clear:average(clear),mild:average(mild)};
  }
  const classified=pain.length+clear.length+mild.length;
  return {n:list.length,logged:list.filter(d=>!d.derivedOnly).length,baseline:baseline.length,baselineShare:classified?baseline.length/classified:null,pain:pain.length,clear:clear.length,mild:mild.length,unknown:list.length-classified,
@@ -2675,7 +2676,7 @@ function rawSheets(list,en=false){
  [tr('未配对的偏头痛开始','Unmatched migraine starts'),s.openStarts],
  ...s.drugDays.flatMap(d=>[[D.drugLabel(d.name,en)+tr(' · 用药天数',' · days'),d.n,s.medKnown],[D.drugLabel(d.name,en)+tr(' · 有时间的记录次数',' · timed check-ins'),d.times]]),
  [tr('累计咖啡因份数','Total caffeine units'),s.means.cafUnits.all.n?list.reduce((v,d)=>v+(d.cafUnits??0),0):null,s.means.cafUnits.all.n],
- [comparisonTitle(en),tr('基线日均值','Baseline mean'),tr('有效基线日','Baseline n'),tr('头痛日均值','Headache mean'),tr('有效头痛日','Headache n'),tr('偏头痛日均值','Migraine mean'),tr('有效偏头痛日','Migraine n')],
+ [comparisonTitle(en),tr('基线日均值','Baseline mean'),tr('有效基线日','Baseline n'),tr('其他头痛日均值','Other headache mean'),tr('有效其他头痛日','Other headache n'),tr('偏头痛日均值','Migraine mean'),tr('有效偏头痛日','Migraine n')],
  ...D.descriptions(en).map(([k,name])=>[name,...D.comparisonGroups.flatMap(g=>[s.means[k][g].avg,s.means[k][g].n])]),
  [tr('按饮品统计','Beverages'),tr('杯 / 罐数','Count'),tr('整数份','Units'),tr('估算 mg','Estimated mg'),'mL'],
  ...D.brewStats(list,en).map(item=>[item.name,item.count,item.units,item.mg,item.ml])];
@@ -2726,7 +2727,7 @@ function rawSheets(list,en=false){
  ['cups_water / jugs_water / tea_cups / coffee_cups',tr('整杯白水、运动水壶、茶、咖啡的数量。0 与未填分开。','Full glasses of plain water, water bottles, tea cups and coffee cups. Zero differs from missing.')],
  ...(prior?[['old_effort / old_drift / old_sense / old_worry',tr('旧版费力、走神、预感和担心原值。前两项不换算为体力和 SAN 值。','Earlier effort, distraction, anticipation and worry fields. No conversion to stamina or mental reserves.')]]:[]),
  ['legacy_record',tr('原版记录原样保留。旧版 0–3 评分与新版 0–10 评分分别存放。','Previous versions use different symptom scales. Their raw values are kept separately.')],
- [tr('均值箭头','Mean arrows'),tr('头痛日、偏头痛日分别与基线日对比。↑ 高于基线，↓ 低于基线。按一位小数比较，均值相同或缺少数据时不标箭头。','Headache and migraine means each compare with baseline. ↑ Higher, ↓ lower. No arrows for ties at one decimal or missing values.')],
+ [tr('均值箭头','Mean arrows'),tr('仅在对比表中将头痛日分为其他头痛日（最高分 ≥5 且无偏头痛）和偏头痛日。↑ 高于基线，↓ 低于基线。按一位小数比较，均值相同或缺少数据时不标箭头。','Only this comparison separates migraine days from other headache days (peak ≥5 without migraine). ↑ Above baseline, ↓ below. No arrows for ties at one decimal or missing values.')],
  [tr('汇总方法','Summary method'),tr('先计算一天内的平均症状分，再按天等权平均，每项分别排除空值。','Symptom scores are averaged within day, then across days. Each measure excludes its missing values.')]];
  if(drinks.length>1)dict.push(
   ['timed_drinks',tr('当天有饮用时间的杯或壶数。饮品明细与日表是同一批饮品，仅计一次。','Drinks with a known time. Individual drinks are included in the daily totals. Count each only once.')],
@@ -3321,8 +3322,8 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
  txt(t('症状与日常状态','Symptoms and daily measures'),48,302,21,true);
  txt(t('均值  /  有效天数      ↑ 高于基线    ↓ 低于基线','Mean  /  days with data      ↑ Above baseline    ↓ Below baseline'),802,302,14,false,sub,'right',450);
  rect(48,325,754,35,green);
- const heads=[t('记录项','Measure'),t('基线日','Baseline days'),t('头痛日','Headache days'),t('偏头痛日','Migraine days')];
- heads.forEach((v,i)=>txt(v,[62,406,563,722][i],343,15,true,'#fff',i?'center':'left'));
+ const heads=[t('记录项','Measure'),t('基线日','Baseline days'),t('其他头痛日','Other headache days'),t('偏头痛日','Migraine days')];
+ heads.forEach((v,i)=>txt(v,[62,406,563,722][i],343,15,true,'#fff',i?'center':'left',i?148:261));
  D.descriptions(en).forEach(([k,name],i)=>{
    const y=360+i*25;
    if(i%2===0)rect(48,y,754,25,pale);
@@ -3707,6 +3708,9 @@ if(typeof module!=='undefined')module.exports=DiarySync;
 // Version numbers identify the application. The journal storage format has its own version.
 const DaynoteRelease=(()=>{
  const history=[
+  {version:'1.11.1',changes:[
+   ['「每日状态对比」中，偏头痛日只列在偏头痛一栏。其他头痛日只计最高分 ≥5 且没有偏头痛的日期。头痛日总数仍包括偏头痛日。','The daily comparison now separates migraine days from other headache days (peak ≥5 without migraine). Overall headache counts still include migraine days.']
+  ]},
   {version:'1.11.0',changes:[
    ['月回顾和累计总结都把基线日放在左边，头痛日放在右边。','Baseline days now come before headache days in the monthly review and summary.'],
    ['每日状态按基线日、头痛日、偏头痛日对比。均值旁的 ↑ 和 ↓ 表示高于或低于基线，均值相同或缺少数据时不标箭头。','Compare baseline, headache and migraine days. Arrows show which means are higher or lower than baseline. Equal or missing values have no arrows.'],
@@ -4982,7 +4986,8 @@ function breakdown(s,key){
 function comparisonTable(s){
  const higher=t('高于基线','Higher than baseline'),lower=t('低于基线','Lower than baseline');
  const symbol=(arrow,label)=>`<svg class="meanArrow" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'} viewBox="0 0 16 16" focusable="false"><title>${arrow}</title><path d="${arrow==='↑'?'M8 14V2M3 7L8 2L13 7':'M8 2V14M3 9L8 14L13 9'}"/></svg>`;
- const headers=D.comparisonGroups.map(g=>`<th scope="col" data-group="${g}">${g==='migraine'?t('偏头痛日','Migraine days'):kindName(g)}</th>`).join('');
+ const labels={baseline:kindName('baseline'),otherPain:t('其他头痛日','Other headache days'),migraine:t('偏头痛日','Migraine days')};
+ const headers=D.comparisonGroups.map(g=>`<th scope="col" data-group="${g}">${labels[g]}</th>`).join('');
  const cell=(means,g)=>{
   const {avg,n}=means[g];
   if(!n)return '<td>—</td>';
@@ -5013,7 +5018,7 @@ function summary(list){
 
  <section class="card comparison-card"><h2 id="comparisonTitle">${t('每日状态对比','Daily measures by day type')}</h2>
  ${comparisonTable(s)}
- <div class="compare-foot"><p>${t('偏头痛日也计入头痛日。两列都与基线日比较，均值相同或缺少基线时不标箭头。','Headache days include migraine days. Both columns compare with baseline. Equal means and missing baselines have no arrow.')}</p>
+ <div class="compare-foot"><p>${t('本表将头痛日分开统计。其他头痛日指最高分 ≥5 且没有偏头痛的日期。两列都与基线日比较，均值相同或缺少基线时不标箭头。','This table splits headache days into two groups. Other headache days have a peak ≥5 and no migraine. Both groups use the same baseline. Ties and missing baselines have no arrow.')}</p>
  <p>${t('体力和 SAN 值为 0–100，越高越充足。症状为 0–10，越高越重。先取每天的均值，再按天平均，每项跳过缺失值。','Stamina and mental reserves range from 0 to 100, higher is better. Symptoms range from 0 to 10, higher is worse. Daily means have equal weight. Each measure excludes missing days.')}</p>
  <p>${t('一壶水按 4 杯计。白水与其他饮品均有记录且容量已知时才计算全天总量，没喝可记 0。','One bottle is four cups. Total mL requires both categories and known volumes. Log zero for none.')}</p>${s.old?`<p>${t('含旧版 '+s.old+' 天，沿用原头痛分和每日信息，其余旧评分在原始数据中单独保留。','Earlier records cover '+countDays(s.old)+'. Older symptom scales are kept separate in the raw data.')}</p>`:''}</div></section>
  ${tagPanel(list)}`;
@@ -5294,7 +5299,7 @@ function renderMonth(){
  const title=new Date(a+'T12:00:00').toLocaleDateString(en?'en-US':'zh-CN',{year:'numeric',month:'long'});
  const tabs=[['peak',t('每日最高分','Daily peak')],['days',t('累计天数','Days to date')],['day',t('当日变化','Selected day')]];
  const monthSpan=monthPeriod().map(d=>d.slice(5).replace('-','/')).join(' – ');
- const legend=[...D.comparisonGroups,'warning','logged','draft'].map(tag=>`<span><i data-status="${tag}"></i>${reviewStateLabel(tag)}</span>`).join('');
+ const legend=[...D.dayGroups,'migraine','warning','logged','draft'].map(tag=>`<span><i data-status="${tag}"></i>${reviewStateLabel(tag)}</span>`).join('');
  $('screen').innerHTML=`<article id="month">
   <div class="report-title weekTitle"><div><h1>${t('月回顾','Monthly review')}</h1>
   <p>${sessionOnly?t('本次暂存 ','In session · '):t('累计保存 ','Saved in total · ')}${countDays(Object.keys(rows).length)}</p></div>

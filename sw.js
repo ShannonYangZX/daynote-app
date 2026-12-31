@@ -1,8 +1,8 @@
 'use strict';
 // Cache only the blank site. Never intercept or cache credentials, API responses or user data.
 const prefix='daynote-safe-'+self.registration.scope+'-';
-const version=prefix+'DtwbyS9PoCHTjA';
-const appVersion='1.11.0';
+const version=prefix+'7J/TX+L2Sr0xMq';
+const appVersion='1.11.1';
 // The manual version check reads version.json from the network, never from this cache.
 self.addEventListener('message',event=>{
  if(event.data?.type==='DAYNOTE_VERSION')event.ports[0]?.postMessage({version:appVersion});
