@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="daynote-version" content="1.8.1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-nzo0sZ/8z/8ZpaX68WscqmC8KC+BzyZ2gASP3tzW45E=' 'sha256-h8vRnmonxz8YsbrqZgmTFb0NAokMT8sXzTtjay2GFao=' 'sha256-1rsC9/0WuOEYFO7l/i5KTNF2+DAKos1Gt13c4PIGq/c=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-/WjgCmtoJNTFf7vOtBmQwkPGEAyaCaWF2wURdmDue3s=' 'sha256-4DyI1BKx+gjdBlvEIP/WNTzz8lYVoqJYUUe28asftXU=' 'sha256-sHiMHf3EY9aaancLKAA2dkCr6AWi+k8MxRinyRN6h2g=' 'sha256-NanndA+gUokCit7B3pxO96ooqKMT8gCwUz2TVxXjUFE='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
+<meta name="daynote-version" content="1.9.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://api.github.com 'self'; script-src 'sha256-hCX2GAWCvvbIvDQQPYbAymRyT2OLiD54l6fSCVjcg+U=' 'sha256-27+Gu6BbMvNFyPX7asKHXzYR+6NNw/PUTwND6UTzBeE=' 'sha256-sgOJoXjmpLBitz40rPAO5tbXGbSmOvrRSQy/QAkbZEs=' 'sha256-g36zb5cTFmoPm4vbw9wO8ENK7lT6IG7F9psNq3771lE=' 'sha256-1jl3xBWPfJQpMbFDgx3crCvQmosRUPlKyCy5zygRLUA=' 'sha256-V5B0OqAE5/ecOWYveIeyNtR2/LMzxIpIamVl701Mp34=' 'sha256-g1g6fwyjXeJJDapu4FwL9z29hjhaEMUTPMkSSylxiz8=' 'sha256-c4oQjuNJR5f/Abmxer+0m5xH9eVd+M1c/XLEclq0tgI=' 'sha256-D4Un/CcSVpmDJ7Jh9xV8hBbgKnLKYC5kKHxPBZ66vkE='; img-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; style-src 'unsafe-inline'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e4ebe5">
 <meta name="referrer" content="no-referrer">
@@ -1545,12 +1545,12 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .monthGuide{stroke:var(--chipline);stroke-width:1.2;stroke-dasharray:3 4;opacity:.7}
 .series{color:var(--accent)}
 .series.migraineDays{color:var(--migraine)}
-.series.otherPainDays{color:var(--ordinary)}
+.series.headacheDays{color:var(--ordinary)}
 .plotLine{stroke:currentColor;fill:none;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
 .plotMark{stroke:var(--panel);stroke-width:1.1;fill:currentColor}
-.otherPainDays .plotLine{stroke-dasharray:4 4}
-.otherPainDays .plotMark{stroke:currentColor;fill:var(--panel);stroke-width:1.8}
-.otherPainDays .plotMark[data-shared]{fill:none;stroke-width:1.55}
+.headacheDays .plotLine{stroke-dasharray:4 4}
+.headacheDays .plotMark{stroke:currentColor;fill:var(--panel);stroke-width:1.8}
+.headacheDays .plotMark[data-shared]{fill:none;stroke-width:1.55}
 .reviewPlot rect[data-chartidx]{cursor:pointer}
 .chartEmpty{position:absolute;top:45%;left:50%;transform:translate(-50%,-50%);max-width:90%;width:max-content;text-align:center;padding:6px 10px;font-size:.87rem;background:var(--panel);border-radius:6px;color:var(--muted)}
 #trendNote{margin-top:2px}
@@ -1652,7 +1652,7 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 #journal .timeHead{padding-bottom:3px}
 #journal .miniChoices{--tap:35px;--face:28px;display:flex;align-items:center;gap:10px;max-width:100%;min-width:0}
 #journal .weatherOptions{justify-content:flex-end;padding:0 0 4px;margin:0 -3px 0 auto;width:max-content}
-#journal .contextOptions{--between:10px;display:grid;grid-template-columns:repeat(2,minmax(0,2fr)) repeat(2,minmax(0,3fr));gap:var(--between);width:min(100%,calc(10 * var(--tap) + 3 * var(--between)));justify-self:start;margin:0 0 -3px}
+#journal .contextOptions{--between:10px;display:grid;grid-template-columns:repeat(2,minmax(0,2fr)) minmax(0,3fr) minmax(0,2fr) minmax(0,1fr);gap:var(--between);width:min(100%,calc(10 * var(--tap) + 4 * var(--between)));justify-self:start;margin:0 0 -3px}
 #journal .iconPair{display:flex;align-items:center;min-width:0;flex-shrink:1}
 #journal .miniChoice{--tint:var(--accent);display:grid;place-items:center;width:var(--tap);height:var(--tap);min-width:0;flex:0 1 var(--tap);padding:0;line-height:1}
 #journal .miniChoice span{display:grid;place-items:center;width:var(--face);height:var(--face);border:1px solid var(--border);border-radius:8px;background:var(--fill);color:var(--tint);position:relative}
@@ -1855,6 +1855,66 @@ dialog{width:min(492px,calc(100% - 28px));max-height:min(90dvh,850px);overflow:a
 .releaseItem ul{margin:7px 0 0;padding:0;list-style:none}
 .releaseItem li{margin:5px 0;color:var(--sub);font-size:.9rem;line-height:1.55}
 @media(max-width:440px){.versionRow{gap:7px}.versionRow .btn{font-size:.84rem;padding:8px 10px}.versionRow .textBtn{font-size:.83rem}}
+
+/* Meals share the daily panel and its add/undo affordances. */
+#journal #rail .mealTile{grid-column:1 / -1;display:flex;gap:10px;align-items:center;min-height:49px;line-height:1.3}
+.mealTile .mealTitle,.mealTotals span{display:inline-flex;gap:6px;align-items:center;color:var(--strong);font-weight:600}
+.mealTile .mealTitle{color:var(--accent);font-size:.92rem;flex:none}
+.mealTitle .icon{width:17px;height:17px}
+.mealTile .mealRecent{color:var(--sub);font-size:.83rem;line-height:1.45;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.mealTile strong{margin-inline-start:auto;font-size:.94rem;color:var(--ink);flex:none;white-space:nowrap}
+.mealTile>.icon{color:var(--accent);background:var(--panel);width:22px;height:22px;border-radius:50%;padding:3px;flex:none}
+.mealPrompt{display:block;margin:18px 0 7px;font-size:.94rem;font-weight:580}
+.mealPrompt small,.mealHint{color:var(--muted);font-weight:450}
+#mealFood{font-size:1rem;margin:0;width:100%}
+.mealHint{margin:15px 0 0}
+.mealGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:13px 0 17px}
+.mealGrid .sizePick{padding:15px 4px 12px;flex-direction:column;gap:9px;font-size:.96rem;min-height:85px}
+.mealGrid .sizePick:lang(en){font-size:.88rem}
+.mealGrid .sizePick .icon{stroke-width:1.65;color:var(--strong)}
+.mealGrid .sizePick[aria-pressed=true]{border-color:var(--accent);background:var(--chip);box-shadow:inset 0 0 0 1px var(--accent);color:var(--strong)}
+.mealList h3{font-weight:600;margin:18px 0 8px;font-size:.94rem}
+.mealRow{display:grid;width:100%;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;text-align:start;gap:10px;padding:13px 2px;min-height:49px;border-top:1px solid var(--line);font-size:.91rem}
+.mealRow time{font-variant-numeric:tabular-nums;font-weight:590;color:var(--strong)}
+.mealRow .icon,.mealTotals .icon{width:19px;height:19px;color:var(--accent)}
+.mealRow bdi,.momentText{overflow-wrap:anywhere}
+.mealRow .icon:last-child{height:17px;color:var(--muted)}
+#journal .contextOptions .miniChoice:only-child span{border-radius:8px}
+#journal .contextOptions:has([data-context=eating]){grid-template-columns:2fr 2fr 3fr 3fr 1fr}
+#journal .contextOptions .miniChoice[data-context=sleepy]:not([aria-pressed=true]) span{color:var(--strong)}
+.mealPanel{margin-block:18px}
+.mealPanel .tiny{margin:14px 0 0}
+.mealTotals{display:flex;align-items:center;flex-wrap:wrap;gap:8px 17px;margin-top:11px}
+.mealTotals span{font-size:.92rem;font-weight:490}
+.mealTotals b{font-variant-numeric:tabular-nums}
+#month [data-status=mild]{--tone:#5f7885}
+[data-theme=dark] #month [data-status=mild]{--tone:#a2c6d6}
+.summary-stat[data-stat=migraine] .metric-score{color:var(--migraine)}
+.summary-stat[data-stat=pain] .metric-score{color:var(--ordinary)}
+.summary-stat[data-stat=mild] .dayPct{color:var(--sub);background:var(--fill)}
+.summary-stat[data-stat=migraine] .metric-name .badge{color:var(--migraine);background:color-mix(in srgb,var(--migraine) 11%,var(--panel))}
+.summary-stat[data-stat=pain] .metric-name .badge{color:var(--ordinary);background:var(--warn)}
+.summary-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.summary-stat:is([data-stat=pain],[data-stat=migraine]){grid-column:span 2}
+.summary-stat .metric-score{margin-top:auto}
+.summary-stat{display:flex;flex-direction:column;gap:8px}
+.comparison{min-width:465px}
+@media (max-width:840px){
+ .summary-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .summary-stat:is([data-stat=pain],[data-stat=migraine]){grid-column:span 1}
+ .summary-stat{gap:5px}
+ .summary-stat:not([data-stat=pain],[data-stat=migraine]) .metric-score{font-size:1.44rem}
+ .mealTile>.icon{background:var(--fill)}
+ .mealPanel{margin-block:12px}
+}
+@media (max-width:360px){
+ #journal #rail .mealTile{gap:6px}
+ .mealTile .mealTitle .icon{display:none}
+ .mealRow{gap:6px}
+ .mealGrid{gap:6px}
+ .mealGrid .sizePick:lang(en){font-size:.81rem}
+}
+@media (hover:hover){.mealRow:hover{color:var(--accent);background:var(--hover)}}
 </style>
 </head>
 <body>
@@ -2114,8 +2174,8 @@ function weatherText(e,en=false){
 }
 // One optional choice per group. Keep the original six daily columns in order.
 const countedContexts={place:['out','home'],company:['social','alone'],activity:['exercise','rest','work']};
-const contextKeys={...countedContexts,meal:['hungry','eating','full'],mood:['smile','calm','sad']};
-const contextLabels={out:['外出','Out'],home:['在家','Home'],social:['社交','Social'],alone:['独处','Alone'],exercise:['运动','Exercise'],rest:['休息','Rest'],work:['工作/学习','Work / study'],hungry:['饿','Hungry'],eating:['吃饭','Eating'],full:['饱','Full'],smile:['开心','Happy'],calm:['平静','Calm'],sad:['难过','Sad']};
+const contextKeys={...countedContexts,meal:['hungry','eating','full'],sleepiness:['sleepy'],mood:['smile','calm','sad']};
+const contextLabels={out:['外出','Out'],home:['在家','Home'],social:['社交','Social'],alone:['独处','Alone'],exercise:['运动','Exercise'],rest:['休息','Rest'],work:['工作/学习','Work / study'],hungry:['饿','Hungry'],eating:['吃饭','Eating'],full:['饱','Full'],sleepy:['困了','Sleepy'],smile:['开心','Happy'],calm:['平静','Calm'],sad:['难过','Sad']};
 const contextLabel=(value,en=false)=>contextLabels[value]?.[en?1:0]??'';
 const contextText=(e,en=false)=>Object.keys(contextKeys).map(k=>contextLabel(e[k],en)).filter(Boolean).join(' · ');
 function contextCounts(events){
@@ -2208,7 +2268,7 @@ function brewStats(days,en=false){
  return [...sums.values()];
 }
 const getDaily=d=>Object.fromEntries(dailyKeys.filter(k=>d[k]!==undefined).map(k=>[k,clone(d[k])]));
-const isDay=d=>!!(d&&(d.events?.length||d.legacy||['water','caffeine',...dailyKeys].some(k=>d[k]!=null)));
+const isDay=d=>!!(d&&(d.events?.length||d.meals?.length||d.legacy||['water','caffeine',...dailyKeys].some(k=>d[k]!=null)));
 const waterPortions=Object.freeze({glass:1,half:0.5,jug:4});
 const drinkTypes={water:Object.keys(waterPortions),caffeine:beverages};
 const isDrink=(key,x)=>drinkTypes[key].includes(x)||key==='caffeine'&&validExtra(x);
@@ -2243,12 +2303,42 @@ function stampDrink(value,time){
  if(!validTime(time))throw Error('invalid drink time');
  return {item:drinkValue(value),time,id:value.id||blankEvent(time).id};
 }
+// Meals live on the date, not on a symptom form. Stable IDs are also the merge keys.
+const mealTypes=['cooked','takeout','quick'];
+const mealName=(type,en=false)=>({cooked:['做饭','Home-cooked'],takeout:['外卖','Takeout'],quick:['简餐','Quick meal']})[type]?.[en?1:0]||'';
+const validMeal=m=>only(m,['id','type','time','note'])&&mealTypes.includes(m.type)&&
+ typeof m.id==='string'&&/^[a-zA-Z0-9_-]{1,72}$/.test(m.id)&&(m.time===''||validTime(m.time))&&
+ typeof m.note==='string'&&m.note.length<=500&&!/[\x00-\x1f\ufffe\uffff]/.test(m.note);
+function sortedMeals(d){
+ return [...(d.meals||[])].sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
+}
+function mealChange(day,previous,meal){
+ const next={...day},items=[...(day.meals||[])];
+ if(meal&&!validMeal(meal))throw Error('invalid');
+ if(previous){
+  const i=items.findIndex(m=>m.id===previous.id);
+  if(i<0||!same(items[i],previous)||meal&&meal.id!==previous.id)throw Error('conflict');
+  if(meal)items[i]=meal;else items.splice(i,1);
+ }else{
+  if(!meal||items.some(m=>m.id===meal.id))throw Error('conflict');
+  if(items.length>=4096)throw Error('large');
+  items.push(meal);
+ }
+ if(items.length)next.meals=items;else delete next.meals;
+ return next;
+}
+function mealStats(list){
+ const items=list.flatMap(d=>d.meals||[]);
+ return {days:list.filter(d=>d.meals?.length).length,count:items.length,
+  types:Object.fromEntries(mealTypes.map(type=>[type,items.filter(m=>m.type===type).length]))};
+}
 function clean(data,limit='9999-12-31'){
  if(!isObj(data))throw Error('invalid');
  const safe={};
  for(const [k,original] of Object.entries(data)){
   const d=Array.isArray(original?.events)?{...original,events:original.events.map(normalizeHead)}:original;
-  if(!validDay(k)||k>limit||!only(d,['events','water','caffeine','sizes','legacy',...dailyKeys])||!isDay(d)||!validDaily(d)||!Array.isArray(d.events)||!d.events.every(e=>isEvent(e))||new Set(d.events.map(e=>e.id)).size!==d.events.length)throw Error('invalid');
+  if(!validDay(k)||k>limit||!only(d,['events','meals','water','caffeine','sizes','legacy',...dailyKeys])||!isDay(d)||!validDaily(d)||!Array.isArray(d.events)||!d.events.every(e=>isEvent(e))||new Set(d.events.map(e=>e.id)).size!==d.events.length)throw Error('invalid');
+  if(d.meals!==undefined&&(!Array.isArray(d.meals)||!d.meals.length||d.meals.length>4096||!d.meals.every(validMeal)||new Set(d.meals.map(m=>m.id)).size!==d.meals.length))throw Error('invalid');
   const seen=new Set();
   for(const name of Object.keys(drinkTypes))if(d[name]!==undefined&&(!Array.isArray(d[name])||d[name].length>4096||!d[name].every(v=>validPour(name,v,seen))))throw Error('invalid');
   if(d.sizes!==undefined&&(!validSizes(d.sizes)||(d.water==null&&d.caffeine==null)))throw Error('sizes');
@@ -2337,13 +2427,13 @@ function daily(day,date,pairs=episodeCounts({[date]:day},[date])){
  const e=sortEvents(day.events);
  const ratings=e.map(a=>a.headache).concat(day.legacy?.headache).filter(Number.isFinite);
  const reportedPain=e.some(markedMigraine);
- // Both subtypes may be present on the same day. The union counts that day once.
- const otherPain=day.legacy?.headache>0||e.some(a=>a.headache>0&&!markedMigraine(a));
+ // The daily maximum and an explicit migraine mark are independent.
  const {migraineEpisodes,openStarts}=pairs.get(date)||{migraineEpisodes:0,openStarts:0};
  const peak=ratings.length?Math.max(...ratings):null;
- // A zero elsewhere on the same date is not a pain severity rating for an unscored attack.
+ // A later zero must not stand in for an unrated migraine earlier that day.
  const pain=reportedPain&&peak===0?null:peak;
- const kind=reportedPain||pain>0?'pain':pain===0?'clear':'unknown';
+ const kind=pain===null?'unknown':pain>=5?'pain':pain>0?'mild':'clear';
+ const otherPain=kind==='pain'&&!reportedPain;
  const attack=reportedPain?1:e.some(a=>attackValue(a)===0)?0:null;
  // Keep the dated aggregate out of the editable storage object. [] means an explicit 'none'.
  const reported=e.filter(a=>a.meds!=null),used=reported.filter(a=>a.meds.length);
@@ -2365,7 +2455,7 @@ function shareText(fraction){
  return (Math.round(fraction*1000)/10)+'%';
 }
 function stats(list){
- const pain=list.filter(d=>d.kind==='pain'),clear=list.filter(d=>d.kind==='clear');
+ const pain=list.filter(d=>d.kind==='pain'),clear=list.filter(d=>d.kind==='clear'),mild=list.filter(d=>d.kind==='mild');
  const known=list.filter(d=>d.meds!=null),taken=known.filter(d=>d.med===1),pKnown=list.filter(d=>d.period!=null);
  const medEvents=known.flatMap(d=>d.events.filter(e=>e.meds?.length)),medChecks=medEvents.length;
  const untimedDays=known.filter(d=>d.untimedMeds?.length).length;
@@ -2375,10 +2465,12 @@ function stats(list){
  const total=k=>list.reduce((n,r)=>n+r[k],0);
  const means={};
  for(const k of [...ratingKeys.slice(1),'sleep','waterCups','cafUnits','cafMg','waterMl','teaMl','coffeeMl','cafMl','totalMl']){
-    means[k]={all:mean(list.map(d=>d[k])),pain:mean(pain.map(d=>d[k])),clear:mean(clear.map(d=>d[k]))};
+    means[k]={all:mean(list.map(d=>d[k])),pain:mean(pain.map(d=>d[k])),clear:mean(clear.map(d=>d[k])),mild:mean(mild.map(d=>d[k]))};
  }
-  const classified=pain.length+clear.length;
- return {n:list.length,pain:pain.length,clear:clear.length,unknown:list.length-pain.length-clear.length,
+ const classified=pain.length+clear.length+mild.length;
+ return {n:list.length,pain:pain.length,clear:clear.length,mild:mild.length,unknown:list.length-classified,
+   mildShare:classified?mild.length/classified:null,overlap:pain.filter(d=>d.migraine).length,meals:mealStats(list),
+   sleepyDays:list.filter(d=>d.events.some(e=>e.sleepiness==='sleepy')).length,
    classified,painShare:classified?pain.length/classified:null,clearShare:classified?clear.length/classified:null,
    migraineEpisodes:total('migraineEpisodes'),openStarts:total('openStarts'),otherPainDays:countFlag('otherPain'),
    intensity:mean(pain.map(d=>d.headache)).avg,scoredPain:pain.filter(d=>d.headache!=null).length,means,period:pKnown.filter(d=>d.period===1).length,periodKnown:pKnown.length,
@@ -2420,24 +2512,24 @@ function drinkChange(original,key,op,value,sizes={},time=''){
  else if(!d.sizes&&!original?.water&&!original?.caffeine)d.sizes=clone(sizes);
  return d;
 }
-return {tagCodes,eventTags,tagStats,markedMigraine,countedContexts,contextKeys,contextLabel,contextText,contextCounts,weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,drinkValue,pours,timedPours,pourName,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
+return {mealName,mealTypes,validMeal,mealChange,sortedMeals,mealStats,tagCodes,eventTags,tagStats,markedMigraine,countedContexts,contextKeys,contextLabel,contextText,contextCounts,weatherKeys,weatherLabel,weatherText,two,localDay,dayNum,shift,validDay,validTime,bounds,fields,ratingKeys,drugs,drugLabel,tabletText,tabletCount,drugWithCount,validTablets,validDrug,validDaily,waterPortions,clone,timeNow,hasEvent,isEvent,blankEvent,getDaily,isDay,drinkTypes,drinkValue,pours,timedPours,pourName,clean,same,migrate,backup,restore,drinks,daily,select,stats,shareText,descriptions,mergeEntry,drinkChange,sortEvents,priorMedications,scaleUp,upgrade4,reserve,fieldKey,preset,beverages,defaultSizes,validExtra,drinkInfo,brewStats,upgrade3,upgradeEvent,validSizes,migraine,headCode,normalizeHead,headStates,headText,headCaption,attackValue,chooseHead,setPainScore,phaseText,legacyColumns:Legacy.columns,legacyValues:Legacy.values};
 })();
 if(typeof module!=='undefined')module.exports=Diary;
 
 </script>
 <script>
 'use strict';
-const shareRows=en=>en?['Share of headache days','Share of pain-free days']:['头痛日占比','无头痛日占比'];
+const shareRows=en=>en?['Share of headache days','Share of zero-pain days','Share of days with pain above 0 and below 5']:['头痛日占比','0 分日占比','轻微头痛日占比'];
 function rawSheets(list,en=false){
  const D=Diary, tr=(a,b)=>en?b:a, s=D.stats(list);
  const medFields=['any_med','ibuprofen','triptan','naproxen','other_meds'];
  const medCells=m=>[m==null?null:+!!m.length,...D.drugs.map(d=>m==null?null:Number(m.includes(d))),m?.filter(v=>!D.drugs.includes(v)).join('、')||null];
- const contextFields=Object.keys(D.contextKeys),contextCodes=Object.values(D.countedContexts).flat();
- const dHeaders=['date','check_ins','peak_pain','sleep_hours','period',...medFields,'cups_water','jugs_water','total_water_cups','tea_cups','coffee_cups','caffeine_units','water_cup_ml','tea_cup_ml','coffee_cup_ml','water_ml','tea_ml','coffee_ml','total_ml','legacy_record','redbull_cans','monster_cans','cola_cans','other_drinks','caffeine_mg_est','redbull_ml','monster_ml','cola_ml','custom_drinks_json','label_settings_json','other_beverages_ml','half_cups_water','med_check_ins','untimed_meds_json','headache_day','migraine_day','premonition_day','other_headache_day','migraine_episodes','unpaired_migraine_start',...contextCodes.map(k=>k+'_check_ins')];
+ const contextFields=Object.keys(D.contextKeys).filter(k=>k!=='sleepiness'||s.sleepyDays),contextCodes=Object.values(D.countedContexts).flat();
+ const dHeaders=['date','check_ins','peak_pain','sleep_hours','period',...medFields,'cups_water','jugs_water','total_water_cups','tea_cups','coffee_cups','caffeine_units','water_cup_ml','tea_cup_ml','coffee_cup_ml','water_ml','tea_ml','coffee_ml','total_ml','legacy_record','redbull_cans','monster_cans','cola_cans','other_drinks','caffeine_mg_est','redbull_ml','monster_ml','cola_ml','custom_drinks_json','label_settings_json','other_beverages_ml','half_cups_water','med_check_ins','untimed_meds_json','headache_day','migraine_day','premonition_day','other_headache_day','migraine_episodes','unpaired_migraine_start','mild_headache_day',...contextCodes.map(k=>k+'_check_ins')];
  const daily=[dHeaders,...list.map(r=>{
   const counts=D.contextCounts(r.events);
   return [r.date,r.events.length,r.headache,r.sleep,r.period,...medCells(r.meds),r.waterGlasses,r.jugs,r.waterCups,r.teas,r.coffees,r.cafUnits,r.sizes?.water,r.sizes?.tea,r.sizes?.coffee,r.waterMl,r.teaMl,r.coffeeMl,r.totalMl,+!!r.legacy,r.redbull,r.monster,r.cola,r.extras.map(x=>x.name).join('、')||null,r.cafMg,r.sizes?.redbull,r.sizes?.monster,r.sizes?.cola,r.extras.length?JSON.stringify(r.extras):null,
-  (opts=>Object.keys(opts).length?JSON.stringify(opts):null)(Object.fromEntries(Object.entries(r.sizes||{}).filter(([k])=>k.endsWith('Mg')||k.endsWith('Units')))),r.cafMl,r.halfGlasses,r.medChecks,r.untimedMeds==null?null:JSON.stringify(r.untimedMeds),r.kind==='unknown'?null:+(r.kind==='pain'),r.kind==='unknown'?null:+r.migraine,+r.concern,r.kind==='unknown'?null:+r.otherPain,r.migraineEpisodes,r.openStarts,...contextCodes.map(k=>counts[k])];})];
+  (opts=>Object.keys(opts).length?JSON.stringify(opts):null)(Object.fromEntries(Object.entries(r.sizes||{}).filter(([k])=>k.endsWith('Mg')||k.endsWith('Units')))),r.cafMl,r.halfGlasses,r.medChecks,r.untimedMeds==null?null:JSON.stringify(r.untimedMeds),r.kind==='unknown'?null:+(r.kind==='pain'),r.migraine?1:r.kind==='unknown'?null:0,+r.concern,r.kind==='unknown'?null:+r.otherPain,r.migraineEpisodes,r.openStarts,r.kind==='unknown'?null:+(r.kind==='mild'),...contextCodes.map(k=>counts[k])];})];
  const prior=list.some(d=>d.events.some(e=>['effort','drift','sense','worry'].some(k=>e[k]!=null)));
  const tabletCells=e=>{
    const other=Object.entries(e.tablets||{}).filter(([k])=>!D.drugs.includes(k));
@@ -2455,19 +2547,35 @@ function rawSheets(list,en=false){
    for(const p of pours)drinks.push([day.date,p.time||null,p.kind,p.code,p.name,p.ml,p.cups,p.units,p.mg,p.index+1,p.id||null]);
   });
  }
+ const meals=[['date','local_time','meal_type','meal_note','meal_id','meal_index']];
+ if(s.meals.count){
+  daily[0].push('meal_count',...D.mealTypes.map(k=>k+'_meals'));
+  list.forEach((day,i)=>{
+   const counts=D.mealStats([day]);
+   daily[i+1].push(counts.count||null,...D.mealTypes.map(k=>counts.count?counts.types[k]:null));
+   const positions=new Map((day.meals||[]).map((m,j)=>[m.id,j+1]));
+   for(const m of D.sortedMeals(day))meals.push([day.date,m.time||null,m.type,m.note||null,m.id,positions.get(m.id)]);
+  });
+ }
  const prev=[D.legacyColumns.map(c=>c[0]),...list.filter(d=>d.legacy).map(d=>D.legacyValues({date:d.date,...d.legacy}))];
- const summary=[[tr('指标','Measure'),tr('数值或均值','Value or mean'),tr('有效天数','Days with data'),tr('头痛日均值','Headache mean'),tr('有效头痛日','Headache n'),tr('无痛日均值','Pain-free mean'),tr('有效无痛日','Pain-free n')],
- [tr('有记录的天数','Days logged'),s.n],[tr('头痛日','Headache days'),s.pain],[tr('无头痛日','Pain-free days'),s.clear],[tr('头痛状态未分类','Unclassified days'),s.unknown],
- ...shareRows(en).map((name,i)=>[name,i?s.clearShare:s.painShare,s.classified]),
+ const summary=[[tr('指标','Measure'),tr('数值或均值','Value or mean'),tr('有效天数','Days with data'),tr('头痛日均值','Headache mean'),tr('有效头痛日','Headache n'),tr('0 分日均值','Zero-pain mean'),tr('有效 0 分日','Zero-pain n'),tr('轻微头痛日均值','Mild pain mean'),tr('有效轻微头痛日','Mild pain n')],
+ [tr('有记录的天数','Days logged'),s.n],[tr('头痛日（≥5 分）','Headache days (≥5)'),s.pain],[tr('0 分日','Zero-pain days'),s.clear],[tr('缺少头痛评分','Days without a usable pain rating'),s.unknown],
+ ...shareRows(en).map((name,i)=>[name,[s.painShare,s.clearShare,s.mildShare][i],s.classified]),
  [tr('头痛日最高分的平均值','Mean peak on headache days'),s.intensity,s.scoredPain],[tr('经期天数','Menstrual days'),s.period,s.periodKnown],
  [tr('用药天数','Medication days'),s.medDays,s.medKnown],
  [tr('有时间的用药记录次数','Timed medication check-ins'),s.medChecks],
  [tr('未记时间的用药天数','Days with untimed medication'),s.untimedDays],
- ...D.descriptions(en).map(([k,name])=>[name,...['all','pain','clear'].flatMap(g=>[s.means[k][g].avg,s.means[k][g].n])]),
+ ...D.descriptions(en).map(([k,name])=>[name,...['all','pain','clear','mild'].flatMap(g=>[s.means[k][g].avg,s.means[k][g].n])]),
  [tr('预感天数（含旧版预感或担心）','Premonition days (including prior anticipation or worry)'),s.concern],
  [tr('其中预感伴头痛的天数（同一条记录）','Premonition with pain in the same entry (days)'),s.prePain],
  [tr('明确标记偏头痛的天数','Days marked as migraine'),s.migraine],
- [tr('其他头痛日','Other headache days'),s.otherPainDays],
+ [tr('轻微头痛日（大于 0 且小于 5）','Days with peak pain above 0 and below 5'),s.mild],
+ [tr('偏头痛日与头痛日重叠','Days marked migraine with peak ≥5'),s.overlap],
+ [tr('达到 5 分且未标记偏头痛','Peak ≥5 without a migraine mark'),s.otherPainDays],
+ [tr('标记困了的天数','Days marked sleepy'),s.sleepyDays],
+ [tr('有用餐记录的天数','Days with meals logged'),s.meals.days],
+ [tr('已记录餐数','Meals logged'),s.meals.count],
+ ...D.mealTypes.map(k=>[D.mealName(k,en),s.meals.types[k]]),
  [tr('偏头痛发作次数（已配对，按开始日）','Completed migraine attacks by start date'),s.migraineEpisodes],
  [tr('未配对的偏头痛开始','Unmatched migraine starts'),s.openStarts],
  ...s.drugDays.flatMap(d=>[[D.drugLabel(d.name,en)+tr(' · 用药天数',' · days'),d.n,s.medKnown],[D.drugLabel(d.name,en)+tr(' · 有时间的记录次数',' · timed check-ins'),d.times]]),
@@ -2475,22 +2583,27 @@ function rawSheets(list,en=false){
  [tr('按饮品统计','Beverages'),tr('杯 / 罐数','Count'),tr('整数份','Units'),tr('估算 mg','Estimated mg'),'mL'],
  ...D.brewStats(list,en).map(item=>[item.name,item.count,item.units,item.mg,item.ml])];
  const dict=[[tr('字段','Field'),tr('含义','Meaning')],['date / local_time',tr('当地日期及记录时间，可修改。','Local date and editable check-in time.')],
- ['other_headache_day',tr('非偏头痛记录的头痛评分大于 0 时记为 1，含旧版日评分。两类头痛可在同日出现，头痛日合计只计一天。','A positive score outside a migraine entry, including a legacy daily score, sets this to 1. A day can have both types and counts once overall.')],
+ ['other_headache_day',tr('当日最高分 ≥5 且当天未标记偏头痛，计为 1。','1 if daily peak ≥5 with no migraine mark on that date.')],
+ ['mild_headache_day',tr('当日最高分大于 0 且小于 5，计为 1。','1 if daily peak is above 0 and below 5.')],
  ['migraine_episodes / unpaired_migraine_start',tr('按完整历史配对，开始后首次明确结束算一次发作，计入开始日。重复开始合并，未配对的开始单列。','Across all saved dates, pair a start with the next explicit end and count it on the start date. Repeated starts merge. Unmatched starts are separate.')],
  ['ibuprofen_tablets / triptan_tablets / naproxen_tablets',tr('本条用药记录保存的片数，未设片数时留空。','Tablets reported in this check-in. Blank if no tablet count was specified.')],
  ['other_tablets_json',tr('自定义药名和片数，按原名保留。','Custom drug names with their tablet counts, keyed by the original name.')],
  ['place',tr('按次记录，out 外出，home 在家。','Check-in location. out or home.')],
  ['company',tr('按次记录，social 社交，alone 独处。独立于想独处的评分。','Social context. social or alone, independent of the withdrawal rating.')],
  ['activity',tr('每次可选一项。exercise 运动，rest 休息，work 工作/学习。','Choose one activity per check-in. Use exercise, rest, or work (work or study).')],
- ['meal',tr('按次记录，hungry 饿，eating 吃饭，full 饱。空白为未记。','At check-in, hungry, eating, or full. Blank if unrecorded.')],
+ ['meal',tr('hungry 饿，full 饱。旧版 eating 为当时的吃饭标记，不计入新餐数。','hungry or full. The earlier eating flag is retained separately from logged meals.')],
+ ['sleepiness',tr('sleepy 表示本次选了困了，可与饿或饱同时选择。','sleepy indicates a check-in marked sleepy, independently of hunger or fullness.')],
+ ['meal_count / cooked_meals / takeout_meals / quick_meals',tr('当天已记餐数和各类餐数。没有用餐记录时留空。','Logged meals by day and type. Blank if no meals were recorded.')],
+ ['meal_type / meal_note',tr('cooked 做饭，takeout 外卖，quick 简餐。meal_note 是选填的食物原文。','cooked = home-cooked, takeout = takeout, quick = quick meal. Optional food text is preserved.')],
+ ['meal_id / meal_index',tr('每餐标识和当天原顺序。未填时间的餐也计入当天。','Meal ID and original order. Untimed meals still count toward the daily total.')],
  ['mood',tr('按次单选，smile 开心，calm 平静，sad 难过。空白为未记。','Optional mood per check-in. smile = happy, calm = calm, sad = sad. Blank if unrecorded.')],
  [contextCodes.map(k=>k+'_check_ins').join(' / '),tr('当天选中各状态的记录数。整组未填时，该组各列留空。','Daily check-in counts for each option. All columns in an unanswered group are blank.')],
  ['weather',tr('本次天气。sunny 晴，cloudy 阴，rainy 雨。空白为未记。','Sky at check-in. sunny, cloudy (overcast), or rainy. Blank if unrecorded.')],
  ['feels_like',tr('本次体感。cold 冷，hot 热。空白为未记。','Perceived temperature at check-in. cold or hot. Blank if unrecorded.')],
  ['head_state',tr('no_pain 无头痛，migraine 偏头痛，premonition 预感。预感可同时记头痛分数。旧版按钮值 headache 按 migraine 读取。','no_pain = no headache, migraine = self-reported migraine, premonition = premonition with optional pain score. Prior button value headache is read as migraine.')],
- ['migraine_active / migraine_day',tr('本条偏头痛记 1，无头痛或结束记 0，其他留空。按日统计时只看当天明确的偏头痛标记，只有结束不增加偏头痛日。头痛未分类的日期，两类日指标留空。','This entry uses 1 for migraine, 0 for no headache or an end, blank otherwise. Only an explicit migraine counts toward migraine days. An end alone does not. Both subtype flags are blank on unclassified dates.')],
- ['headache_day / premonition_day',tr('选偏头痛或头痛分数大于 0 算头痛日。只有 0 分算无头痛日。仅预感且未评分不分组。预感日含旧版预感或担心。','Migraine selected or a positive pain score = 1. Zero alone = 0. Otherwise blank. Premonition days include historical anticipation or worry.')],
- [tr('头痛日占比 / 无头痛日占比','Headache / pain-free day shares'),tr('分母为头痛日与无头痛日的合计，每天只算一次。未分类日不计。没有有效日期时占比留空。CSV 用 0–1 的小数表示占比。','Each classified date counts once. The denominator is headache days plus pain-free days. No classified days means a blank share. CSV stores fractions from 0 to 1.')],
+ ['migraine_active / migraine_day',tr('按次及按日的偏头痛标记。当天明确标记或记录开始计 1，只有结束不计。独立于分数，同一天可同时为头痛日。','A migraine mark or onset counts even without a score. End alone does not. May overlap with a ≥5 day.')],
+ ['headache_day / premonition_day',tr('当日最高分 ≥5 记 1，低于 5 记 0，无可用评分留空。预感日含旧版预感或担心。','Daily peak ≥5 = 1, below 5 = 0, unrated = blank. Premonition includes prior anticipation or worry.')],
+ [tr('头痛日、轻微头痛日和 0 分日占比','Shares by daily peak'),tr('分母为有可用头痛评分的日期数，每天只计一次。未评分的偏头痛不能用当天其他记录中的 0 分代替。','Use all dates with a usable peak, one per date. A separate zero cannot substitute for an unscored migraine.')],
  ['event',tr('check 普通记录。migraine 自认明确偏头痛，start 和 end 标记其开始和结束。old_start 和 old_end 为以前的普通头痛标记。','check = ordinary entry, migraine = self-identified migraine, start / end = migraine markers. old_start / old_end are prior headache markers.')],
  ['concern',tr('1 有预感或担心，0 未勾选。单独勾选不算头痛。','1 = anticipating or worried about headache. This alone does not define pain.')],
  ...D.fields.map(f=>[D.fieldKey(f.key),(en?f.en:f.zh)+(f.reserve?tr('，0 耗尽，100 充足。个人自评，留空表示未填。',' remaining, 0 empty to 100 full. Personal rating. Blank is missing.'):tr('，0 至 10 分。越高越重，留空表示未填。',' on a 0–10 scale. Higher means worse. A blank is missing.'))]),
@@ -2508,7 +2621,7 @@ function rawSheets(list,en=false){
  ['redbull_cans / monster_cans / cola_cans',tr('红牛、魔爪、可乐的罐数。各自的 _ml 列是每罐的容量。','Can counts. Each corresponding _ml field specifies mL per can.')],
  ['other_drinks / custom_drinks_json',tr('一次性饮品名称及还原数据，单次有效，不加入菜单。','One-off names and details for restoring the record. They are not saved as menu options.')],
  ['label_settings_json / other_beverages_ml',tr('指定的标签含量和份数设置。后一列为白水以外的饮品总量。','Custom label and unit overrides. The second field totals beverages other than plain water in mL.')],
- ['check_ins',tr('当天记录数。饮品、经期和睡眠按天填写。症状、用药、体力和 SAN 值按次填写。','Number of check-ins. Drinks, sleep and period are daily. Symptoms, medication and both reserve scores belong to each check-in.')],
+ ['check_ins',tr('当天记录数。饮食、经期和睡眠按天填写。症状、用药、体力和 SAN 值按次填写。','Number of check-ins. Meals, drinks, sleep and period are daily. Symptoms, medication and both reserve scores belong to each check-in.')],
  ['water_cup_ml / tea_cup_ml / coffee_cup_ml',tr('当天每杯白水、茶、咖啡的毫升数。壶按 4 杯计算。未设容量时只记杯数。','Cup sizes in mL for this date. One water bottle is four cups. Leave blank if unknown.')],
  ['water_ml / tea_ml / coffee_ml / total_ml',tr('按当日杯量换算。只有白水和含咖啡因饮品均已记录且能换算时才合计。未喝请记 0。','Estimated volumes. Total requires both categories logged and all consumed drinks sized. Log zero for none.')],
  ['cups_water / jugs_water / tea_cups / coffee_cups',tr('整杯白水、运动水壶、茶、咖啡的数量。0 与未填分开。','Full glasses of plain water, water bottles, tea cups and coffee cups. Zero differs from missing.')],
@@ -2520,23 +2633,24 @@ function rawSheets(list,en=false){
   ['drinks / local_time',tr('饮用的当地时间，空白表示时间未知。饮品不计入症状记录。','Local drink time, blank if unknown. Drinks do not count as symptom check-ins.')],
   ['drink_group / drink_code / drink_index / drink_id',tr('类别、品种、组内原顺序和标识。恢复时间时请保留这些列。','Category, type, original order within category and identifier. Keep these columns to restore drink times.')]
  );
- return {daily,events,summary,dict,...(prev.length>1?{legacy:prev}:{}),...(drinks.length>1?{drinks}:{})};
+ return {daily,events,summary,dict,...(prev.length>1?{legacy:prev}:{}),...(drinks.length>1?{drinks}:{}),...(meals.length>1?{meals}:{})};
 }
 function asCSV(grid){
  const encode=v=>{let s=String(v??'');if(typeof v==='string'&&/^[\s\u0000-\u0020]*[=+@\-＝＋＠－]/u.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s};
- return '\ufeff'+grid.map(row=>row.map(encode).join(',')).join('\r\n')+'\r\n';
+ const mealNote=grid[0]?.indexOf('meal_note')??-1;
+ return '\ufeff'+grid.map(row=>row.map((v,i)=>encode(i===mealNote&&/^'+[\s\u0000-\u0020]*[=+@\-＝＋＠－]/u.test(v)?"'"+v:v)).join(',')).join('\r\n')+'\r\n';
 }
 function DiaryBook(list,en){
  const all=rawSheets(list,en),content=Object.values(all);
  const shareNames=shareRows(en);
- const labels={daily:['每日记录','Daily'],events:['各次记录','Check-ins'],summary:['累计总结','Summary'],dict:['字段说明','Dictionary'],legacy:['旧版原始记录','Legacy'],drinks:['饮品明细','Drinks']};
+ const labels={daily:['每日记录','Daily'],events:['各次记录','Check-ins'],summary:['累计总结','Summary'],dict:['字段说明','Dictionary'],legacy:['旧版原始记录','Legacy'],drinks:['饮品明细','Drinks'],meals:['用餐明细','Meals']};
  const tabs=Object.keys(all).map(k=>labels[k][en?1:0]);
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
  const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
  const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
  const col=i=>i<26?String.fromCharCode(65+i):col(Math.floor(i/26)-1)+col(i%26);
  function sheet(data,idx){
-  const widths=data[0].map((v,i)=>idx===3?(i?86:40):idx===2?(i?21:40):v==='notes'?58:v.endsWith('_json')?48:['other_meds','other_drinks'].includes(v)?34:Math.max(16,v.length+4));
+  const widths=data[0].map((v,i)=>idx===3?(i?86:40):idx===2?(i?21:40):['notes','meal_note'].includes(v)?58:v.endsWith('_json')?48:['other_meds','other_drinks'].includes(v)?34:Math.max(16,v.length+4));
   let out=xml+'<worksheet xmlns="'+ns+'"><dimension ref="A1:'+col(widths.length-1)+data.length+'"/><sheetViews><sheetView showGridLines="0" workbookViewId="0"><pane xSplit="1" ySplit="1" topLeftCell="B2" activePane="bottomRight" state="frozen"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="25"/><cols>'+widths.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join('')+'</cols><sheetData>';
   data.forEach((row,j)=>{
    const long=Math.max(...row.map(v=>typeof v==='string'?v.length:0));
@@ -2626,7 +2740,7 @@ async function unzip(file,excel){
    const len=u16(p+28),name=decoder.decode(arr.subarray(p+46,p+46+len)),off=u32(p+42);
    const method=u16(p+10),size=u32(p+24),packed=u32(p+20),crc=u32(p+16),locked=u16(p+8)&1;
    p+=46+len+u16(p+30)+u16(p+32);
-   if(!(excel?/^xl\/(?:sharedStrings|worksheets\/sheet[0-9]{1,2})\.xml$/:/^(?:daily|events|legacy|drinks)\.csv$/i).test(name))continue;
+   if(!(excel?/^xl\/(?:sharedStrings|worksheets\/sheet[0-9]{1,2})\.xml$/:/^(?:daily|events|legacy|drinks|meals)\.csv$/i).test(name))continue;
    if(files.has(name)||locked||u32(off)!==0x04034b50||![0,8].includes(method)||size>16000000||(total+=size)>32000000)fail();
    const start=off+30+u16(off+26)+u16(off+28);
    if(start+packed>arr.length)fail();
@@ -2844,7 +2958,7 @@ function restorePours(day,detail,expected){
  if(expected!==undefined&&timed!==expected)throw Error('needDrinks');
 }
 function assemble(inputs,limit=D.localDay()){
- const drinkRows=new Map(),drinkExpected=new Map();
+ const drinkRows=new Map(),drinkExpected=new Map(),mealExpected=new Map(),mealIndices=new Map();
  const byDate={},old={},seen=new Set(),expected={},medExpected={},legacyNeeded=new Set();
  let recognized=0;
  for(const {grid,fromCSV} of inputs){
@@ -2855,15 +2969,30 @@ function assemble(inputs,limit=D.localDay()){
   if(fields.filter(Boolean).length!==new Set(fields.filter(Boolean)).size)fail();
   const historical=has('energy')||has('motion_illusion')||has('light_tolerance');
   const pour=has('drink_group')&&has('drink_code');
-  const timed=has('local_time')&&!pour,prior=timed&&has('sense')&&!has('concern');
-  const daily=!historical&&!timed&&['sleep_hours','period','cups_water','half_cups_water','jugs_water','tea_cups','coffee_cups','redbull_cans','monster_cans','cola_cans','other_drinks','total_water_cups','any_med','check_ins'].some(has);
-  if(!historical&&!daily&&!timed&&!pour)continue;
+  const meal=has('meal_type');
+  const timed=has('local_time')&&!pour&&!meal,prior=timed&&has('sense')&&!has('concern');
+  const daily=!historical&&!timed&&!meal&&['meal_count','sleep_hours','period','cups_water','half_cups_water','jugs_water','tea_cups','coffee_cups','redbull_cans','monster_cans','cola_cans','other_drinks','total_water_cups','any_med','check_ins'].some(has);
+  if(!historical&&!daily&&!timed&&!pour&&!meal)continue;
   recognized++;
   for(const row of grid.slice(1)){
    if(!row.some(present))continue;
    if(row.slice(fields.length).some(present))fail();
    const r=Object.fromEntries(fields.map((k,i)=>[k,row[i]])),day=dayKey(r.date);
    if(day>limit)throw Error('date');
+   if(meal){
+    if(pour||historical)fail();
+    const d=byDate[day]??={events:[]},items=d.meals??=[];
+    const type=String(r.meal_type??'').trim().toLowerCase();
+    const note=String(r.meal_note??'');
+    const index=present(r.meal_index)?count(r.meal_index):items.length+1;
+    const entry={type,time:present(r.local_time)?clock(r.local_time):'',id:present(r.meal_id)?String(r.meal_id):D.blankEvent().id,
+     note:fromCSV?note.replace(/^'(?='*[\s\u0000-\u0020]*[=+@\-＝＋＠－])/u,''):note};
+    if(items.length>=4096||!index||!D.validMeal(entry))fail();
+    if(!mealIndices.has(day))mealIndices.set(day,new Map());
+    mealIndices.get(day).set(entry,index);
+    items.push(entry);
+    continue;
+   }
    if(pour){
     if(!Object.hasOwn(D.drinkTypes,r.drink_group)||!present(r.drink_code)||!has('local_time'))fail();
     if(!drinkRows.has(day))drinkRows.set(day,[]);
@@ -2880,6 +3009,7 @@ function assemble(inputs,limit=D.localDay()){
    }else{
     if(seen.has(day))throw Error('repeat');seen.add(day);
     dayFields(d,r);
+    if(has('meal_count'))mealExpected.set(day,count(r.meal_count));
     if(present(r.timed_drinks))drinkExpected.set(day,number(r.timed_drinks));
     if(bit(r.legacy_record))legacyNeeded.add(day);
     if(present(r.check_ins))expected[day]=number(r.check_ins);
@@ -2898,6 +3028,12 @@ function assemble(inputs,limit=D.localDay()){
  }
  for(const [day,d] of Object.entries(byDate)){
   if(expected[day]>d.events.length||medExpected[day]>d.events.filter(e=>e.meds?.length).length)throw Error('needEvents');
+  if(mealExpected.has(day)&&mealExpected.get(day)!==(d.meals?.length||0))throw Error('needMeals');
+  if(d.meals){
+   const order=mealIndices.get(day);
+   d.meals.sort((a,b)=>order.get(a)-order.get(b));
+   if(d.meals.some((m,i)=>order.get(m)!==i+1))throw Error('needMeals');
+  }
   if(drinkRows.has(day)||drinkExpected.get(day))restorePours(d,drinkRows.get(day)||[],drinkExpected.get(day));
   d.events=D.sortEvents(d.events);
   if(!D.isDay(d))fail();
@@ -3058,7 +3194,7 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
  const days=n=>n+t(' 天',n===1?' day':' days');
  const summaryLabel=t('头痛与相关症状记录','Headache and symptom diary');
  begin(summaryLabel);
- const tiles=[[t('有记录的天数','Days logged'),st.n],[t('头痛日','Headache days'),st.pain],[t('无头痛日','Pain-free days'),st.clear],[t('头痛日平均最高分','Mean peak on pain days'),fmt(st.intensity)+' / 10']];
+ const tiles=[[t('有记录的天数','Days logged'),st.n],[t('头痛日 ≥5','Pain ≥5 days'),st.pain],[t('0 分日','Zero-pain days'),st.clear],[t('头痛日平均最高分','Mean peak on pain days'),fmt(st.intensity)+' / 10']];
  tiles.forEach(([label,value],i)=>{
   const x=48+190*i,split=i===1||i===2;
   rect(x,145,184,86,soft);txt(label,x+13,167,14,true,sub,'left',160);
@@ -3066,14 +3202,14 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
   if(split)txt(D.shareText(i===1?st.painShare:st.clearShare),x+171,204,17,true,i===1?amber:green,'right',72);
  });
  const fractionBasis=st.classified?
-  t('占比按头痛情况明确的 '+st.classified+' 天计算，同一天只算一次。','Percentages use '+days(st.classified)+' with known headache status. Each date counts once.'):
+  t('占比按有可用头痛评分的 '+st.classified+' 天计算，同一天只算一次。','Percentages use '+days(st.classified)+' with a usable pain score. Each date counts once.'):
   t('没有头痛情况明确的日期，未计算占比。','No percentages are available because no day has a known headache status.');
  txt(fractionBasis,48,248,14.6,false,sub,'left',754);
- txt(t('共 '+st.entries+' 次记录。'+st.unknown+' 天头痛状态未分类，平均最高分基于 '+st.scoredPain+' 个有评分的头痛日。',st.entries+(st.entries===1?' timed entry. ':' timed entries. ')+days(st.unknown)+' unclassified. Mean peak based on '+days(st.scoredPain)+' with scored pain.'),48,269,14.6,false,sub,'left',754);
+ txt(t('共 '+st.entries+' 次记录。轻微头痛 '+st.mild+' 天，未评分 '+st.unknown+' 天。平均最高分仅统计达到 5 分的日期。',st.entries+' check-ins. Mild pain on '+days(st.mild)+', unrated on '+days(st.unknown)+'. Mean peak uses days at or above 5.'),48,269,14.6,false,sub,'left',754);
  txt(t('症状与日常状态','Symptoms and daily measures'),48,302,21,true);
  txt(t('均值  /  有效天数','Mean  /  days with data'),802,302,15,false,sub,'right');
  rect(48,325,754,35,green);
- const heads=[t('记录项','Measure'),t('全部','All days'),t('有头痛','Headache'),t('无头痛','Pain-free')];
+ const heads=[t('记录项','Measure'),t('全部','All days'),t('头痛日 ≥5','Pain ≥5'),t('0 分日','Zero pain')];
  heads.forEach((v,i)=>txt(v,[62,406,563,722][i],343,15,true,'#fff',i?'center':'left'));
  D.descriptions(en).forEach(([k,name],i)=>{
    const y=360+i*25;
@@ -3089,14 +3225,14 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
  const lines=[
    t('用药日 / 已填用药天数    '+pair(st.medDays,st.medKnown)+'           经期日 / 已知天数    '+pair(st.period,st.periodKnown),'Medication days / logged    '+pair(st.medDays,st.medKnown)+'          Menstrual days / logged    '+pair(st.period,st.periodKnown)),
    t('有时间的用药记录 '+st.medChecks+' 次。无时间的旧记录只计天数，同时选多种药计一次。','Medication check-ins '+st.medChecks+'. Untimed records count toward days only. Multiple drugs in one entry count once.'),
-   med,t('偏头痛 '+days(st.migraine)+'，已配对发作 '+st.migraineEpisodes+' 次。其他头痛 '+days(st.otherPainDays)+'。预感 '+days(st.concern)+'，其中伴头痛 '+days(st.prePain)+'。','Migraine '+days(st.migraine)+'  ·  Paired attacks '+st.migraineEpisodes+'  ·  Other headache '+days(st.otherPainDays)+'  ·  Premonition '+days(st.concern)+'  ·  With pain '+days(st.prePain))
+   med,t('偏头痛日 '+days(st.migraine)+'，其中最高分 ≥5 的有 '+days(st.overlap)+'。已配对发作 '+st.migraineEpisodes+' 次。预感 '+days(st.concern)+'。','Migraine on '+days(st.migraine)+'  ·  Also ≥5 on '+days(st.overlap)+'  ·  Paired attacks '+st.migraineEpisodes+'  ·  Premonition on '+days(st.concern))
  ];
  lines.forEach((v,i)=>txt(v,48,771+23*i,15,false,ink,'left',754));
  rect(48,864,754,160,soft);
  const methods=[
    t('读表说明','How to read this report'),
    t('体力和 SAN 值为自评剩余量（0–100），越高越充足。症状评分为 0–10，越高越重。','Stamina and mental reserves (SAN) are self-rated from 0 empty to 100 full. Symptoms run from 0 to 10, higher worse.'),
-   t('选过「偏头痛」或头痛评分 > 0 算头痛日，只有 0 分算无头痛日。其他项按天等权平均，缺失不计。','A migraine or pain above 0 defines a headache day. Zero alone is pain-free. Daily means omit missing data.'),
+   t('个人统计以每日最高分 ≥5 为头痛日，超过 0 但低于 5 分另计。偏头痛日只看明确标记，二者可以重叠。','Personal threshold: peak ≥5. Scores above 0 and below 5 are separate. Self-marked migraine days may overlap.'),
    t('份数为自定义整数。咖啡因按标签或参考浓度估算，缺失时不合计。一壶水计 4 杯。','Units are personal counts. Caffeine uses label values or reference estimates. Incomplete totals are omitted. 1 bottle = 4 cups.'),
    t('预感可同时记头痛分数，单有预感不分组。预感含旧版的预感或担心。仅凭预感不计为偏头痛。','A premonition may include pain. It does not establish migraine. Unscored premonition alone is unclassified.'),
    st.old?t('含旧版记录 '+st.old+' 天。沿用旧头痛评分和每日信息，其余旧量表另存于原始数据。','Prior records cover '+days(st.old)+'. Older symptom scales are kept separate in the raw export.'):
@@ -3117,7 +3253,7 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
      room(23,date);txt(line,48+indent,y+11,size,false,color);y+=23
    }
  }
- paragraph(t('头痛日共 '+st.pain+' 天，其中偏头痛 '+days(st.migraine)+'，其他头痛 '+days(st.otherPainDays)+'。同一天两类可重叠，合计只算一天。','Headache days '+st.pain+'   ·   Migraine '+days(st.migraine)+'   ·   Other headache '+days(st.otherPainDays)+'. Subtypes can overlap. Each date counts once overall.'),null,ink,0);
+ paragraph(t('头痛日（最高分 ≥5）'+days(st.pain)+'，偏头痛日 '+days(st.migraine)+'，重叠 '+days(st.overlap)+'。明确标记偏头痛时即使未评分也计入偏头痛日。','Days with a peak ≥5 · '+st.pain+'   /   Migraine days · '+st.migraine+'   /   Overlap · '+st.overlap+'. A migraine mark counts even without a score.'),null,ink,0);
  paragraph(t('偏头痛发作 '+st.migraineEpisodes+' 次，未配对开始 '+st.openStarts+' 次。按完整历史配对，明确开始至下一次明确结束计一次，归入开始日。','Completed migraine attacks '+st.migraineEpisodes+'   ·   Unmatched starts '+st.openStarts+'. In the full diary, each start is paired with the next explicit end. Repeated starts merge. Attacks count on the start date.'),null,ink,0);
  y+=8;
  if(st.drugDays.length>3){
@@ -3125,6 +3261,8 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
    y+=15;
  }
  const ntext=v=>v==null?'—':String(v);
+ if(st.meals.count)paragraph(t('已记录用餐 ','Meals logged ')+st.meals.count+'    ·    '+D.mealTypes.map(k=>D.mealName(k,en)+' × '+st.meals.types[k]).join('    ·    '),null,ink,0);
+ if(st.sleepyDays)paragraph(t('标记困了的日期    ','Days marked sleepy    ')+days(st.sleepyDays),null,ink,0);
  const drinks=D.brewStats(list,en);
  if(drinks.length){
   paragraph(t('饮品累计    ','Drink totals    ')+drinks.map(m=>m.name+' × '+m.count+' ('+m.units+t(' 份，',m.units===1?' unit, ':' units, ')+ntext(m.mg)+' mg)').join('    ·    '),null,ink,0);y+=10;
@@ -3140,6 +3278,7 @@ function makeReport(list,en,from,to,includeNotes=false,canvasFactory=()=>documen
    if(r.waterMl!=null)parts.unshift(t('白水 ','Water ')+r.waterMl+' mL');
    if(r.totalMl!=null)parts.push(t('总计 ','Total ')+r.totalMl+' mL');
    if(parts.length)paragraph(parts.join('   ·   '),r.date);
+   for(const m of D.sortedMeals(r))paragraph([m.time||t('未记时间','Untimed'),D.mealName(m.type,en),includeNotes?m.note:''].filter(Boolean).join('    ·    '),r.date,sub,0,14.5);
    const timedDrinks=D.timedPours(r,en);
    if(timedDrinks.length)paragraph(t('饮用时间    ','Drink times    ')+timedDrinks.map(p=>p.time+' '+p.name).join('   ·   '),r.date,sub,0,14.5);
    if(r.untimedMeds!=null)paragraph(t('旧版用药（未记时间）    ','Prior medication (untimed)    ')+(r.untimedMeds.length?r.untimedMeds.map(m=>D.drugLabel(m,en)).join(' / '):t('未用药','None')),r.date);
@@ -3278,6 +3417,14 @@ const DiarySync=(()=>{
     if(v!==undefined)day.events.push(v);
    }
    day.events=Diary.sortEvents(day.events);
+   // Meals are individually editable. Concurrent additions, even at the same
+   // minute, are distinct. Let the user resolve edit/delete races on one meal.
+   const meals=o=>new Map((o?.meals||[]).map(m=>[m.id,m]));
+   const mb=meals(b),ml=meals(l),mr=meals(r);
+   for(const id of new Set([...mr.keys(),...ml.keys(),...mb.keys()])){
+    const v=pick(d+'/meal/'+id,mb.get(id),ml.get(id),mr.get(id));
+    if(v!==undefined)(day.meals??=[]).push(v);
+   }
    for(const k of drinkTypes){
     const bv=b?.[k],lv=l[k],rv=r[k],bi=base.ids[d]?.[k]||[],li=here.ids[d]?.[k]||[],ri=there.ids[d]?.[k]||[];
     const assign=(values,links)=>{if(values!==undefined)day[k]=values;if(links.length)ids[k]=links};
@@ -3443,6 +3590,12 @@ if(typeof module!=='undefined')module.exports=DiarySync;
 // Version numbers identify the application. The journal storage format has its own version.
 const DaynoteRelease=(()=>{
  const history=[
+  {version:'1.9.0',changes:[
+   ['「吃饭」移到饮食区。可以先写吃了什么，再点做饭、外卖或简餐记一餐。时间和内容可修改。','Log a home-cooked meal, takeout or a quick meal alongside drinks. Add an optional food note and edit the time or details later.'],
+   ['「饿」「饱」保留在状态槽，旁边的「困了」可以单独选择。','Hungry and Full stay in Reserves. You can select Sleepy independently.'],
+   ['当天最高分达到 5 分才计为头痛日。偏头痛日按明确标记单独计数，两项可以重叠。','A daily peak of 5 or more counts as a headache day. Migraine days use explicit marks and can overlap.'],
+   ['为保持同步，请在所有设备更新后再记录新项目。旧版的吃饭标记仍在原记录里。','Update every device before using the new fields. Existing eating marks stay on their original check-ins.']
+  ]},
   {version:'1.8.1',changes:[
    ['修复网页和桌面应用同时打开时，点饮品没有反应的问题。另一窗口同步后，饮品面板仍可使用。','Fixed unresponsive drink buttons when the website and installed app are open together. Background sync keeps the picker usable.'],
    ['两边先后添加的饮品都会保留。若保存失败，饮品面板内会直接显示原因。','Drinks added in succession from both windows are kept. Save errors appear in the drink panel.']
@@ -3566,6 +3719,10 @@ const icons={
  utensil:'<path d="M7 2.5v5.2a5 5 0 0 0 10 0V2.5M12 2.5v6M12 12.7v8.8"/>',
  biscuit:'<path d="M13.2 6.6a3.05 3.05 0 1 1 5.7-1.5 3.05 3.05 0 1 1-1.5 5.7l-6.6 6.6a3.05 3.05 0 1 1-5.7 1.5 3.05 3.05 0 1 1 1.5-5.7Z" fill="currentColor" fill-opacity=".09"/><path d="M10.6 13.4h.01M13.4 10.6h.01"/>',
  ticket:'<path d="M3.5 4.5v6.4a2 2 0 0 0 .6 1.4l8.3 8.2a1.9 1.9 0 0 0 2.7 0l5.4-5.4a1.9 1.9 0 0 0 0-2.7l-8.2-8.3a2 2 0 0 0-1.4-.6H4.5a1 1 0 0 0-1 1Z"/><circle cx="8" cy="8" r="1.3"/>',
+ sleepy:'<path d="M14.5 3.1a9.4 9.4 0 1 0 6.4 13.7A8.7 8.7 0 0 1 14.5 3.1Z" fill="currentColor" fill-opacity=".1"/><path d="M17 5h5l-5 6h5M9 12q1.6 1.7 3.2 0"/>',
+ cooked:'<path d="M3.5 10h17l-1 8a2.4 2.4 0 0 1-2.4 2H7a2.4 2.4 0 0 1-2.4-2z" fill="currentColor" fill-opacity=".12"/><path d="M1.5 12.5h2m17 0h2M3 7h18M8 4h8M12 4v3M8 14v2.5"/>',
+ takeout:'<path d="M5 7h14l1.5 14h-17Z" fill="currentColor" fill-opacity=".12"/><path d="M9 9V5a3 3 0 0 1 6 0v4M9 14.5c1.6 2.5 4.4 2.5 6 0"/>',
+ quick:'<path d="M3 10a9.4 9.4 0 0 1 18 0v1H3ZM3 17h18a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" fill="currentColor" fill-opacity=".12"/><path d="m3 14 4-.6 4 1.6 4-1.6L21 14M9 7h.1m4-1h.1m2.9 2h.1"/>',
  hungry:'<path d="M2 11h20c-.9 5-4.3 8-10 8S2.9 16 2 11ZM8 21h8M9 5h6"/>',
  eating:'<path d="M3 3v5a3.4 3.4 0 0 0 6.8 0V3M6.4 3v18m13 0V3c-3.2 1.8-4.7 5.4-4.7 10h4.7"/>',
  full:'<path d="M3 11a3.8 3.8 0 0 1 3-4 4 4 0 0 1 6-2.5A4 4 0 0 1 18 7a3.8 3.8 0 0 1 3 4" fill="currentColor" fill-opacity=".35"/><path d="M2 11h20c-.9 5-4.3 8-10 8S2.9 16 2 11ZM8 21h8M8 8.5h.3m4-.9h.3m3.4 1h.3"/>',
@@ -3914,8 +4071,8 @@ function iconChoices(e,group='context'){
  const weather=group==='weather',mood=group==='mood';
  const keys=weather?D.weatherKeys:D.contextKeys;
  const label=weather?D.weatherLabel:D.contextLabel;
- const names={weather:t('天气','Weather'),temperature:t('体感','Feels like'),place:t('地点','Location'),company:t('社交状态','Company'),activity:t('活动','Activity'),meal:t('饥饱与进食','Hunger and meals'),mood:t('心情','Mood')};
- const groups=Object.entries(keys).filter(([k])=>(k==='mood')===mood).map(([field,codes])=>`<div class="iconPair" role="group" aria-label="${names[field]}">${codes.map(code=>{
+ const names={weather:t('天气','Weather'),temperature:t('体感','Feels like'),place:t('地点','Location'),company:t('社交状态','Company'),activity:t('活动','Activity'),meal:t('饥饱','Hunger and fullness'),sleepiness:t('困意','Sleepiness'),mood:t('心情','Mood')};
+ const groups=Object.entries(keys).filter(([k])=>(k==='mood')===mood).map(([field,codes])=>`<div class="iconPair" role="group" aria-label="${names[field]}">${codes.filter(code=>code!=='eating'||e.meal==='eating').map(code=>{
    const name=label(code,en);
    return `<button type="button" class="miniChoice" data-${weather?'sky':'context'}="${code}" data-field="${field}" aria-pressed="${e[field]===code}" aria-label="${name}" title="${name}"><span>${icon(skySymbols[code]||code)}</span></button>`;
  }).join('')}</div>`);
@@ -3932,9 +4089,9 @@ function bindChoices(){
  };
 }
 function timelineRows(day){
- // A drink is a point on the clock, never a symptom observation.
+ // Drinks and meals never start or end symptom segments.
  const checks=day.events.map((event,index)=>({event,index,time:event.time})).filter(r=>D.validTime(r.time));
- return D.sortEvents([...checks,...D.timedPours(day,en)]);
+ return D.sortEvents([...checks,...D.timedPours(day,en),...D.sortedMeals(day).filter(m=>m.time).map(meal=>({meal,time:meal.time}))]);
 }
 const pourVolume=p=>p.ml==null?'':ml(p.ml);
 const pourDetails=p=>[p.name,pourVolume(p),p.kind==='caffeine'?unitText(p.units):'',p.mg==null?'':mg(p.mg)].filter(Boolean).join(' · ');
@@ -3961,6 +4118,7 @@ function dayTimeline(day){
    const gap=next?minutes(next.time)-minutes(time):null;
    const space=gap==null?0:Math.min(22,Math.round(gap/12));
    const segment=gap===0?'same':active?'migraine':'base';
+   if(point.meal)return mealMoment(point,segment,space);
    if(!e)return pourMoment(point,segment,space);
    const marked=active;
    const symbols=[];
@@ -4001,7 +4159,7 @@ function renderJournal(){
  const rail=`<aside id="rail">
  <section class="card dayPanel">
   <div class="between railTitle"><h2>${date===today?t('今天','Today'):dname(date,false)}</h2><span class="dayPill">${t('按天记录','Daily details')}</span></div>
-  <div class="dailyGroup"><div class="between sideLabel">${badge('coffee',t('饮品','Drinks'))}<button class="textBtn" id="setSize">${icon('adjust')}${t('杯量与份数','Serving sizes')}</button></div>
+  <div class="dailyGroup"><div class="between sideLabel">${badge('coffee',t('饮食','Food & drinks'))}<button class="textBtn" id="setSize">${icon('adjust')}${t('杯量与份数','Serving sizes')}</button></div>
   <div class="drinkRow" id="drinks"></div>
   <div id="drinkUndo" hidden><span id="undoText"></span><button class="textBtn" id="undoDrink">${t('撤销','Undo')}</button></div>
   <div id="dayPortions" role="group" aria-live="polite" aria-label="${t('当天杯数与份数','Daily cups and units')}" hidden></div>
@@ -4084,7 +4242,7 @@ function renderJournal(){
  $('save').onclick=confirmEntry;
  $('reset').onclick=()=>{
   const discard=()=>{const copy={...drafts};delete copy[date];if(persist(rows,copy)){resetForm();renderJournal()}};
-  if(isDirty())confirmAction(t('放弃这次修改？','Discard changes?'),t('只清除当前草稿，已确认的饮品和以往记录不受影响。','Only this draft will be discarded. Saved drinks and earlier entries will stay.'),t('放弃','Discard'),discard,true);else discard();
+  if(isDirty())confirmAction(t('放弃这次修改？','Discard changes?'),t('只清除当前草稿，已保存的饮食和以往记录不受影响。','Only this draft will be discarded. Saved meals, drinks and earlier entries will stay.'),t('放弃','Discard'),discard,true);else discard();
  };
  renderStatus();renderMeds();renderDrinks(false);renderHistory();bindUndo(date);
 }
@@ -4413,6 +4571,71 @@ function renderDayDrinkList(day,q){
  if(details.hidden)details.open=false;
  $('brewShare').innerHTML=brews.length?brews.map(item=>`<span><bdi>${safe(item.name)}</bdi> <b>${unitText(item.units)}</b></span>`).join(''):t('一壶按 4 杯计','4 cups per bottle');
 }
+const mealCount=n=>n+t(' 餐',n===1?' meal':' meals');
+const mealLabel=m=>[D.mealName(m.type,en),m.note].filter(Boolean).join(' · ');
+function mealTile(day){
+ const list=D.sortedMeals(day),latest=list.filter(m=>m.time).at(-1)||list.at(-1);
+ const summary=latest?[latest.time,D.mealName(latest.type,en)].filter(Boolean).join(' · '):t('点按添加','Tap to log');
+ return `<button type="button" class="drink mealTile" id="meals"><span class="mealTitle">${icon('eating')}${t('吃饭','Meals')}</span>
+   <span class="mealRecent">${summary}</span><strong>${list.length?mealCount(list.length):''}</strong>${icon('plus')}</button>`;
+}
+function mealMoment(point,segment,space){
+ const {meal:m,time}=point,label=safe(mealLabel(m));
+ return `<details class="moment pourMoment" data-time="${time}" data-segment="${segment}" style="--gap:${space}px">
+  <summary aria-label="${time} · ${label}"><time datetime="${time}">${time}</time><span class="momentPin" aria-hidden="true"></span>
+   <span class="pourStrip"><span class="momentIcon" data-symbol="meal">${icon(m.type)}</span><bdi>${label}</bdi></span>${icon('down','momentMore')}</summary>
+  <div class="momentText">${label}<button type="button" class="textBtn retime" data-editmeal="${m.id}">${icon('pen')}${t('编辑这餐','Edit meal')}</button></div>
+ </details>`;
+}
+function saveMeal(previous,meal){
+ if(!refreshShared())return drinkProblem();
+ const latest=current();
+ let next;
+ try{next=D.mealChange(latest,previous,meal)}
+ catch(e){
+  if(e.message==='conflict')return drinkProblem(t('这餐已在另一窗口更改。请重新打开这餐再编辑。','This meal changed in another window. Reopen it to edit.'));
+  if(e.message==='large')return drinkProblem(t('当天用餐条数已达上限。','Daily meal limit reached.'));
+  return drinkProblem(t('请检查用餐时间和文字。','Check the meal time and description.'));
+ }
+ if(!writeDay(next))return drinkProblem();
+ const m=meal||previous;
+ undoOp={date,meal:true,op:!meal?'remove':previous?'edit':'add',name:D.mealName(m.type,en),time:m.time,before:latest.meals,after:next.meals};
+ dlg.close();renderDrinks();
+}
+function mealDialog(previous=null){
+ if(!refreshShared())return toast(drinkFailure());
+ const day=current(),list=D.sortedMeals(day),editing=!!previous;
+ let selected=previous?.type;
+ const hint=t('可先改时间或写下吃了什么，点一种就记好。','Adjust the time or add a note if you like. Tap a type to log it.');
+ const history=list.map(m=>`<button type="button" class="mealRow" data-mealid="${m.id}">
+  <time>${m.time||'—'}</time>${icon(m.type)}<bdi>${safe(mealLabel(m))}</bdi>${icon('pen')}</button>`).join('');
+ dialog(editing?t('编辑这餐','Edit meal'):t('吃饭','Meals')+(list.length?' · '+mealCount(list.length):''),`
+  <p class="tiny">${dname(date)}</p>
+  ${pourClock(previous?.time??(date===D.localDay()?D.timeNow():''),t('用餐时间','Meal time'))}
+  <label for="mealFood" class="mealPrompt">${t('吃了什么','What did you eat?')} <small>${t('选填','Optional')}</small></label>
+  <input type="text" class="passInput" id="mealFood" autocomplete="off" maxlength="500" placeholder="${t('例如，番茄鸡蛋面','e.g. noodles with egg')}">
+  ${editing?'':'<p class="tiny mealHint">'+hint+'</p>'}
+  <div class="sizeGrid mealGrid" role="group" aria-label="${t('用餐类型','Meal type')}">${D.mealTypes.map(type=>`<button type="button" class="sizePick" data-mealtype="${type}" ${editing?'aria-pressed="'+(type===selected)+'"':''}>${icon(type)}<strong>${D.mealName(type,en)}</strong></button>`).join('')}</div>
+  ${!editing&&list.length?`<div class="mealList"><h3>${t('当天用餐','Meals on this date')}</h3>${history}</div>`:''}
+  <div class="modal-actions">${editing?`<button class="textBtn danger" id="deleteMeal">${icon('trash')}${t('删除这餐','Delete meal')}</button><button class="btn primary" id="saveMeal">${t('保存修改','Save changes')}</button>`:`<button class="btn" id="mealClose">${t('关闭','Close')}</button>`}</div>`);
+ const clock=bindPourClock(editing),food=$('mealFood');
+ food.value=previous?.note||'';
+ const commit=type=>{
+  const time=clock.get();if(time===null)return;
+  saveMeal(previous,{type,time,id:previous?.id||D.blankEvent().id,note:food.value.trim()});
+ };
+ const buttons=all('[data-mealtype]');
+ for(const b of buttons)b.onclick=()=>{
+   if(!editing)return commit(b.dataset.mealtype);
+   selected=b.dataset.mealtype;
+   for(const option of buttons)option.setAttribute('aria-pressed',String(option===b));
+ };
+ for(const b of all('[data-mealid]'))b.onclick=()=>mealDialog(list.find(m=>m.id===b.dataset.mealid));
+ if(editing){
+   $('saveMeal').onclick=()=>commit(selected);
+   $('deleteMeal').onclick=()=>saveMeal(previous,null);
+ }else $('mealClose').onclick=()=>dlg.close();
+}
 function renderDrinks(redraw=true){
  const day=current(),q=D.drinks(day);
  if(redraw)$('timelineSlot').innerHTML=dayTimeline(day);
@@ -4427,19 +4650,27 @@ function renderDrinks(redraw=true){
   const accessible=[label,value,equiv,volume==null?'':ml(volume)].filter(Boolean).join(' · ');
   return `<button type="button" class="drink ${k}" id="${k}" aria-label="${accessible}"><span class="drinkTop"><span>${icon(w?'water':'coffee')}${label}</span>${icon('plus')}</span><span class="drinkAmount">${value}${volume==null?'':`<small>${ml(volume)}</small>`}</span>
   <span aria-hidden="true" class="cups">${tiles.length?tiles.map(dIcon).join('')+(items.length>7?'<small>+'+(items.length-7)+'</small>':''):`<small>${w?t('杯 / 壶','Glass or bottle'):t('点按添加','Add a drink')}</small>`}</span></button>`;
- }).join('');
+ }).join('')+mealTile(day);
+ $('meals').onclick=()=>mealDialog();
+ for(const b of all('[data-editmeal]'))b.onclick=()=>mealDialog(day.meals.find(m=>m.id===b.dataset.editmeal));
  for(const k of ['water','caffeine'])$(k).onclick=()=>drinkDialog(k);
  renderPortions(q);
  renderDayDrinkList(day,q);
- const canUndo=undoOp&&undoOp.date===date&&D.same(undoOp.after,drinkState(day));
+ const unchanged=()=>undoOp&&undoOp.date===date&&D.same(undoOp.after,undoOp.meal?current().meals:drinkState(current()));
+ const canUndo=unchanged();
  $('drinkUndo').hidden=!canUndo;
  if(canUndo){
-   const verb=undoOp.op==='time'?t('时间已改','Time updated'):undoOp.add?t('已添加','Added'):t('已删除','Removed');
-   $('undoText').textContent=[verb,undoOp.name?drinkName(undoOp.name):t('零杯记录','Zero entry'),undoOp.time].filter(Boolean).join(' · ');
+   const verb=undoOp.op==='edit'?t('已修改','Updated'):undoOp.op==='time'?t('时间已改','Time updated'):(undoOp.add||undoOp.op==='add')?t('已添加','Added'):t('已删除','Removed');
+   $('undoText').textContent=[verb,undoOp.meal?undoOp.name:undoOp.name?drinkName(undoOp.name):t('零杯记录','Zero entry'),undoOp.time].filter(Boolean).join(' · ');
   $('undoDrink').onclick=()=>{
     if(!refreshShared())return toast(drinkFailure());
-    if(!undoOp||undoOp.date!==date||!D.same(undoOp.after,drinkState(current())))return toast(t('饮品已更改，无法撤销。','Drinks have changed. Cannot undo.'));
-    const revert={...current()};for(const key of ['water','caffeine','sizes'])delete revert[key];Object.assign(revert,D.clone(undoOp.before));
+    if(!unchanged())return toast(t('记录已更改，无法撤销。','Records changed. Cannot undo.'));
+    const revert={...current()};
+    if(undoOp.meal){
+     if(undoOp.before)revert.meals=undoOp.before;else delete revert.meals;
+    }else{
+     for(const key of ['water','caffeine','sizes'])delete revert[key];Object.assign(revert,D.clone(undoOp.before));
+    }
     if(writeDay(revert)){undoOp=null;renderDrinks();toast(t('已撤销','Undone'))}else toast(drinkFailure());
   };
  }
@@ -4455,9 +4686,9 @@ function drinkProblem(message=drinkFailure()){
  box.hidden=false;box.textContent=message;
  box.scrollIntoView?.({block:'nearest'});
 }
-function pourClock(time){
+function pourClock(time,label=t('饮用时间','Drink time')){
  const showingToday=date===D.localDay();
- return `<div class="pourClock"><label for="drinkTime">${icon('clock')}${t('饮用时间','Drink time')}</label>
+ return `<div class="pourClock"><label for="drinkTime">${icon('clock')}${label}</label>
   <input id="drinkTime" type="time" step="60" value="${time}">
   ${showingToday?refreshButton('drinkNow'):`<small>${t('可留空','Optional')}</small>`}</div>
   <div id="drinkError" class="tiny danger" role="alert" hidden></div>`;
@@ -4472,7 +4703,7 @@ function bindPourClock(manual=false){
   if(!manual)return date===D.localDay()?D.timeNow():'';
   const time=el.value.replace(/^(\d\d:\d\d):00(?:\.0+)?$/,'$1');
   if(el.validity?.valid===false||time&&!D.validTime(time)){
-   drinkProblem(t('请检查饮用时间，或清空时间后重试。','Check or clear the drink time and try again.'));
+   drinkProblem(t('请检查时间，或清空时间后重试。','Check or clear the time and try again.'));
    el.reportValidity?.();return null;
   }
   return time;
@@ -4543,7 +4774,7 @@ function renderReport(){
  };
  summary(list);
 }
-const kindName=k=>({all:t('全部','All'),clear:t('无头痛','Pain-free'),pain:t('有头痛','Headache'),unknown:t('未分类','Unclassified')})[k];
+const kindName=k=>({all:t('全部','All'),clear:t('0 分日','Zero pain'),pain:t('头痛日 ≥5','Pain ≥5'),mild:t('轻微头痛日','Pain below 5'),unknown:t('未评分','Unrated')})[k];
 const empty=()=>`<div class="empty"><span class="badge">${icon('pen')}</span><h3>${t('这段时间还没有相应记录','No matching records')}</h3><a class="btn" href="#daily">${t('去记录','Open journal')}</a></div>`;
 function brewPanel(list){
  const logged=list.filter(r=>r.caffeine!=null);
@@ -4565,9 +4796,9 @@ function dayShare(s,kind){
 }
 function dayShareNote(s){
  const explanation=s.classified?
-   t('占比按头痛情况明确的 '+s.classified+' 天计算，每天只算一次。','Percentages use '+countDays(s.classified)+' with known headache status. Each day counts once.'):
-   t('还没有明确记录是否头痛的日期，暂不计算占比。','No days with known headache status yet. Percentages are unavailable.');
- const counts=t('未分类 '+s.unknown+' 天 · 带时间的记录 '+s.entries+' 次',countDays(s.unknown)+' unclassified · '+s.entries+(s.entries===1?' timed entry':' timed entries'));
+   t('占比按有头痛评分的 '+s.classified+' 天计算，每天只算一次。','Percentages use '+countDays(s.classified)+' with a pain score. Each day counts once.'):
+   t('还没有头痛评分，暂不计算占比。','No pain ratings yet. Percentages are unavailable.');
+ const counts=t('未评分 '+s.unknown+' 天 · 带时间的记录 '+s.entries+' 次',countDays(s.unknown)+' unrated · '+s.entries+(s.entries===1?' timed entry':' timed entries'));
  return `<div class="dayBasis"><p>${explanation}</p><p>${counts}</p></div>`;
 }
 function tagPanel(list){
@@ -4578,30 +4809,46 @@ function tagPanel(list){
  }).join('');
  return `<details class="tagPanel tagTail"><summary>${t('附加标记','Additional markers')}${icon('down')}</summary><div class="tagData">${rows}</div></details>`;
 }
+function mealPanel(s){
+ if(!s.meals.count&&!s.sleepyDays)return '';
+ const {count,types,days}=s.meals;
+ return `<section class="card mealPanel"><h2>${t('用餐与困意','Meals & sleepiness')}</h2>
+ ${count?`<p class="help-text">${t('已记录 ','Logged on ')+countDays(days)} · ${mealCount(count)}</p><div class="mealTotals">${D.mealTypes.map(type=>`<span>${icon(type)}${D.mealName(type,en)} <b>${types[type]}</b></span>`).join('')}</div>`:''}
+ <p class="tiny">${t('标记「困了」的日期','Days marked sleepy')} · ${countDays(s.sleepyDays)}</p></section>`;
+}
+function headacheRule(){
+ return t('每天取最高分，≥5 分计为头痛日，超过 0 但低于 5 分单列。偏头痛日只看明确标记，没打分也计入。两项可重叠。','Daily peak ≥5 counts as a headache day. Scores above 0 and below 5 are separate. A migraine mark counts even without a score. Both can apply on the same date.');
+}
 function cardAttacks(s){
  const n=s.migraineEpisodes;
- const label=t('偏头痛 <b>'+n+'</b> 次','<b>'+n+'</b> migraine '+(n===1?'attack':'attacks'));
+ const label=t('已配对 <b>'+n+'</b> 次','<b>'+n+'</b> migraine '+(n===1?'attack':'attacks'));
  return `<span class="cardAttacks" data-measure="migraineEpisodes" title="${safe(episodeText(s))}">${label}</span>`;
 }
 function summary(list){
- const s=D.stats(list),stats=[[t('已记录','Logged'),s.n,'calendar'],[kindName('pain'),s.pain,'head'],[kindName('clear'),s.clear,'leaf'],[t('头痛日平均最高分','Mean peak pain'),nfmt(s.intensity),'chart']];
- const cards=`<div class="summary-cards">${stats.map(([name,val,i],idx)=>`<div class="card summary-stat">
-  <div class="metricTop"><div class="metric-name"><span class="badge">${icon(i)}</span>${name}</div>${idx===1?cardAttacks(s):''}</div>
-  <div class="metric-score">${val}<small>${idx===3?'/ 10':t('天',val===1?'day':'days')}</small>${idx===1?dayShare(s,'pain'):idx===2?dayShare(s,'clear'):''}</div>
+ const s=D.stats(list);
+ const stats=[
+  [kindName('pain'),s.pain,'head','pain'],[t('偏头痛日','Migraine days'),s.migraine,'bolt','migraine'],
+  [kindName('mild'),s.mild,'swirl','mild'],[kindName('clear'),s.clear,'leaf','clear'],
+  [t('已记录','Logged'),s.n,'calendar','all'],[t('头痛日平均最高分','Mean peak on ≥5 days'),nfmt(s.intensity),'chart','mean']
+ ];
+ const cards=`<div class="summary-cards">${stats.map(([name,val,i,key])=>`<div class="card summary-stat" data-stat="${key}">
+  <div class="metricTop"><div class="metric-name"><span class="badge">${icon(i)}</span>${name}</div>${key==='migraine'?cardAttacks(s):''}</div>
+  <div class="metric-score">${val}<small>${key==='mean'?'/ 10':t('天',val===1?'day':'days')}</small>${['pain','mild','clear'].includes(key)?dayShare(s,key):''}</div>
  </div>`).join('')}</div>`;
  if(!list.length){$('summary').innerHTML=cards+'<section class="card">'+empty()+'</section>';return}
- const table=D.descriptions(en).map(([k,n])=>`<tr><th scope="row">${n}</th>${['all','pain','clear'].map(g=>{const v=s.means[k][g];return `<td>${v.n?`<strong>${nfmt(v.avg)}</strong><small>${countDays(v.n)}</small>`:'—'}</td>`}).join('')}</tr>`).join('');
+ const table=D.descriptions(en).map(([k,n])=>`<tr><th scope="row">${n}</th>${['all','pain','mild','clear'].map(g=>{const v=s.means[k][g];return `<td>${v.n?`<strong>${nfmt(v.avg)}</strong><small>${countDays(v.n)}</small>`:'—'}</td>`}).join('')}</tr>`).join('');
  const metrics=[['headache',t('每日最高头痛分','Daily peak pain')],['cafUnits',t('咖啡因份数','Caffeine units')],['medChecks',t('用药记录次数','Medication check-ins')],...D.descriptions(en)];
  $('summary').innerHTML=cards+
  `<div class="reportLine">${dayShareNote(s)}<button class="btn" id="pdfs">${icon('sheet')}${t('中英文就诊报告','Bilingual reports')}</button></div>
  <section class="card trend"><div class="between"><h2>${t('每日变化','Daily trend')}</h2><label class="select"><select id="metric" aria-label="${t('趋势指标','Trend measure')}">${metrics.map(([k,n])=>`<option value="${k}" ${k===metric?'selected':''}>${n}</option>`).join('')}</select>${icon('down')}</label></div><div id="chart"></div></section>
  <section class="card extras"><div><h2>${t('用药记录','Medication')}</h2><p class="help-text">${s.medKnown?t('用药 '+s.medDays+' 天，带时间的用药记录 '+s.medChecks+' 次。',countDays(s.medDays)+' with medication · '+medCount(s.medChecks)+' reporting use.'):t('未填写用药情况。','No medication data.')}</p><div class="med-totals">${s.medKnown?s.drugDays.filter(m=>m.n).map(m=>`<span class="med-stat">${safe(medName(m.name))}<b>${countDays(m.n)} · ${m.untimed&&!m.times?t('未记时间','untimed'):medCount(m.times)}</b></span>`).join(''):''}</div>
  <p class="tiny">${t('同一天只计 1 天。同一条记录选多种药，总次数计 1 次。','Each date counts once. Several drugs in one check-in count as one entry.')}${s.untimedDays?t(' 旧版有 '+s.untimedDays+' 天用药未记时间，只计天数。',' Untimed prior records on '+countDays(s.untimedDays)+' count toward days only.'):''}</p></div>
- <div><h2>${t('头痛与其他标记','Headache and markers')}</h2><p class="help-text">${t('偏头痛 ','Migraine · ')+countDays(s.migraine)} · ${t('其他头痛 ','Other headache · ')+countDays(s.otherPainDays)}<br>${episodeText(s)}<br>${t('预感 ','Premonition · ')+countDays(s.concern)}${t('，其中伴头痛 ',' · With pain ')+countDays(s.prePain)}<br>${t('经期 / 已填天数','On period / logged')}　${s.periodKnown?s.period+' / '+s.periodKnown:'—'}</p><p class="tiny">${episodeNote()} ${t('预感伴头痛指同一条记录中有预感且头痛分数大于 0。','A premonition with pain requires a positive score in the same entry.')}</p></div></section>
+ <div><h2>${t('头痛与其他标记','Headache and markers')}</h2><p class="help-text">${t('偏头痛日 ','Migraine days · ')+countDays(s.migraine)} · ${t('其中达到 5 分 ','Also ≥5 · ')+countDays(s.overlap)}<br>${episodeText(s)}<br>${t('预感 ','Premonition · ')+countDays(s.concern)}${t('，其中伴头痛 ',' · With pain ')+countDays(s.prePain)}<br>${t('经期 / 已填天数','On period / logged')}　${s.periodKnown?s.period+' / '+s.periodKnown:'—'}</p><p class="tiny">${episodeNote()} ${t('预感伴头痛指同一条记录中有预感且头痛分数大于 0。','A premonition with pain requires a positive score in the same entry.')}</p></div></section>
+ ${mealPanel(s)}
  ${brewPanel(list)}
- <section class="card comparison-card"><h2>${t('头痛日与无头痛日对比','Headache and pain-free days')}</h2>
- <p class="help-text">${t('每格显示均值和有效天数。体力和 SAN 值为 0–100，越高越充足。症状为 0–10，越高越重。','Means and days with data. Stamina and mental reserves are 0–100, higher is better. Symptoms are 0–10, higher is worse.')}</p><div class="scroll"><table class="comparison"><thead><tr><th>${t('记录项','Measure')}</th><th>${kindName('all')}</th><th>${kindName('pain')}</th><th>${kindName('clear')}</th></tr></thead><tbody>${table}</tbody></table></div>
- <div class="compare-foot"><p>${t('选过「偏头痛」或头痛评分大于 0 即为头痛日。只有 0 分且未选过「偏头痛」才算无头痛日。只记预感、没打分的日期不分组。平均最高分只使用有疼痛评分的头痛日。','Headache days include Migraine selections or positive scores. A zero alone is pain-free. Premonition alone stays unclassified. Mean peak uses scored headache days only.')}</p><p>${t('其他症状先取一天内的平均值，再按天平均，逐项排除缺失。一壶水按 4 杯计。两类饮品都记录且容量已知时才计算全天总量，没喝可记 0。仅描述差异。','Other ratings are averaged within days, then across days. Missing values are excluded per measure. One bottle is four cups. Total mL requires both categories and known volumes. Log zero for none. Comparisons are descriptive.')}</p>${s.old?`<p>${t('含旧版 '+s.old+' 天，沿用原头痛分和每日信息，其余旧评分在原始数据中单独保留。','Earlier records cover '+countDays(s.old)+'. Older symptom scales are kept separate in the raw data.')}</p>`:''}</div></section>
+ <section class="card comparison-card"><h2>${t('按每日最高头痛分对比','By daily peak pain')}</h2>
+ <p class="help-text">${t('每格显示均值和有效天数。体力和 SAN 值为 0–100，越高越充足。症状为 0–10，越高越重。','Means and days with data. Stamina and mental reserves are 0–100, higher is better. Symptoms are 0–10, higher is worse.')}</p><div class="scroll"><table class="comparison"><thead><tr><th>${t('记录项','Measure')}</th><th>${kindName('all')}</th><th>${t('≥5 分','≥5')}</th><th>${t('轻微头痛','0 &lt; pain &lt; 5')}</th><th>${t('0 分','Zero')}</th></tr></thead><tbody>${table}</tbody></table></div>
+ <div class="compare-foot"><p>${headacheRule()}</p><p>${t('其他症状先取一天内的平均值，再按天平均，逐项排除缺失。一壶水按 4 杯计。两类饮品都记录且容量已知时才计算全天总量，没喝可记 0。仅描述差异。','Other ratings are averaged within days, then across days. Missing values are excluded per measure. One bottle is four cups. Total mL requires both categories and known volumes. Log zero for none. Comparisons are descriptive.')}</p>${s.old?`<p>${t('含旧版 '+s.old+' 天，沿用原头痛分和每日信息，其余旧评分在原始数据中单独保留。','Earlier records cover '+countDays(s.old)+'. Older symptom scales are kept separate in the raw data.')}</p>`:''}</div></section>
  ${tagPanel(list)}`;
  $('metric').onchange=()=>{metric=$('metric').value;plot(list)};$('pdfs').onclick=exportDialog;plot(list)
 }
@@ -4664,7 +4911,7 @@ function bindUndo(k){
 }
 function removeEntry(k,e){
  const editing=drafts[k]?.event?.id===e.id;
- confirmAction(t('删除这次记录？','Delete this check-in?'),k+' · '+e.time+'<br>'+t('只删除这一次。当天的其他记录、饮品、睡眠和经期都会保留。','Other check-ins, drinks, sleep and period details will stay.')+(editing?'<br>'+t('这条记录有未保存的修改，也将一起删除。','This also discards unsaved edits to this check-in.'):''),
+ confirmAction(t('删除这次记录？','Delete this check-in?'),k+' · '+e.time+'<br>'+t('只删除这一次。当天的其他记录、饮食、睡眠和经期都会保留。','Other check-ins, meals, drinks, sleep and period details will stay.')+(editing?'<br>'+t('这条记录有未保存的修改，也将一起删除。','This also discards unsaved edits to this check-in.'):''),
  t('确认删除','Delete'),()=>{
    if(!rows[k]?.events.some(x=>x.id===e.id))return;
    const d={...rows[k],events:rows[k].events.filter(a=>a.id!==e.id)};
@@ -4675,7 +4922,7 @@ function removeEntry(k,e){
  },true);
 }
 function removeDate(k){
- confirmAction(t('删除整天的记录？','Delete all data for this date?'),k+'<br>'+t('将一起删除当天的所有记录、饮品、睡眠、经期和草稿。关闭页面前可以撤销。','All entries, daily details, drinks and drafts for this date will be removed. You can undo before closing the page.'),t('删除整天','Delete day'),()=>{
+ confirmAction(t('删除整天的记录？','Delete all data for this date?'),k+'<br>'+t('将一起删除当天的所有记录、饮食、睡眠、经期和草稿。关闭页面前可以撤销。','All entries, daily details, meals, drinks and drafts for this date will be removed. You can undo before closing the page.'),t('删除整天','Delete day'),()=>{
   if(commitJournal(k,null,true,'erase')){
    if(date===k){undoOp=null;resetForm()}
    render();toast(t('已删除这一天，可撤销','Day deleted. Undo available.'));
@@ -4728,12 +4975,13 @@ function episodeText(s){
  return paired+(s.openStarts?' · '+unmatchedText(s):'');
 }
 function episodeNote(){
- return t('同日两类头痛可重叠，合计只算一天。仅配对的开始与结束算一次发作，归入开始日。','Subtypes can overlap. Each date counts once overall. Only paired starts and ends count as attacks, dated by onset.');
+ return t('偏头痛发作次数只统计配对的开始和结束，归入开始日。','Only paired migraine starts and ends count as attacks, dated by onset.');
 }
 function markerNames(row,day){
  const tags=[];
  if(row?.migraine)tags.push('migraine');
- if(row?.otherPain)tags.push('pain');
+ if(row?.kind==='pain')tags.push('pain');
+ if(row?.kind==='mild')tags.push('mild');
  if(row?.kind==='clear')tags.push('clear');
  if(row?.concern)tags.push('warning');
  if(row&&!tags.length)tags.push('logged');
@@ -4754,28 +5002,28 @@ function calendarDays(days,lookup){
 }
 function monthlyStats(s){
  const stat=(name,days,status)=>`<div data-status="${status}"><span>${name}</span><strong>${days}<small>${t(' 天',days===1?' day':' days')}</small></strong></div>`;
- return stat(t('全部头痛','All headaches'),s.pain,'total')+stat(t('偏头痛','Migraine'),s.migraine,'migraine')+stat(t('其他头痛','Other headache'),s.otherPainDays,'pain');
+ return stat(kindName('pain'),s.pain,'pain')+stat(t('偏头痛日','Migraine days'),s.migraine,'migraine')+stat(kindName('mild'),s.mild,'mild');
 }
 function paintMonthChart(){
  const root=$('monthChart');if(!root)return;
  const days=monthDays(),map=new Map(listed().map(r=>[r.date,r])),focus=map.get(reviewDate);
  const perEntry=monthMode==='day',byCount=monthMode==='days';
- const series=byCount?[['migraineDays',reviewStateLabel('migraine')],['otherPainDays',reviewStateLabel('pain')]]:[['headache',t('头痛程度','Pain')]];
- let migraineDays=0,otherPainDays=0;
+ const series=byCount?[['migraineDays',reviewStateLabel('migraine')],['headacheDays',reviewStateLabel('pain')]]:[['headache',t('头痛程度','Pain')]];
+ let migraineDays=0,headacheDays=0;
  const source=perEntry?(focus?.events.filter(e=>e.headache!=null)||[]):days.map(date=>{
   const r=map.get(date);
-  if(!r||r.kind==='unknown')return {};
+  if(!r||r.kind==='unknown'&&!r.migraine)return {};
   if(!byCount)return r;
   if(r.migraine)migraineDays++;
-  if(r.otherPain)otherPainDays++;
-  return {migraineDays,otherPainDays};
+  if(r.kind==='pain')headacheDays++;
+  return {migraineDays,headacheDays};
  });
  const width=Math.max(224,Math.round(root.getBoundingClientRect().width)),L=perEntry?32:25,R=width-(perEntry?26:17),T=13,B=155;
- const step=byCount?Math.max(1,Math.ceil(Math.max(migraineDays,otherPainDays)/4)):2;
+ const step=byCount?Math.max(1,Math.ceil(Math.max(migraineDays,headacheDays)/4)):2;
  const nTicks=byCount?4:5,high=nTicks*step;
  const x=i=>source.length>1?L+i*(R-L)/(source.length-1):(L+R)/2;
  const y=v=>B-(B-T)*v/high;
- const title=byCount?t('月内累计偏头痛日和其他头痛日','Cumulative migraine and other headache days this month'):perEntry?t('当日头痛评分','Pain by check-in'):t('每天最高头痛分','Peak pain by day');
+ const title=byCount?t('月内累计偏头痛日与头痛日（≥5 分）','Cumulative migraine days and days with peak pain ≥5'):perEntry?t('当日头痛评分','Pain by check-in'):t('每天最高头痛分','Peak pain by day');
  const grid=Array.from({length:nTicks+1},(_,i)=>`<line x1="${L}" x2="${R}" y1="${y(i*step)}" y2="${y(i*step)}" class="gridline"/><text x="${L-14}" y="${y(i*step)+4}">${step*i}</text>`).join('');
  const ticks=Math.max(0,Math.min(source.length-1,perEntry?Math.floor((R-L)/66):width<325?4:6));
  const active=perEntry?source.length-1:days.indexOf(reviewDate);
@@ -4790,7 +5038,7 @@ function paintMonthChart(){
   const d=source[i];
   if(perEntry)return d?d.time+' · '+headCaption(d):t('当天还没有头痛评分','No pain scores on this date');
   const when=days[i].slice(5).replace('-','/');
-  return when+' · '+(byCount?d?.migraineDays!=null?t('累计偏头痛 '+d.migraineDays+' 天 · 其他头痛 '+d.otherPainDays+' 天','To date · Migraine '+countDays(d.migraineDays)+' · Other headache '+countDays(d.otherPainDays)):t('未记录头痛情况','No headache status'):d?.headache!=null?t('最高 ','Peak ')+d.headache+'/10':t('未评分','No score'));
+  return when+' · '+(byCount?d?.migraineDays!=null?t('累计偏头痛 '+d.migraineDays+' 天 · 头痛 ≥5 分 '+d.headacheDays+' 天','To date · Migraine '+countDays(d.migraineDays)+' · Pain ≥5 '+countDays(d.headacheDays)):t('未记录头痛情况','No headache status'):d?.headache!=null?t('最高 ','Peak ')+d.headache+'/10':t('未评分','No score'));
  };
  let dots=0;
  const lines=series.map(([field])=>{
@@ -4799,8 +5047,8 @@ function paintMonthChart(){
    const v=row[field];if(v==null){previous=false;return}
    const xx=x(i),yy=y(v);dots++;
    path+=(previous?'L':'M')+xx+' '+yy;previous=true;
-   const shared=field==='otherPainDays'&&row.migraineDays===v;
-   points+=`<circle class="plotMark"${shared?' data-shared="true"':''} cx="${xx}" cy="${yy}" r="${field==='migraineDays'?3.4:field==='otherPainDays'?(shared?5.1:3.7):3.1}"><title>${safe(describe(i))}</title></circle>`;
+   const shared=field==='headacheDays'&&row.migraineDays===v;
+   points+=`<circle class="plotMark"${shared?' data-shared="true"':''} cx="${xx}" cy="${yy}" r="${field==='migraineDays'?3.4:field==='headacheDays'?(shared?5.1:3.7):3.1}"><title>${safe(describe(i))}</title></circle>`;
   });
   return points?`<g class="series ${field}"><path class="plotLine" d="${path}"/>${points}</g>`:'';
  }).join('');
@@ -4833,12 +5081,15 @@ function paintMonthChart(){
 function stateOfDay(r,k){
  if(!r)return drafts[k]?'draft':'empty';
  if(r.migraine)return 'migraine';
- if(r.kind==='pain')return 'pain';
+ if(r.kind==='pain'||r.kind==='mild')return r.kind;
  if(r.kind==='clear')return 'clear';
  if(r.concern)return 'warning';
  return 'logged';
 }
-const reviewStateLabel=x=>({migraine:t('偏头痛','Migraine'),pain:t('其他头痛','Other headache'),clear:t('无头痛','Clear'),warning:t('预感','Premonition'),logged:t('仅其他记录','Other log'),empty:t('未记录','No log'),draft:t('草稿','Draft')})[x];
+const reviewStateLabel=x=>({migraine:t('偏头痛','Migraine'),pain:t('头痛 ≥5','Pain ≥5'),mild:t('轻微头痛','Mild pain'),clear:t('0 分','Zero'),warning:t('预感','Premonition'),logged:t('仅其他记录','Other log'),empty:t('未记录','No log'),draft:t('草稿','Draft')})[x];
+function weekMeal(m){
+ return `<article class="weekPour weekMeal"><time>${m.time||'—'}</time><span class="momentIcon" data-symbol="meal">${icon(m.type)}</span><bdi>${safe(mealLabel(m))}</bdi></article>`;
+}
 function weekPour(p){
  return `<article class="weekPour"><time>${p.time}</time><span class="momentIcon" data-symbol="${p.kind}">${dIcon(p.item)}</span><bdi>${safe(pourDetails(p))}</bdi></article>`;
 }
@@ -4869,17 +5120,18 @@ function renderMonth(){
  const facts=r?[
   r.waterCups!=null?detail('water',t('饮水','Water'),cupText(r.waterCups)+(r.waterMl!=null?' · '+ml(r.waterMl):'')):'',
   r.cafUnits!=null?detail('coffee',t('咖啡因','Caffeine'),unitText(r.cafUnits)+(r.cafMg!=null?' · '+mg(r.cafMg):'')):'',
+  r.meals?.length?detail('eating',t('吃饭','Meals'),mealCount(r.meals.length)):'',
   r.sleep!=null?detail('moon',t('睡眠','Sleep'),r.sleep+t(' 小时',' h')):'',
   r.period!=null?detail('calendar',t('月经','Period'),blood(r)):'',
   r.untimedMeds!=null?detail('pill',t('旧版用药 · 未记时间','Prior medication · untimed'),medList({meds:r.untimedMeds})):''
  ].join(''):'';
  const brew=r?D.brewStats([r],en).map(d=>safe(d.name)+' × '+d.count+(d.ml==null?'':' ('+ml(d.ml)+')')).join(' · '):'';
- const entries=r?.events||[],timeline=r?timelineRows(r):[];
+ const entries=r?.events||[],timeline=r?[...timelineRows(r),...D.sortedMeals(r).filter(m=>!m.time).map(meal=>({meal}))]:[];
  const addLabel=drafts[k]?t('继续草稿','Resume draft'):r?t('补记 / 修改当天','Add or edit'):t('添加记录','New check-in');
  const title=new Date(a+'T12:00:00').toLocaleDateString(en?'en-US':'zh-CN',{year:'numeric',month:'long'});
  const tabs=[['peak',t('每日最高分','Daily peak')],['days',t('累计天数','Days to date')],['day',t('当日变化','Selected day')]];
  const monthSpan=monthPeriod().map(d=>d.slice(5).replace('-','/')).join(' – ');
- const legend=['migraine','pain','clear','warning','logged','draft'].map(tag=>`<span><i data-status="${tag}"></i>${reviewStateLabel(tag)}</span>`).join('');
+ const legend=['migraine','pain','mild','clear','warning','logged','draft'].map(tag=>`<span><i data-status="${tag}"></i>${reviewStateLabel(tag)}</span>`).join('');
  $('screen').innerHTML=`<article id="month">
   <div class="report-title weekTitle"><div><h1>${t('月回顾','Monthly review')}</h1>
   <p>${sessionOnly?t('本次暂存 ','In session · '):t('累计保存 ','Saved in total · ')}${countDays(Object.keys(rows).length)}</p></div>
@@ -4898,19 +5150,19 @@ function renderMonth(){
    <section class="card monthReport">
     <div class="calTop monthScope"><h2>${t('头痛日 · 月度汇总','Monthly headache totals')}</h2><span>${monthSpan}</span></div>
     <div class="monthlyStats">${monthlyStats(s)}</div>
-    <p class="episodeLine">${episodeText(s)}</p><p class="countNote">${episodeNote()}</p>
+    <p class="episodeLine">${episodeText(s)} · ${t('两项重叠 ','Overlap ')+countDays(s.overlap)}</p><p class="countNote">${headacheRule()} ${episodeNote()}</p>
     <div class="trendChoices" role="group" aria-label="${t('查看趋势','Trend view')}">${tabs.map(([v,n])=>`<button data-trend="${v}" aria-pressed="${monthMode===v}">${n}</button>`).join('')}</div>
     <div class="trendBand"><span id="monthReadout" aria-live="polite"></span><span class="seriesKey" id="seriesKey" ${monthMode==='days'?'':'hidden'}><i></i>${reviewStateLabel('migraine')}<i></i>${reviewStateLabel('pain')}</span></div>
     <div id="monthChart"></div><p id="trendNote" class="countNote"></p>
    </section>
   </div>
   <section class="card weekDetail" id="weekDetail">
-   <div class="weekDetailHead"><div><h2>${dname(k)}</h2><span>${t('按次记录 '+entries.length+' 条',entries.length+(entries.length===1?' check-in':' check-ins'))}${r?.migraine?' · '+reviewStateLabel('migraine'):''}${r?.otherPain?' · '+reviewStateLabel('pain'):''}${r?.prePain?t(' · 预感伴头痛',' · Premonition with pain'):''}</span></div>
+   <div class="weekDetailHead"><div><h2>${dname(k)}</h2><span>${t('按次记录 '+entries.length+' 条',entries.length+(entries.length===1?' check-in':' check-ins'))}${r?.migraine?' · '+reviewStateLabel('migraine'):''}${r&&['mild','pain'].includes(r.kind)?' · '+reviewStateLabel(r.kind):''}${r?.prePain?t(' · 预感伴头痛',' · Premonition with pain'):''}</span></div>
    <button id="weekOpen" class="btn primary">${icon(drafts[k]?'pen':'plus')}${addLabel}</button></div>
    ${undoBox(k)}
    ${facts?`<div class="dayFacts">${facts}</div>`:''}
    ${brew?`<p class="weekBrew">${brew}</p>`:''}
-   ${timeline.length?`<div class="weekTimeline">${timeline.map(p=>p.event?weekEntry(p.event,p.index):weekPour(p)).join('')}</div>`:`<div class="weekEmpty">${icon('leaf')}<p>${drafts[k]?t('这一天还有未保存的草稿。','There is an unsaved draft for this date.'):r?t('仅有每日记录。','Daily details only.'):t('这一天还没有记录。','No entries on this date.')}</p></div>`}
+   ${timeline.length?`<div class="weekTimeline">${timeline.map(p=>p.event?weekEntry(p.event,p.index):p.meal?weekMeal(p.meal):weekPour(p)).join('')}</div>`:`<div class="weekEmpty">${icon('leaf')}<p>${drafts[k]?t('这一天还有未保存的草稿。','There is an unsaved draft for this date.'):r?t('仅有每日记录。','Daily details only.'):t('这一天还没有记录。','No entries on this date.')}</p></div>`}
    <div class="weekControls">${r?.legacy?`<button id="viewOld" class="textBtn">${t('查看旧版记录','View earlier record')}</button>`:''}${r?`<button id="deleteDay" class="textBtn danger">${icon('trash')}${t('删除这一天','Delete day')}</button>`:''}</div>
   </section>
   ${tagPanel(list)}
@@ -4944,13 +5196,13 @@ function exportDialog(){
  const canChoose=page==='month'||(page==='summary'&&range!=='all'),cur=canChoose?listed():full;
  const desc=t('含症状对比、用药和逐日时间记录','Symptoms, medications and daily check-ins');
  const selection=canChoose?`<label class="select whole"><select id="exportRange" aria-label="${t('导出范围','Export range')}"><option value="view" ${cur.length?'':'disabled'}>${(page==='month'?t('这个月','Selected month'):t('当前范围','Current range'))} · ${countDays(cur.length)}</option><option value="all" ${cur.length?'':'selected'}>${t('全部记录','All records')} · ${countDays(full.length)}</option></select>${icon('down')}</label>`:`<p>${t('全部已保存记录','All saved records')} · ${countDays(full.length)}</p>`;
- dialog(t('导出与备份','Export & backup'),selection+pendingMsg()+`<h3 class="dialogSection">${t('就诊报告','For your clinician')}</h3><label class="replace"><input type="checkbox" id="shareNotes">${t('在两份报告中加入原文备注','Include original notes in both reports')}</label>`+
+ dialog(t('导出与备份','Export & backup'),selection+pendingMsg()+`<h3 class="dialogSection">${t('就诊报告','For your clinician')}</h3><label class="replace"><input type="checkbox" id="shareNotes">${t('报告中附上原文备注和吃了什么','Include notes and food descriptions in both reports')}</label>`+
  buttonFile('reportZip','sheet',t('中英文两份 PDF · ZIP','Both PDFs in one ZIP'),desc,!full.length)+
  `<div class="dual"><button class="btn" id="zhPdf" ${full.length?'':'disabled'}>中文 PDF</button><button class="btn" id="enPdf" ${full.length?'':'disabled'}>English PDF</button></div>
  <p class="fineprint">${t('备注和自填药名保留原文。报告与表格未加密，分享前请核对。','Notes and custom medication names stay in the original language. Review unencrypted files before sharing.')}</p>
  <h3 class="dialogSection">${t('原始数据','Raw files')}</h3>`+
- buttonFile('xlsx','table',t('Excel 工作簿','Excel workbook'),t('每日总量和饮用时间分表保存。按次记录症状、用药、状态槽和备注。','Daily totals and individual drink times. Each check-in includes symptoms, medication, reserves and notes.'))+
- buttonFile('csv','download',t('CSV 原始数据包','CSV bundle'),t('每日汇总、各次记录、饮用时间和原文备注 · ZIP','Daily totals, check-ins, drink times and notes · ZIP'))+
+ buttonFile('xlsx','table',t('Excel 工作簿','Excel workbook'),t('每日总量、饮品和用餐明细分表保存。按次记录症状、用药、状态槽和备注。','Daily totals, drinks and meals. Each check-in includes symptoms, medication, reserves and notes.'))+
+ buttonFile('csv','download',t('CSV 原始数据包','CSV bundle'),t('每日汇总、各次记录、饮食明细和原文备注 · ZIP','Daily totals, check-ins, drinks, meals and notes · ZIP'))+
  buttonFile('syncFromExport','cloud',syncTitle(),t('GitHub 私有仓库 · 加密同步','Private GitHub repository · Encrypted sync'))+
  buttonFile('toBackup','storage',t('备份与恢复','Backup & restore'),t('加密自动备份、JSON 和导入','Encrypted backups, JSON and import'))+`<p class="danger" id="exportErr"></p>`);
  $('toBackup').onclick=backupDialog;$('syncFromExport').onclick=syncDialog;
@@ -5113,7 +5365,7 @@ function importDialog(){
  buttonFile('template','table',t('下载空白 CSV 模板','Download CSV templates'),t('填写自己的历史记录，两张表可同时选中导入。','Fill in past records and select both files together.'))+
  `<div class="folder-pane importGuide"><strong>${t('填写模板','Using templates')}</strong>
  <p>${t('daily.csv 每天一行，填日期、睡眠小时数、经期和饮品数量。经期 1，非经期 0。half_cups_water 填半杯的次数。','Use daily.csv for sleep hours, period (1 yes, 0 no) and drinks. Enter the number of half glasses in half_cups_water.')}</p>
- <p>${t('有饮用时间时，导出包还包含 drinks.csv。恢复时请一起选择，或直接导入整个 ZIP。','When drink times are recorded, include drinks.csv on import or select the whole ZIP file.')}</p>
+ <p>${t('有饮用时间或用餐记录时，导出包还包含 drinks.csv 或 meals.csv。恢复时请一起选择，或直接导入整个 ZIP。','Include drinks.csv and meals.csv when present on import or select the whole ZIP file.')}</p>
  <p>${t('events.csv 每次一行，日期和时间示例 2026-01-02、08:30。head_state 填 no_pain（无头痛）、migraine（偏头痛）或 premonition（预感），也可留空。选预感时可同时填写 headache 分数。','Use events.csv for check-ins. Use YYYY-MM-DD and HH:MM. For head_state enter no_pain, migraine or premonition, or leave it blank. You can enter a headache score with a premonition.')}</p>
  <p>${t('体力和 SAN 值按 0–100 填写。旧版表会从 0–10 自动换算。可直接选择导出的 ZIP 或 Excel。','Use 0–100 for stamina and mental reserves. Previous 0–10 fields convert automatically. Choose an exported ZIP or workbook directly.')}</p></div>`);
  $('pickImport').onclick=pickImport;
@@ -5140,7 +5392,8 @@ $('file').onchange=async e=>{
   const messages={date:t('检测到未来日期，请检查本机日期和时区。','Check future dates and your device time zone.'),
    repeat:t('每日表的日期重复，请每个日期只保留一行。','There are duplicate dates in the daily table. Use one row per date.'),
    needEvents:t('请同时选择每日表和各次记录表，或直接导入完整导出包。','Select daily.csv and events.csv together or use the full bundle.'),
-   needDrinks:t('饮品明细与每日表不完整或不一致。请同时选择 daily.csv 和 drinks.csv，或导入完整导出包。','Missing or inconsistent drink details. Include daily.csv and drinks.csv together or import the full bundle.'),
+   needMeals:t('用餐明细和日表不一致。请同时选择 meals.csv 和 daily.csv，或导入完整导出包。','Meal details are incomplete. Include meals.csv with daily.csv or import the full bundle.'),
+    needDrinks:t('饮品明细与每日表不完整或不一致。请同时选择 daily.csv 和 drinks.csv，或导入完整导出包。','Missing or inconsistent drink details. Include daily.csv and drinks.csv together or import the full bundle.'),
    needLegacy:t('请把旧版原始表也一起导入，或使用完整数据包。','Include the legacy sheet or select the complete bundle.'),
    split:t('请把经期、睡眠和饮品放在每日表。症状、用药、状态槽和备注按次填写。','Use daily.csv for period, sleep and drinks. Use events.csv for symptoms, medication, reserves and notes.'),
    empty:t('文件没有可导入的记录。','No records were found.')};
@@ -5151,7 +5404,7 @@ $('file').onchange=async e=>{
 function sameImportedDay(left,right){
  const normalized=d=>{
   const a=D.clone(d);
-  for(const k of ['water','caffeine','meds'])if(a[k])a[k].sort((i,j)=>JSON.stringify(i).localeCompare(JSON.stringify(j)));
+  for(const k of ['water','caffeine','meds','meals'])if(a[k])a[k].sort((i,j)=>JSON.stringify(i).localeCompare(JSON.stringify(j)));
   if(a.legacy?.meds)a.legacy.meds.sort();
    for(const e of a.events)if(e.meds)e.meds.sort();
   if(a.sizes&&!Object.keys(a.sizes).length)delete a.sizes;
@@ -5283,7 +5536,7 @@ function syncHint(code){
   missing:['找不到之前的同步文件，已暂停写入。请先检查仓库历史。','The existing sync file is missing. Check repository history before continuing.'],
   unlock:['同步密码不正确或文件无法验证。没有覆盖云端记录。','Wrong sync password or invalid encrypted file. No overwrite was performed.'],
   race:['另一台设备刚刚保存了记录，正在重新核对。','Another device saved a change. Checking again.'],
-  invalid:['同步文件格式不受支持或不完整，已停止写入。','The sync file is invalid or incomplete. Writes are paused.'],
+  invalid:['同步暂停。请先更新所有设备，再点云朵重试。若仍提示格式异常，请保留本机记录。','Sync paused. Update every device, then retry with the cloud button. Keep local data if the format error persists.'],
   large:['文件过大，请下载完整备份。','The file is too large. Download a complete backup.'],
   full:['浏览器存储空间不足或其他标签页已更新，请先备份并刷新。','Storage is full or another tab changed this journal. Back up and reload.'],
   draft:['另一台设备修改了正在编辑的内容。请先保存或放弃相关草稿。','A draft overlaps a remote change. Save or discard that draft first.'],
@@ -5306,7 +5559,8 @@ function paintSync(){
  warn.hidden=!fault;
  if(fault){
   $('syncMsg').textContent=mode==='draft'&&waiting?syncHint(mode)+' '+waiting:syncHint(mode);
-  $('syncAction').textContent=title;$('syncAction').onclick=syncDialog;
+  $('syncAction').textContent=mode==='invalid'?t('检查更新','Check for updates'):title;
+  $('syncAction').onclick=mode==='invalid'?()=>releasePanel(true):syncDialog;
  }
  if(dlg.open&&all('[data-progress]').length){
   $('syncProgress').textContent=syncHint(mode);
@@ -5536,9 +5790,10 @@ function reviewSync(){
  const item=pendingChoices[0];
  if(!item){dlg.close();schedule(20,true);return}
  const [d,field]=item.key.split('/');
- const title={day:['整天记录','Day'],sleep:['睡眠','Sleep'],period:['月经','Period'],water:['饮水','Water'],caffeine:['咖啡因','Caffeine'],sizes:['当日杯量','Daily drink sizes'],menu:['药物按钮','Medication buttons'],cups:['杯量设置','Drink settings'],meds:['用药','Medication'],legacy:['旧记录','Earlier entry'],event:['按次记录','Check-in']}[field];
+ const title={day:['整天记录','Day'],meal:['吃饭','Meal'],sleep:['睡眠','Sleep'],period:['月经','Period'],water:['饮水','Water'],caffeine:['咖啡因','Caffeine'],sizes:['当日杯量','Daily drink sizes'],menu:['药物按钮','Medication buttons'],cups:['杯量设置','Drink settings'],meds:['用药','Medication'],legacy:['旧记录','Earlier entry'],event:['按次记录','Check-in']}[field];
  const preview=v=>{
   if(v===undefined)return t('已删除或未填写','Deleted or unset');
+  if(field==='meal')return [v.time,mealLabel(v)].filter(Boolean).join(' · ');
   if(field==='sleep')return v+t(' 小时',' h');
   if(field==='period')return blood({period:v});
   if(field==='menu')return v.map(optionLabel).join(' · ')||'—';
